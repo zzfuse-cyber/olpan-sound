@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bf461173-89fe-4bad-a710-b1bc5e65e45d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#12151d">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סימולטור Fireface 802</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: מעבדת סטודיו – ברור, מעשי, מעודד; כמו מורה ליד הרק.
+   IDEA: הרק של הסטודיו – הכרטיס עצמו, מצויר כפנל כסוף, הוא הממשק.
+   PICTURE: הפאנל הקדמי/אחורי ומיקסר TotalMix בגודל מלא, לחיצים.
+   COLOUR and TYPE: רקע סטודיו כהה/בהיר, פנל כסוף, כחול RME, אדום 48V, כתום לכבל. Heebo.
+   LAYOUT: כותרת צנועה, לשוניות, הפאנל כתמונה, כרטיס הסבר/משימה מתחתיו. */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf1,#12151b);--ink:light-dark(#141820,#eef1f6);--mut:light-dark(#566070,#9aa4b4);--card:light-dark(#fff,#1c2029);--line:light-dark(#d3d8e0,#2c323e);--blue:#2a6fdb;--red:#e23b3b;--org:#f28c28;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:800}
+.sub{color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button,.btn{font:600 16px Heebo,sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.scroll{overflow-x:auto;padding-bottom:6px;direction:ltr}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+/* rack panel */
+.rack{direction:ltr;min-width:860px;background:linear-gradient(#d9dde3,#b9bfc8 55%,#a8afb9);border-radius:8px;padding:14px 16px;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(0,0,0,.35);display:flex;gap:14px;align-items:stretch;color:#1b2230;position:relative}
+.rack:before,.rack:after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:radial-gradient(#666,#333);transform:translateY(-50%)}
+.rack:before{left:5px}.rack:after{right:5px}
+.zone{background:rgba(255,255,255,.18);border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.zl{font:600 11px Heebo,sans-serif;letter-spacing:.02em;color:#2a3344;white-space:nowrap}
+.logo{justify-content:center;min-width:110px;background:#1d3e7a;color:#fff}
+.logo b{font-size:20px}.logo span{font-size:13px;opacity:.85}
+.row{display:flex;gap:10px;align-items:flex-start}
+.ch{display:flex;flex-direction:column;align-items:center;gap:6px;width:74px}
+.port{border:0;padding:0;cursor:pointer;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Heebo,sans-serif;color:#1b2230;border-radius:8px}
+.jack{width:34px;height:34px;border-radius:50%;background:radial-gradient(#0c0c0c 30%,#8b929c 33%,#e9ecef 52%,#7d838c 70%);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.combo{width:56px;height:56px;border-radius:50%;background:radial-gradient(#0c0c0c 17%,#9aa1aa 19%,#dfe3e8 26%,#2b2f36 29%,#1a1d22 64%,#9aa1aa 67%,#e7eaee 80%,#80868f);position:relative;box-shadow:0 2px 4px rgba(0,0,0,.45)}
+.combo i{position:absolute;width:6px;height:6px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #555}
+.combo i:nth-child(1){left:13px;top:15px}.combo i:nth-child(2){right:13px;top:15px}.combo i:nth-child(3){left:25px;bottom:9px}
+.xlr{width:44px;height:44px;border-radius:50%;background:radial-gradient(#202329 60%,#9aa1aa 63%,#e7eaee 78%,#80868f);position:relative}
+.xlr i{position:absolute;width:6px;height:6px;border-radius:50%;background:#bbb}
+.xlr i:nth-child(1){left:11px;top:13px}.xlr i:nth-child(2){right:11px;top:13px}.xlr i:nth-child(3){left:19px;bottom:10px}
+.din{width:40px;height:40px;border-radius:50%;background:radial-gradient(#1a1d22 62%,#c9ced4 66%,#7f858e);position:relative}
+.din:after{content:"• • •\A•   •";white-space:pre;position:absolute;inset:9px 0 0;text-align:center;color:#bbb;font-size:9px;line-height:9px}
+.bnc{width:28px;height:28px;border-radius:50%;background:radial-gradient(#c8a640 18%,#1a1a1a 22%,#cfd3d8 48%,#8a9099 70%)}
+.opt{width:30px;height:22px;border-radius:4px;background:linear-gradient(#222,#000);border:3px solid #575d66}
+.usb{width:30px;height:26px;background:#fff;border:3px solid #6a707a;border-radius:3px;box-shadow:inset 0 -9px 0 #2a5bd7}
+.iec{width:46px;height:32px;background:#111;border-radius:6px 6px 12px 12px;border:3px solid #555}
+.pwr{width:30px;height:46px;border-radius:5px;background:linear-gradient(#333,#111);border:2px solid #555;position:relative}
+.pwr:after{content:"";position:absolute;left:6px;right:6px;top:6px;height:14px;background:#ddd;border-radius:2px}
+.knob{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5d6470,#1f232a 70%);box-shadow:0 3px 5px rgba(0,0,0,.45);position:relative;touch-action:none;cursor:ns-resize;border:0}
+.knob:after{content:"";position:absolute;left:50%;top:4px;width:3px;height:12px;margin-left:-1.5px;background:#fff;border-radius:2px}
+.knob.small{width:32px;height:32px}
+.gv{font:600 11px Heebo;color:#1b2230;white-space:nowrap}
+.tg{border:1px solid #6d7480;background:#e8ebef;border-radius:5px;font:700 11px Heebo;padding:3px 0;width:52px;min-height:28px;cursor:pointer;color:#1b2230;display:flex;align-items:center;justify-content:center;gap:4px}
+.tg:before{content:"";width:8px;height:8px;border-radius:50%;background:#59606b}
+.tg.on.r:before{background:var(--red);box-shadow:0 0 6px var(--red)}.tg.on.g:before{background:#2fd36b;box-shadow:0 0 6px #2fd36b}
+.port.sel{outline:3px solid var(--org);outline-offset:3px}
+.port.sel[data-lr]:after{content:attr(data-lr)}.port.sel2{outline-style:dashed;outline-color:#999}
+.port.sel:after{content:"כבל";font-size:10px;background:var(--org);color:#fff;border-radius:4px;padding:0 4px}
+.port:hover .jack,.port:hover .combo,.port:hover .xlr,.port:hover .din{filter:brightness(1.15)}
+.port.info{outline:2px dashed var(--blue);outline-offset:3px}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;background:#4b515a;box-shadow:inset 0 1px 2px rgba(0,0,0,.7);border:0;padding:0;cursor:pointer;vertical-align:middle}
+.led.g{background:#38e374;box-shadow:0 0 8px #38e374,inset 0 -1px 2px rgba(0,0,0,.3)}.led.r{background:#ff3b30;box-shadow:0 0 8px #ff3b30}.led.y{background:#ffc93c;box-shadow:0 0 8px #ffc93c}
+.led.blink{animation:bl .5s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
+.leds{display:grid;grid-template-columns:auto auto;gap:5px 6px;align-items:center;font:700 10px Heebo;color:#2a3344}
+.leds.l3{grid-template-columns:repeat(3,auto);text-align:center}.leds.l3 span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.demo button{font:15px Heebo;min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.demo button[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
+.rack.off .led{background:#4b515a!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.7)!important;animation:none}
+.benchw{background:light-dark(#f6f7f9,#151820);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:6px}.bench{display:block;width:100%;height:auto;color:var(--ink)}
+.stp{font-size:17px;margin:16px 0 8px}.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}@media(max-width:600px){.cl{font-size:12px}.cb small{font-size:12px}}
+.cb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#20242c);color:var(--ink);cursor:pointer;font:14px Heebo;min-height:44px}.cl{display:flex;gap:6px;justify-content:space-between;width:100%;direction:ltr;font-size:14px}.cl span{unicode-bidi:isolate}.cb small{color:var(--mut);font-size:13px}
+.cb.pick,.ends .pick{border-color:var(--org);box-shadow:0 0 0 3px var(--org)}.ends{display:flex;flex-wrap:wrap;gap:8px}.ends button{font:600 16px Heebo;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;color:var(--ink)}.mf svg{width:100%;height:auto}.big2{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.big2 .cb{cursor:default;text-align:center}
+.lsn{display:inline-flex;align-items:center;gap:8px;font:600 16px Heebo,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--org);background:var(--card);color:var(--ink);cursor:pointer;margin-inline-start:auto}.lsn[aria-pressed=true]{background:var(--org);color:#fff}
+.lst{align-self:center;font-size:14px;color:var(--mut)}
+.sndl{display:grid;gap:10px;margin-top:12px}.sr{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.sr small{display:block;color:var(--mut)}.sb2{display:flex;gap:8px;flex-wrap:wrap}.upl{position:relative;overflow:hidden;display:inline-flex;align-items:center}.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.qh{display:inline-flex;align-items:center;gap:12px}.qb{min-height:38px;padding:4px 14px;font-size:15px}
+.qc{margin:10px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--org) 14%,transparent);border:1px solid var(--org)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font:15px Heebo;min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}.chip.on{background:var(--org);border-color:var(--org);color:#fff;font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.cardp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.cardp span{font-weight:600}.cardp button{font:600 15px Heebo,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.cardp button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.urk{direction:ltr;min-width:780px;background:linear-gradient(#45484e,#24262a 60%,#1b1c1f);border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;color:#eceef1;box-shadow:inset 0 1px 0 #6a6e75,0 10px 24px rgba(0,0,0,.35);border:3px solid #8d9299}
+.urk.rear{justify-content:space-around}
+.urk .port{color:#eceef1}.uc{display:flex;flex-direction:column;align-items:center;gap:6px}.uc.lc{gap:14px}
+.ul{font:700 10px Heebo,Arial,sans-serif;letter-spacing:.03em;color:#d9dce1;white-space:nowrap}.ulx{display:flex;justify-content:space-between;width:70px;font-size:9px;color:#aab}
+.ulr{display:flex;align-items:center;gap:5px;font:700 10px Heebo,Arial,sans-serif;color:#d9dce1}
+.ulogo{display:flex;flex-direction:column;gap:2px}.ulogo b{font:800 15px Heebo,Arial;color:#fff;letter-spacing:.02em}.ulogo span{font:700 13px Heebo,Arial;color:#c9ccd1}
+.urk .knob{background:radial-gradient(circle at 40% 35%,#6c7079,#1a1b1e 70%);box-shadow:0 0 0 3px #555a61,0 3px 6px rgba(0,0,0,.6)}.urk .knob.big{width:58px;height:58px}
+.sw{width:26px;height:42px;border-radius:6px;background:#111;border:2px solid #777;position:relative;cursor:pointer;padding:0}.sw i{position:absolute;left:3px;right:3px;height:16px;bottom:3px;background:linear-gradient(#ddd,#888);border-radius:3px;transition:bottom .15s}.sw.on i{bottom:19px}.sw.on{border-color:#f28c28}
+.ps{display:flex;flex-direction:column;gap:2px;background:#111;border:2px solid #777;border-radius:6px;padding:3px;cursor:pointer;font:700 9px Heebo,Arial;color:#888}.ps span{padding:3px 6px;border-radius:3px}.ps span.on{background:#ddd;color:#111}
+.usbb{width:26px;height:26px;background:#d6d9de;border:3px solid #6a707a;border-radius:3px;clip-path:polygon(0 25%,25% 0,75% 0,100% 25%,100% 100%,0 100%);box-shadow:inset 0 0 0 6px #2b2e33}
+.musb{width:18px;height:9px;background:#d6d9de;border:2px solid #6a707a;border-radius:3px 3px 6px 6px}
+.urk .combo{width:54px;height:54px}
+.sides{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sides button{display:inline-flex;align-items:center;gap:8px;font:600 16px Heebo,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.sides button.on{border-color:var(--org);box-shadow:0 0 0 2px var(--org)}.sides i{width:14px;height:14px;border-radius:50%;background:#1b1d21;border:2px solid #888}.sides i.r{background:#b8282d}
+.grid4{display:grid;grid-template-columns:repeat(4,auto);gap:6px 10px}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+.card h2{font-size:22px;margin:0 0 6px;line-height:1.2}
+.card p{margin:.3em 0;max-width:70ch}
+.task{border-color:var(--org);border-width:2px}
+.src{display:inline-flex;gap:8px;align-items:center;background:var(--org);color:#fff;font-weight:600;padding:4px 12px;border-radius:99px;font-size:15px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:600}
+.fb.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:light-dark(#11663a,#7be0a6)}
+.fb.no{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#9a1f1f,#ff9b9b)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.opts{display:grid;gap:8px;margin-top:10px;max-width:640px}
+.opts button{text-align:start;font:16px Heebo;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.pick{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--org)}
+input[type=text]{font:16px Heebo;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:min(320px,100%)}
+/* TotalMix */
+.tmx{direction:ltr;background:#1f2023;border-radius:10px;padding:8px;color:#d8dadf;min-width:1080px;font:600 11px Heebo,Arial,sans-serif}
+.tmx button{font:inherit;color:inherit;cursor:pointer}
+.cs{display:flex;gap:16px;align-items:center;width:100%;background:#2c2d31;border:1px solid #3c3e43;border-radius:6px;padding:6px 10px;margin-bottom:6px;text-align:left}
+.cs span{padding:3px 8px;border-radius:4px;background:#3a3c41}.cs .dvs{background:#4a6b9a;color:#fff}.cs .gm.on{background:#c43a3a;color:#fff}.cs .gs.on{background:#d9b62f;color:#111}
+.dsp{display:inline-block;width:50px;height:7px;background:linear-gradient(90deg,#4fc24f 22%,#2a2b2e 22%);vertical-align:middle;margin-left:4px}
+.tmb{display:flex;gap:6px}
+.vo{width:92px;flex:none;background:#2c2d31;border:1px solid #3c3e43;border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px;text-align:left}
+.vo b{font-size:10px;color:#9fb5d9}.vo small{font-size:10px;color:#8b8f97;margin-top:4px}.vo span{background:#3a3c41;border-radius:3px;padding:2px 5px}.vo span.on{background:#6b6f78;color:#fff}
+.rows{flex:1;display:flex;flex-direction:column;gap:6px}
+.tr{display:flex;gap:4px;background:#2a2b2f;border:1px solid #3a3c41;border-radius:6px;padding:4px}
+.rl{writing-mode:vertical-rl;transform:rotate(180deg);background:none;border:0;color:#8fa7cf;font-size:10px;letter-spacing:.06em;padding:0 2px}
+.sts{display:flex;gap:3px;align-items:stretch}
+.st{width:56px;background:#45474d;border-radius:4px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-top:3px solid #5d6068}
+.st.w{width:66px}.st.dim{background:#34363a;opacity:.75}.st.cur{background:#62656d;border-top-color:#e9e9e9;box-shadow:0 0 0 1px #9a9da5}
+.nm{width:100%;background:#151619;border:1px solid #000;border-radius:3px;padding:2px 0;font-size:10.5px;color:#f2f2f2;white-space:nowrap}.st.cur .nm{background:#e8e8e8;color:#111}
+.pan{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7a7d84,#2a2b2e);border:1px solid #111;position:relative;padding:0}.pan i{position:absolute;left:50%;top:1px;width:2px;height:7px;margin-left:-1px;background:#fff}
+.msr{display:flex;gap:2px}.mb,.sb{width:21px;height:17px;border-radius:3px;border:1px solid #111;background:#5c5f66;font-size:10px;padding:0}.mb.on{background:#d33b3b;color:#fff}.sb.on{background:#e0c13a;color:#111}
+.lv{width:100%;background:#111;border:0;border-radius:2px;font:10px monospace!important;color:#9fe39f!important;padding:1px 0}
+.mf{display:flex;gap:3px;align-items:stretch;height:118px}.mts{display:flex;gap:2px;background:none;border:0;padding:0}
+.mt{width:6px;height:100%;background:#101113;position:relative;border-radius:1px;overflow:hidden}.mt i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#ff3b30 0,#ffd23c 12%,#3fd15a 30%)}.mt i.ov{box-shadow:inset 0 4px 0 #ff3b30}.mt b{position:absolute;left:0;right:0;height:2px;background:#ffd84a;opacity:0}
+.fd{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:22px;height:100%;background:transparent;margin:0}
+.fd::-webkit-slider-runnable-track{width:4px;background:#111;border-radius:2px}.fd::-moz-range-track{width:4px;background:#111}
+.fd::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:12px;border-radius:2px;background:linear-gradient(#f2f2f2,#9a9ca2 45%,#3a3b3f 50%,#a9abb0 55%,#e0e0e0);border:1px solid #111;margin-left:-9px}
+.fd::-moz-range-thumb{width:20px;height:11px;border-radius:2px;background:linear-gradient(#f2f2f2,#9a9ca2 45%,#3a3b3f 50%,#a9abb0 55%,#e0e0e0);border:1px solid #111}
+.gn{font:10px monospace;color:#e6e6e6}.tgt{width:100%;background:#2b2c30;border:0;border-radius:2px;font-size:9.5px!important;color:#d0d4db!important;padding:1px 0;white-space:nowrap;font-weight:700}
+.tools{display:flex;gap:1px}.tl{height:15px;min-width:14px;padding:0 1px;border-radius:3px;border:1px solid #111;background:#5c5f66;font-size:9px;display:flex;align-items:center;justify-content:center}.tl.on{background:#e8e8e8;color:#111}
+.cr{display:flex;flex-direction:column;gap:3px;margin-left:8px;background:#232428;border:1px solid #4a4d53;border-radius:5px;padding:3px}
+.crh{background:none;border:0;color:#9fb5d9;font-size:10px;letter-spacing:.05em}.crs{display:flex;gap:3px}.crg{display:grid;grid-template-columns:1fr;gap:3px;align-content:start}
+.crb{font-size:10px!important;padding:3px 6px;border-radius:3px;border:1px solid #111;background:#4a4d53;white-space:nowrap}.crb.on{background:#e0c13a;color:#111!important}
+.setp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:#3b3d42;border:1px solid #6b6f78;border-radius:6px;padding:6px 8px;margin-top:-3px}
+.setp b{color:#fff;margin-right:6px}.sl{color:#aab0ba;margin-left:6px}.sx{background:#55585f;border:1px solid #111;border-radius:3px;padding:4px 9px;min-height:28px}.sx.on{background:#e8e8e8;color:#111!important}.sx.on.r{background:#e2453c;color:#fff!important}.sx.cl{flex:none;width:auto;margin-left:12px}
+.tmnote{direction:rtl;font:13px Heebo;color:#b9c2d0;margin:6px 4px 0}.tmnote b{color:#fff}
+table{border-collapse:collapse;width:100%;margin-top:10px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
+.big{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1}
+@media(max-width:600px){.card{padding:14px}.tabs button{flex:1 1 40%}}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .4s}.fb{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1 id="ttl">סימולטור כרטיס הקול Fireface 802</h1>
+  <div class="cardp" role="group" aria-label="בחירת כרטיס קול"><span>על איזה כרטיס מתרגלים?</span><button data-card="ff">RME Fireface 802</button><button data-card="ur">Steinberg UR22mkII</button></div>
+  <p class="sub">לחצו על כל שקע, כפתור או ערוץ כדי ללמוד מה הוא עושה. כשתהיו מוכנים — עברו לתרגול.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="front">פאנל קדמי</button>
+    <button role="tab" data-v="rear">פאנל אחורי</button>
+    <button role="tab" data-v="tm">TotalMix</button>
+    <button role="tab" data-v="cab">כבלים ומחברים</button>
+    <button role="tab" data-v="snd">צלילים</button>
+    <button role="tab" data-v="ex">תרגול עם ציון</button>
+    <button class="lsn" id="lsn" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="8" rx="2" fill="currentColor"/></svg><span>האזנה</span></button><span id="lst" class="lst"></span>
+  </div>
+  <div id="view"></div>
+</div>
+<script>
+{
+/* ===== הגדרת טופס גוגל למורה (אופציונלי) =====
+   הדביקו כאן קישור לטופס ומזהי שדות (entry.XXXX) כדי שהתלמיד יוכל לשלוח ציון בלחיצה. */
+const FORM={url:'',name:'',score:'',detail:''};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+let card='ff';try{if(localStorage.getItem('simcard')==='ur')card='ur'}catch(e){}
+let view='front',infoId=card==='ur'?'U1':'F9',dev,ex=null,LD,XD;
+const OUTS=[['AN12','AN 1/2','Main'],['AN34','AN 3/4',''],['AN56','AN 5/6',''],['AN78','AN 7/8',''],['AS12','AS 1/2',''],['AD12','A 1/2',''],['PH910','PH 9/10','Phones 1'],['PH1112','PH 11/12','Phones 2']];
+const PBS=[['P12','AN 1/2'],['P34','AN 3/4'],['P56','AN 5/6'],['P78','AN 7/8'],['P910','PH 9/10'],['P1112','PH 11/12'],['PAS','AS 1/2']];
+function fresh(){const ch={};for(const n of [1,2,9,10,11,12])ch[n]={g:6,p48:false,inst:false};const sends={};OUTS.forEach(o=>sends[o[0]]={});return{ch,sends,ur:{mix:50,ph:70,out:60,ps:'usb'},out:'AN12',on:true,demo:'',set:null,ms:{},outv:{},misc:{}}}
+LD=dev=fresh();XD=fresh();
+
+const INFO={
+ F:n=>['כניסה '+n+' – Mic / Line / Inst (קומבו)','שקע קומבו: באמצע שקע ‎6.3 מ"מ (TRS/TS) ומסביבו שקע XLR. ב־XLR מחברים מיקרופון — הכניסה עוברת דרך פרה־אמפ שמגביר את האות החלש של המיקרופון (Gain מ־‎+6 עד ‎+60dB). בשקע ה־6.3 מחברים קו (Line) או כלי נגינה — גיטרה ובס מחברים ישירות כשכפתור INST דולק. ארבע כניסות כאלה (9–12) יש רק בפאנל הקדמי.'],
+ G:n=>['Gain – ערוץ '+n,'הגבר הפרה־אמפ. מעלים עד שהשירה/הנגינה הכי חזקה מגיעה בערך לשליש העליון של המד, בלי להגיע לאדום (Clip). הטווח: ‎+6 עד ‎+60dB. בסימולטור: גררו למעלה/למטה, או הקישו כדי לקפוץ ב־10dB. בזמן הכיוון מסתכלים על נורת SIG.'],
+ P:n=>['48V Phantom Power – ערוץ '+n,'מתח של 48 וולט שעובר בכבל ה־XLR אל המיקרופון. מיקרופון קונדנסר חייב אותו כדי לעבוד. מיקרופון דינמי לא צריך אותו. כלל עבודה: מחברים את הכבל, מנמיכים מוניטורים, ורק אז מדליקים 48V. לא מדליקים 48V לכלי נגינה או למכשיר קו. בכרטיס הזה 48V מופעל מתוך TotalMix, והנורה האדומה בפאנל הקדמי מראה שהוא דולק.'],
+ I:n=>['INST (Hi‑Z) – ערוץ '+n,'מעביר את הכניסה משקע ה־XLR לשקע ה־TS בעכבה גבוהה (Hi‑Z), שמתאימה לגיטרה חשמלית ולבס שמחוברים ישירות בכבל 6.3. בלי INST הצליל של הגיטרה יוצא חלש ו"עמום". למיקרופון או לקלידים — INST כבוי. בסימולטור מפעילים אותו ב־TotalMix, והנורה הצהובה בפאנל הקדמי מראה שהוא פעיל.'],
+ PH1:['אוזניות 1 (יציאות 9/10)','יציאת אוזניות סטריאו (TRS ‎6.3). ב־TotalMix היא נקראת PH 9/10. אפשר לבנות לה מיקס נפרד — למשל מיקס לזמר בחדר ההקלטה.'],
+ PH2:['אוזניות 2 (יציאות 11/12)','יציאת אוזניות שנייה. ב־TotalMix: PH 11/12. מיקס נפרד מאוזניות 1 — כך שני נגנים יכולים לשמוע דברים שונים.'],
+ VOL:['ווליום אוזניות','מסובב את עוצמת יציאת האוזניות. מתחילים תמיד נמוך ומעלים לאט.'],
+ S:n=>['נורת SIG – כניסה '+n,'נורה דו־צבעית: ירוקה = יש אות (מ־‎−46dBFS), אדומה = עומס/Clip (‎0dBFS). מכוונים Gain כך שהנורה ירוקה ורק לעיתים רחוקות מהבהבת באדום. אם היא לא נדלקת בכלל — בדקו כבל, Gain, ולמיקרופון קונדנסר: 48V.'],
+ STWC:['נורת WC (Word Clock)','נדלקת כשמגיע שעון תקין לכניסת Word Clock מאחור. מהבהבת כשיש נעילה אבל השעון לא מסונכרן עם השאר (SyncCheck).'],
+ STAES:['נורת AES','נדלקת כשיש אות דיגיטלי תקין בכניסת AES/EBU. מהבהבת כשאינו מסונכרן.'],
+ STADAT1:['נורת ADAT1','נדלקת כשיש אות תקין בכניסה האופטית ADAT 1. מהבהבת כשאינו מסונכרן.'],
+ STADAT2:['נורת ADAT2','נדלקת כשיש אות תקין בכניסה האופטית ADAT 2 (או SPDIF).'],
+ STMI:['נורת MIDI IN','מהבהבת כשמגיע מידע MIDI לכניסת MIDI IN — למשל כשמנגנים על מקלדת מחוברת.'],
+ STMO:['נורת MIDI OUT','מהבהבת כשהכרטיס שולח מידע MIDI החוצה.'],
+ STUSB:['נורת USB','ירוקה כשהחיבור למחשב פעיל. כבויה = אין חיבור USB או שהחיבור נקטע — הדבר הראשון לבדוק כשאין סאונד.'],
+ STCC:['נורת CC','צהובה כשהכרטיס במצב Class Compliant (עבודה בלי דרייבר, למשל עם iPad). המצב נבחר בכפתור בפאנל האחורי.'],
+ PWR:['מתג הפעלה','מדליק ומכבה את הכרטיס (נסו ללחוץ — הנורות ייכבו). סדר בטוח: מדליקים את הכרטיס ואת המחשב, ורק בסוף את המוניטורים. מכבים בסדר הפוך — מוניטורים קודם.'],
+ LI:n=>['Line In '+n+' (אחורי)','כניסת קו מאוזנת (TRS ‎6.3). מיועדת למכשירים ברמת Line: קלידים/סינתיסייזר, יציאה של מיקסר DJ או קונטרולר, מחשב/טלפון, פרה־אמפ חיצוני. אין כאן פרה־אמפ למיקרופון ואין 48V. ב־TotalMix (סמל המפתח) אפשר להוסיף Gain של 0 עד ‎+12dB ולבחור Level: ‏‎+4 dBu או LoGain.'],
+ LO:n=>['Line Out '+n+' (אחורי)','יציאת קו מאוזנת (TRS ‎6.3). בדרך כלל יציאות 1/2 מחוברות למוניטורים (רמקולי הסטודיו): 1 = שמאל, 2 = ימין. שאר היציאות — לציוד חיצוני או לרמקולים נוספים.'],
+ AESI:['AES/EBU In','כניסה דיגיטלית מקצועית: 2 ערוצים בכבל XLR מיוחד (110 אוהם). לציוד דיגיטלי כמו ממירים או מעבדי אפקטים.'],
+ AESO:['AES/EBU Out','יציאה דיגיטלית 2 ערוצים בכבל XLR של 110 אוהם.'],
+ A1I:['ADAT 1 In (אופטי)','כבל אופטי (Toslink) שמעביר 8 ערוצים דיגיטליים (ב־48kHz). כך מוסיפים לכרטיס עוד 8 כניסות — למשל פרה־אמפ חיצוני עם 8 מיקרופונים לתופים.'],
+ A1O:['ADAT 1 Out (אופטי)','8 ערוצים דיגיטליים החוצה בכבל אופטי.'],
+ A2I:['ADAT 2 / SPDIF In','עוד 8 ערוצי ADAT, או במקום זה כניסת SPDIF אופטית (2 ערוצים).'],
+ A2O:['ADAT 2 / SPDIF Out','עוד 8 ערוצי ADAT החוצה, או SPDIF אופטי.'],
+ WCI:['Word Clock In (BNC)','כשמחברים כמה מכשירים דיגיטליים, כולם צריכים "שעון" משותף כדי שלא יהיו קליקים. כאן נכנס שעון ממכשיר אחר.'],
+ WCO:['Word Clock Out (BNC)','שולח את השעון של ה־Fireface למכשירים דיגיטליים אחרים.'],
+ MI:['MIDI In','MIDI הוא לא סאונד — זה מידע: איזה תו נלחץ, באיזה חוזק, הזזת כפתורים. כאן מחברים כבל מ־MIDI OUT של המקלדת או הקונטרולר. (OUT של המכשיר ⟵ IN של הכרטיס.)'],
+ MO:['MIDI Out','שולח מידע MIDI מהמחשב למכשיר חיצוני — למשל לנגן סינתיסייזר מתוך התוכנה. מתחבר ל־MIDI IN של המכשיר.'],
+ USB:['USB','החיבור למחשב. דרכו עוברים כל ערוצי האודיו וה־MIDI בין הכרטיס לתוכנת ההקלטה. (בדגם 802 הוותיק יש גם FireWire.)'],
+ IEC:['חשמל','כבל חשמל רגיל לכרטיס (ספק פנימי).']
+};
+function info(id){const m=id.match(/^([A-Z]+?)(\d+)$/);let e=INFO[id];if(!e&&m&&typeof INFO[m[1]]=='function')e=INFO[m[1]](m[2]);if(!e&&m)e=INFO[m[1]+m[2]];return e||['',''];}
+
+/* ===== drawing ===== */
+const P=(id,cls,label,inner='')=>`<button class="port${portCls(id)}" data-p="${id}" aria-label="${esc(label)}"><span class="${cls}">${inner}</span>${esc(label)}</button>`;
+function portCls(id){if(view==='ex'&&ex&&ex.sides&&T[ex.i]&&T[ex.i].stereo){syncSide();const L=ex.sides[0].port===id,R=ex.sides[1].port===id;if(L||R)return (ex.side===(L?0:1)?' sel':' sel sel2')+'" data-lr="'+(L&&R?'L+R':L?'L':'R')}if(view==='ex'&&ex&&ex.port===id)return ' sel';if(view!=='ex'&&infoId===id)return ' info';return ''}
+const TG=(n,k,txt,c)=>`<button class="tg ${c}${dev.ch[n][k]?' on':''}" data-t="${n}:${k}" aria-pressed="${dev.ch[n][k]}">${txt}</button>`;
+const rot=g=>-135+(g-6)/54*270;
+const SRCS=[['','ללא'],['dyn','מיקרופון דינמי'],['cond','מיקרופון קונדנסר'],['inst','גיטרה חשמלית'],['line','קלידים']];
+function srcOn(n){if(view==='ex'&&ex&&ex.i<T.length){const t=T[ex.i];if(t.live&&t.live[n])return t.live[n];return ex.port===inP(n)?t.st||'':''}return n===DEMO()?dev.demo:''}
+function sig(n){const t=srcOn(n),c=dev.ch[n];if(!t||!dev.on)return'';if(t==='cond'&&!c.p48)return'';if(t==='line'&&c.p48)return'';
+ const clip={cond:54,dyn:58,inst:48,line:30}[t]||60,min=t==='line'?6:t==='inst'?12:20;if(c.g>=clip)return'r';return c.g>=min?'g':''}
+const L=(id,c,txt)=>`<span><button class="led ${c}" data-i="${id}" aria-label="${txt}"></button>${txt}</span>`;
+function front(){if(card==='ur')return urFront();
+ const on=dev.on,t=view==='ex'&&ex&&ex.i<T.length?T[ex.i]:null;
+ let chs='';for(let n=9;n<=12;n++){const c=dev.ch[n];chs+=`<div class="ch">
+ <button class="knob" data-k="${n}" aria-label="Gain ערוץ ${n}: ${c.g} dB" style="transform:rotate(${rot(c.g)}deg)"></button><span class="gv">GAIN ${c.g} dB</span>
+ <div class="leds l3">${L('S'+n,sig(n),'SIG')}${L('P'+n,c.p48?'r':'','48V')}${L('I'+n,c.inst?'y':'','INST')}</div>
+ ${P('F'+n,'combo',''+n,'<i></i><i></i><i></i>')}</div>`}
+ const usb=t&&t.st==='pc'?ex.port==='USB':true;
+ return `<div class="scroll"><div class="rack${on?'':' off'}">
+ <div class="zone logo"><b>RME</b><span>Fireface 802</span></div>
+ <div class="zone"><span class="zl">MIC / LINE / INST</span><div class="row">${chs}</div></div>
+ <div class="zone"><span class="zl">STATE</span><div class="leds">
+  ${['WC','AES','ADAT1','ADAT2'].map(k=>`<button class="led" data-i="ST${k}" aria-label="${k}"></button><span>${k}</span>`).join('')}
+  <button class="led ${t&&ex.port==='MI'?'g blink':''}" data-i="STMI" aria-label="MIDI In"></button><span>MIDI IN</span>
+  <button class="led" data-i="STMO" aria-label="MIDI Out"></button><span>MIDI OUT</span>
+  <button class="led ${usb?'g':''}" data-i="STUSB" aria-label="USB"></button><span>USB</span>
+  <button class="led" data-i="STCC" aria-label="CC"></button><span>CC</span></div></div>
+ <div class="zone"><span class="zl">PHONES</span><div class="row">
+  <div class="ch"><button class="knob small" data-i="VOL" aria-label="Volume"></button><span class="gv">VOL</span>${P('PH1','jack','1')}</div>
+  <div class="ch"><button class="knob small" data-i="VOL" aria-label="Volume"></button><span class="gv">VOL</span>${P('PH2','jack','2')}</div></div></div>
+ <div class="zone" style="justify-content:center">${P('PWR','pwr','POWER')}</div>
+ </div></div>${view==='ex'?'':`<div class="demo"><span>חברו מקור לדוגמה לכניסה 9 וראו את נורת SIG:</span>${SRCS.map(x=>`<button data-d="${x[0]}" aria-pressed="${dev.demo===x[0]}">${x[1]}</button>`).join('')}</div>`}
+ <p class="hint">בכרטיס האמיתי 48V ו־INST מופעלים מתוך TotalMix — בפאנל הקדמי יש רק נורות. בטלפון: גללו את הפאנל לצדדים. Gain: גררו את הכפתור או הקישו עליו.</p>`}
+function rear(){if(card==='ur')return urRear();
+ let li='',lo='';for(let n=1;n<=8;n++){li+=P('LI'+n,'jack',''+n);lo+=P('LO'+n,'jack',''+n)}
+ return `<div class="scroll"><div class="rack">
+ <div class="zone"><span class="zl">LINE IN 1–8</span><div class="grid4">${li}</div></div>
+ <div class="zone"><span class="zl">LINE OUT 1–8</span><div class="grid4">${lo}</div></div>
+ <div class="zone"><span class="zl">AES/EBU</span><div class="row">${P('AESI','xlr','IN','<i></i><i></i><i></i>')}${P('AESO','xlr','OUT','<i></i><i></i><i></i>')}</div></div>
+ <div class="zone"><span class="zl">ADAT 1 · ADAT 2/SPDIF</span><div class="grid4" style="grid-template-columns:repeat(2,auto)">${P('A1I','opt','1 IN')}${P('A1O','opt','1 OUT')}${P('A2I','opt','2 IN')}${P('A2O','opt','2 OUT')}</div></div>
+ <div class="zone"><span class="zl">WORD CLOCK</span>${P('WCI','bnc','IN')}${P('WCO','bnc','OUT')}</div>
+ <div class="zone"><span class="zl">MIDI</span>${P('MI','din','IN')}${P('MO','din','OUT')}</div>
+ <div class="zone" style="justify-content:space-around">${P('USB','usb','USB')}${P('IEC','iec','POWER')}</div>
+ </div></div><p class="hint">הסידור מפושט מעט לצורך לימוד; השקעים והתפקידים זהים לכרטיס.</p>`}
+const WR=`<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M11.5 1.5a3.5 3.5 0 0 0-3.3 4.6L1.8 12.5a1.2 1.2 0 0 0 1.7 1.7l6.4-6.4a3.5 3.5 0 0 0 4.6-3.3l-2 1.2-1.6-.4-.4-1.6 1.2-2z" fill="currentColor"/></svg>`;
+const OUTN=id=>(OUTS.find(o=>o[0]===id)||[])[1];
+const fdb=v=>!v?'-∞':(v>=78?((v-78)*6/22):((v-78)*0.9)).toFixed(1);
+function strip(id,name,kind,st){const out=kind==='out',cur=out&&dev.out===id;
+ const v=out?(dev.outv[id]??78):(dev.sends[dev.out][id]||0),m=dev.ms['m'+id],s=dev.ms['s'+id];
+ const meters=st?`<div class="mt" data-mt="${id}"><i></i><b></b></div><div class="mt" data-mt="${id}"><i></i><b></b></div>`:`<div class="mt" data-mt="${id}"><i></i><b></b></div>`;
+ return`<div class="st${st?' w':''}${out?(cur?' cur':' dim'):''}">
+ <button class="nm" ${out?`data-o="${id}" aria-pressed="${cur}"`:'data-i="TMname"'}>${name}</button>
+ <button class="pan" data-i="TMpan" aria-label="Pan"><i></i></button>
+ <div class="msr"><button class="mb${m?' on':''}" data-ms="m${id}">M</button><button class="sb${s?' on':''}" data-ms="s${id}">${out?'C':'S'}</button></div>
+ <button class="lv" data-lv="${id}" data-i="TMlvl">-∞</button>
+ <div class="mf"><button class="mts" data-i="TMmeter" aria-label="Meter">${meters}</button><input type="range" class="fd" min="0" max="100" value="${v}" ${out?`data-fo="${id}"`:`data-f="${id}"`} aria-label="${name} fader"></div>
+ <span class="gn" data-gn="${id}">${fdb(v)}</span>
+ ${out?'<span class="tgt">&nbsp;</span>':`<button class="tgt" data-i="TMtgt">${OUTN(dev.out)}</button>`}
+ <div class="tools"><button class="tl${dev.set===id?' on':''}" data-set="${id}" aria-label="Settings ${name}">${WR}</button><button class="tl" data-i="TMeq">EQ</button><button class="tl" data-i="TMeq">D</button></div></div>`}
+function setPanel(){const id=dev.set;if(!id)return'';const X=(k,t)=>`<button class="sx${dev.misc[id+k]?' on':''}" data-x="${id+k}">${t}</button>`;let b='';
+ const n=+(id.match(/^AN(\d+)$/)||[])[1];
+ if(n>=9)b=`<button class="sx${dev.ch[n].p48?' on r':''}" data-t="${n}:p48">48V</button><button class="sx${dev.ch[n].inst?' on':''}" data-t="${n}:inst">Inst</button>`;
+ else if(n)b=`<span class="sl">Gain</span><button class="sx" data-i="TMtool">0 dB</button><span class="sl">Level</span>${X('L4','+4 dBu')}${X('LL','LoGain')}`;
+ else if(OUTN(id))b=`<span class="sl">Level</span>${X('a','-10 dBV')}${X('b','+4 dBu')}${X('c','HiGain')}${X('lb','Loopback')}${X('nt','No Trim')}`;
+ return`<div class="setp"><b>Settings – ${OUTN(id)||id.replace('AN','AN ').replace('AS','AS ')}</b>${b}${X('st','Stereo')}${X('ph','Phase L')}${X('fx','FX Send')}<button class="sx cl" data-set="${id}">✕</button></div>`}
+function tm(){
+ const ins=[...Array(12)].map((_,i)=>strip('AN'+(i+1),'AN '+(i+1),'in')).join('')+strip('AS1','AS 1','in')+strip('AS2','AS 2','in');
+ const pbs=PBS.map(p=>strip(p[0],p[1],'pb',1)).join('');
+ const outs=OUTS.filter(o=>!o[2]).map(o=>strip(o[0],o[1],'out',1)).join('');
+ const cr=OUTS.filter(o=>o[2]).map(o=>strip(o[0],o[2],'out',1)).join('');
+ const inSet=dev.set&&/^AN|^AS\d$/.test(dev.set)&&!OUTN(dev.set),pbSet=dev.set&&PBS.some(p=>p[0]===dev.set),outSet=dev.set&&OUTN(dev.set);
+ const CB=['Dim','Recall','Speaker B','Mono','Talkback','External Input','Mute FX'].map(k=>`<button class="crb${dev.misc['cr'+k]?' on':''}" data-x="cr${k}">${k}</button>`).join('');
+ return`<div class="scroll"><div class="tmx">
+ <button class="cs" data-i="TMcs"><span class="dvs">Fireface 802 ▾</span><span>DSP <i class="dsp"></i></span><span>Undo</span><span>Redo</span><span class="gm${Object.keys(dev.ms).some(k=>k[0]=='m'&&dev.ms[k])?' on':''}">Mute</span><span class="gs${Object.keys(dev.ms).some(k=>k[0]=='s'&&dev.ms[k])?' on':''}">Solo</span><span>Fader</span><span>FX</span></button>
+ <div class="tmb">
+ <button class="vo" data-i="TMvo"><b>VIEW OPTIONS</b><small>Routing Mode</small><span class="on">Submix</span><span>Free</span><small>Level Meters</small><span>Post FX</span><span>RMS</span><small>Show</small><span>FX</span><span class="on">Trim</span><span>2 Row</span><span>Names</span></button>
+ <div class="rows">
+ <div class="tr"><button class="rl" data-i="TM1">HARDWARE INPUTS</button><div class="sts">${ins}</div></div>${inSet?setPanel():''}
+ <div class="tr"><button class="rl" data-i="TM2">SOFTWARE PLAYBACK</button><div class="sts">${pbs}</div></div>${pbSet?setPanel():''}
+ <div class="tr"><button class="rl" data-i="TM3">HARDWARE OUTPUTS</button><div class="sts">${outs}<div class="cr"><button class="crh" data-i="TMcr">CONTROL ROOM</button><div class="crs">${cr}<div class="crg">${CB}</div></div></div></div></div>${outSet?setPanel():''}
+ </div></div>
+ <p class="tmnote">${eng.on?`מאזינים דרך: ${['AN12','PH910','PH1112'].map(o=>`<button class="crb${(dev.listen||dev.out)===o?' on':''}" data-lo="${o}">${OUTS.find(x=>x[0]===o)[2]}</button>`).join(' ')} · `:''}עורכים עכשיו את המיקס של: <b>${OUTN(dev.out)}${(OUTS.find(o=>o[0]===dev.out)||[])[2]?' ('+OUTS.find(o=>o[0]===dev.out)[2]+')':''}</b> — הפיידרים בשורות העליונות שולחים ליציאה הזו.</p>
+ </div></div>`}
+/* meters */
+function lvlOf(id){const n=+(id.match(/^AN(\d+)$/)||[])[1];if(n>=9){const g=sig(n);return g==='r'?-0.5:g==='g'?-18+dev.ch[n].g/6:null}
+ const o=OUTS.find(x=>x[0]===id);if(o){let best=null;for(const k in dev.sends[id]){const v=dev.sends[id][k];if(!v)continue;const L=lvlOf(k);if(L==null)continue;const r=L+(+fdb(v));best=best==null?r:Math.max(best,r)}if(best==null)return null;const ov=+fdb(dev.outv[id]??78);return Math.min(0,best+ov)}return null}
+let mtTimer=setInterval(()=>{if(view!=='tm'&&!(view==='ex'&&ex&&(ex.sub||T[ex.i]?.v)==='tm'))return;const cache={};
+ document.querySelectorAll('[data-mt]').forEach(m=>{const id=m.dataset.mt;if(!(id in cache))cache[id]=lvlOf(id);let L=cache[id];
+  if(L==null){m.firstChild.style.height='0';m.lastChild.style.bottom='0';m.lastChild.style.opacity=0;return}
+  const j=L+(Math.random()*6-4),p=Math.max(0,Math.min(100,(j+60)/60*100));m.firstChild.style.height=p+'%';m.firstChild.className=j>-0.6?'ov':'';m.lastChild.style.opacity=1;m.lastChild.style.bottom=Math.min(100,p+4)+'%'});
+ for(const id in cache){const e=document.querySelector(`[data-lv="${id}"]`);if(e)e.textContent=cache[id]==null?'-∞':cache[id]>-0.6?'OVR':(cache[id]+Math.random()*2-1).toFixed(1)}},110);
+Object.assign(INFO,{
+ TMname:['שם הערוץ','לחיצה בוחרת את הערוץ; לחיצה כפולה (בתוכנה האמיתית) מאפשרת לתת לו שם, למשל "שירה".'],
+ TMpan:['Pan','שולח את האות שמאלה או ימינה ביציאה שנבחרה כרגע. במרכז האות יורד ב־3dB.'],
+ TMms:['Mute / Solo / Cue','M = Mute (השתקה). S = Solo (שומעים רק את הערוץ הזה). ביציאות יש C = Cue במקום Solo: מאזינים ליציאה הזו דרך המוניטורים/האוזניות.'],
+ TMlvl:['תצוגת רמה מספרית','מציגה את הרמה הנוכחית (RMS או Peak). OVR = עומס (Over).'],
+ TMmeter:['מד רמה','פס ירוק = רמת RMS, קו צהוב = Peak, אדום למעלה = Over. אם המד "מת" — אין אות: בדקו כבל, Gain, ולקונדנסר: 48V.'],
+ TMtgt:['יעד הניתוב','מראה לאיזו יציאה הפיידר של הערוץ שולח כרגע — היציאה שנבחרה בשורה התחתונה.'],
+ TMtool:['Settings (סמל המפתח)','פותח את הגדרות הערוץ. בכניסות 9–12: 48V (פנטום לקונדנסר) ו־Inst (מעביר את הכניסה מ־XLR לשקע ה־TS — Hi‑Z לגיטרה ובס). בכניסות 1–8: Gain ‏(0 עד ‎+12dB) ו־Level ‏(‎+4 dBu / LoGain). ביציאות: Level, Loopback ועוד.'],
+ TMeq:['EQ ו־D','פותחים את האקולייזר (EQ) ואת ה־Dynamics (קומפרסור/גייט/אקספנדר) של הערוץ, בתוך TotalMix.'],
+ TMcr:['Control Room','כאן נמצאות יציאת ה־Main (המוניטורים) ויציאות האוזניות. כפתורים: Dim (הנמכה מהירה), Recall, Speaker B (זוג רמקולים שני), Mono (בדיקת מונו), Talkback (מדברים לאוזניות של הנגנים), External Input, Mute FX.'],
+ TMcs:['Control Strip','השורה העליונה: בחירת המכשיר, מד עומס DSP, Undo/Redo, וכפתורי Mute/Solo כלליים — נדלקים כשערוץ כלשהו מושתק או בסולו.'],
+ TMvo:['View Options','Routing Mode: ‏Submix (ברירת מחדל — עובדים על מיקס של יציאה אחת) או Free. Level Meters: ‏Post FX ו־RMS. Show: ‏FX, Trim, 2 Row, Names.'],
+ TM1:['TotalMix – שורה עליונה: Hardware Inputs','הכניסות הפיזיות של הכרטיס: AN 1–8 (קו מאחור), AN 9–12 (המיקרופונים מקדימה), ו־AS 1/2 (AES), ADAT ועוד. 48V ו־Inst של כניסות 9–12 נמצאים ב־Settings (סמל המפתח) של הערוץ.'],
+ TM2:['TotalMix – שורה אמצעית: Software Playback','הסאונד שמגיע מהמחשב — מתוכנת ההקלטה, יוטיוב וכו\'. למשל הפלייבק שהזמר שומע באוזניות.'],
+ TM3:['TotalMix – שורה תחתונה: Hardware Outputs','היציאות הפיזיות. Main ‏(AN 1/2 — המוניטורים) ו־Phones 1/2 ‏(PH 9/10, PH 11/12) מופיעות בצד ימין, באזור Control Room. הרעיון החשוב (מצב Submix): לוחצים על שם של יציאה — היא נהיית בהירה והשאר מוחשכות — ואז הפיידרים בשתי השורות העליונות קובעים את המיקס שיוצא דרכה. לכל יציאה מיקס משלה.']});
+
+/* ===== illustrations: connectors, cables, devices ===== */
+const DEFS=`<defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset=".45" stop-color="#aeb5bd"/><stop offset="1" stop-color="#5b626a"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5e65"/><stop offset=".5" stop-color="#22252a"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#b8862a"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ead2"/><stop offset=".5" stop-color="#c9b78a"/><stop offset="1" stop-color="#7d6c44"/></linearGradient>
+<radialGradient id="gSun" cx=".55" cy=".5" r=".6"><stop offset="0" stop-color="#ffcf5a"/><stop offset=".6" stop-color="#d9581c"/><stop offset="1" stop-color="#4a160a"/></radialGradient>
+<radialGradient id="gBlu" cx=".55" cy=".5" r=".6"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".6" stop-color="#2a5bc8"/><stop offset="1" stop-color="#0f2255"/></radialGradient>
+<radialGradient id="gCone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#777"/><stop offset=".25" stop-color="#1a1a1a"/><stop offset=".9" stop-color="#3a3a3a"/><stop offset="1" stop-color="#111"/></radialGradient>
+<linearGradient id="gNi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c8ccd1"/><stop offset=".7" stop-color="#7c838b"/><stop offset="1" stop-color="#4a5057"/></linearGradient>
+<linearGradient id="gGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<radialGradient id="gDia" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d4a843"/><stop offset="1" stop-color="#6e4d12"/></radialGradient>
+<pattern id="mesh2" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path d="M0 0H3.2M0 0V3.2" stroke="#c4c9cf" stroke-width="1.1"/></pattern>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#b7bdc4"/><circle cx="2.5" cy="2.5" r="1.35" fill="#3a3f45"/></pattern></defs>`;
+const CN={xlrM:'XLR זכר',xlrF:'XLR נקבה',ts:'6.3 TS',trs:'6.3 TRS',din:'MIDI DIN',usbA:'USB-A',usbB:'USB-B',rca:'RCA',opt:'אופטי'};
+const BACK={xlrM:112,xlrF:112,ts:100,trs:100,din:96,usbA:84,usbB:84,rca:84,opt:84};
+const grip=x=>[0,1,2,3].map(i=>`<rect x="${x+i*9}" y="-11" width="3" height="22" fill="#000" opacity=".35"/>`).join('');
+function conn(t){const xb=`<rect x="-112" y="-9" width="36" height="18" rx="6" fill="url(#gB)"/><rect x="-80" y="-14" width="62" height="28" rx="5" fill="url(#gM)"/><rect x="-62" y="-14" width="2" height="28" fill="#000" opacity=".2"/>`;
+ switch(t){
+ case'xlrM':return xb+`<rect x="-20" y="-13" width="12" height="26" rx="2" fill="url(#gM)" stroke="#555" stroke-width=".8"/>${[-7,0,7].map(y=>`<rect x="-9" y="${y-1.8}" width="17" height="3.6" rx="1.8" fill="url(#gG)" stroke="#7a5a18" stroke-width=".5"/>`).join('')}`;
+ case'xlrF':return xb+`<rect x="-20" y="-14" width="20" height="28" rx="3" fill="url(#gM)"/><rect x="-2" y="-12" width="2.5" height="24" fill="#1a1a1a"/><rect x="-46" y="-20" width="13" height="7" rx="2" fill="#d5d9de" stroke="#666"/>`;
+ case'ts':case'trs':{const body=`<rect x="-100" y="-11" width="62" height="22" rx="7" fill="url(#gB)"/>${grip(-90)}<rect x="-40" y="-8" width="10" height="16" rx="2" fill="url(#gM)"/>`;
+  return t==='ts'?body+`<rect x="-30" y="-5" width="24" height="10" fill="url(#gM)"/><rect x="-6" y="-5" width="3.5" height="10" fill="#111"/><path d="M-2.5 -5H2Q9 -5 9 0Q9 5 2 5H-2.5Z" fill="url(#gM)"/>`
+  :body+`<rect x="-30" y="-5" width="17" height="10" fill="url(#gM)"/><rect x="-13" y="-5" width="3.5" height="10" fill="#111"/><rect x="-9.5" y="-5" width="6" height="10" fill="url(#gM)"/><rect x="-3.5" y="-5" width="3.5" height="10" fill="#111"/><path d="M0 -5H3Q9 -5 9 0Q9 5 3 5H0Z" fill="url(#gM)"/>`}
+ case'din':return`<rect x="-96" y="-12" width="76" height="24" rx="9" fill="url(#gB)"/>${grip(-84)}<rect x="-22" y="-11" width="22" height="22" rx="3" fill="url(#gM)"/><rect x="-2" y="-11" width="2" height="22" fill="#555"/>`;
+ case'usbA':return`<rect x="-84" y="-11" width="70" height="22" rx="4" fill="#2b2e33"/><rect x="-16" y="-6" width="30" height="12" fill="url(#gM)" stroke="#666" stroke-width=".6"/><rect x="2" y="-3.5" width="5" height="2.5" fill="#333"/><rect x="2" y="1" width="5" height="2.5" fill="#333"/>`;
+ case'usbB':return`<rect x="-84" y="-12" width="72" height="24" rx="4" fill="#2b2e33"/><path d="M-14 -9H1L6 -4V9H-14Z" fill="url(#gM)" stroke="#666" stroke-width=".6"/>`;
+ case'rca':return`<rect x="-84" y="-9" width="66" height="18" rx="5" fill="#b8282d"/><rect x="-70" y="-9" width="2" height="18" fill="#000" opacity=".25"/><rect x="-18" y="-7" width="18" height="14" fill="url(#gM)"/><rect x="-6" y="-7" width="1.5" height="14" fill="#555"/><rect x="0" y="-1.8" width="11" height="3.6" rx="1.5" fill="url(#gG)"/>`;
+ case'opt':return`<rect x="-84" y="-10" width="70" height="20" rx="4" fill="#1d1f22"/><rect x="-14" y="-6" width="18" height="12" rx="3" fill="#3a3d42"/><circle cx="4" cy="0" r="2" fill="#e33"/>`;
+ }return''}
+function face(t,x,y){if(t==='xlrM')return`<g transform="translate(${x},${y})"><circle r="17" fill="url(#gM)" stroke="#555"/><circle r="13" fill="#2a2d31"/>${[[-5,-4],[5,-4],[0,5]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.8" fill="url(#gG)"/>`).join('')}</g>`;
+ if(t==='xlrF')return`<g transform="translate(${x},${y})"><circle r="17" fill="#2a2d31" stroke="#9aa1aa" stroke-width="3"/>${[[-5,-4],[5,-4],[0,5]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#000" stroke="#aaa"/>`).join('')}<rect x="-3" y="-16" width="6" height="4" fill="#9aa1aa"/></g>`;
+ if(t==='din')return`<g transform="translate(${x},${y})"><circle r="16" fill="#2a2d31" stroke="#9aa1aa" stroke-width="3"/>${[150,105,90,75,30].map((a,i)=>{const r=i===2?2:8,q=a*Math.PI/180;return`<circle cx="${(r*Math.cos(q)).toFixed(1)}" cy="${(-r*Math.sin(q)+2).toFixed(1)}" r="1.8" fill="url(#gG)"/>`}).join('')}</g>`;return''}
+const gender=t=>t==='xlrM'?'זכר – פינים':t==='xlrF'?'נקבה – חורים':'';
+const CAB={xlrFM:{n:'XLR נקבה ↔ XLR זכר',e:['xlrF','xlrM'],d:'כבל מיקרופון'},xlrMM:{n:'XLR זכר ↔ XLR זכר',e:['xlrM','xlrM']},xlrFF:{n:'XLR נקבה ↔ XLR נקבה',e:['xlrF','xlrF']},
+ ts:{n:'6.3 TS ↔ 6.3 TS',e:['ts','ts'],d:'כבל כלי נגינה (מונו)'},trs:{n:'6.3 TRS ↔ 6.3 TRS',e:['trs','trs'],d:'מאוזן / סטריאו'},trsxlr:{n:'6.3 TRS ↔ XLR זכר',e:['trs','xlrM']},
+ midi:{n:'MIDI ↔ MIDI',e:['din','din'],d:'DIN 5 פינים'},usb:{n:'USB-A ↔ USB-B',e:['usbA','usbB']},rca:{n:'RCA ↔ 6.3 TS',e:['rca','ts']},opt:{n:'אופטי ↔ אופטי',e:['opt','opt'],d:'Toslink / ADAT'}};
+const cabLbl=id=>`<b class="cl"><span>${CN[CAB[id].e[0]]}</span><span>↔</span><span>${CN[CAB[id].e[1]]}</span></b>`;
+function miniCable(id){const c=CAB[id];return`<svg viewBox="-6 -34 300 68" width="100%" role="img" aria-label="${c.n}">${DEFS}
+ <path d="M${BACK[c.e[0]]} 0C150 26 150 26 ${288-BACK[c.e[1]]} 0" stroke="#1b1d21" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <g transform="translate(0,0) scale(-1,1)">${conn(c.e[0])}</g><g transform="translate(288,0)">${conn(c.e[1])}</g></svg>`}
+/* devices: drawn in x 0..220, y 0..240 ; s=[x,y] socket */
+const DV={
+ dyn:{s:[208,120],l:'מיקרופון דינמי',o:'xlrM',g:`<circle cx="58" cy="120" r="42" fill="url(#mesh)" stroke="#8a9097" stroke-width="4"/><path d="M30 92Q58 80 86 92" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/><rect x="96" y="98" width="12" height="44" rx="3" fill="url(#gM)"/><path d="M108 100L198 110V130L108 140Z" fill="url(#gB)"/><rect x="196" y="107" width="12" height="26" rx="3" fill="url(#gM)"/>`},
+ cond:{s:[210,120],l:'מיקרופון קונדנסר',o:'xlrM',g:`
+ <path d="M150 170V214M112 218H188" stroke="#2a2c30" stroke-width="7" stroke-linecap="round"/><rect x="141" y="160" width="18" height="16" rx="3" fill="url(#gB)"/>
+ <ellipse cx="150" cy="120" rx="11" ry="56" fill="none" stroke="#1d1f23" stroke-width="7"/>
+ <path d="M8 120A44 44 0 0 1 52 76H108V164H52A44 44 0 0 1 8 120Z" fill="#17191c"/>
+ <circle cx="56" cy="120" r="30" fill="url(#gDia)"/><circle cx="56" cy="120" r="30" fill="none" stroke="#c9a24a" stroke-width="2" opacity=".8"/>
+ <path d="M8 120A44 44 0 0 1 52 76H108V164H52A44 44 0 0 1 8 120Z" fill="url(#mesh2)"/>
+ <path d="M8 120A44 44 0 0 1 52 76H108V164H52A44 44 0 0 1 8 120Z" fill="url(#gGloss)"/>
+ <path d="M8 120A44 44 0 0 1 52 76H108V164H52A44 44 0 0 1 8 120Z" fill="none" stroke="url(#gNi)" stroke-width="5"/>
+ <rect x="58" y="74" width="7" height="92" rx="2" fill="url(#gNi)"/>
+ <rect x="106" y="80" width="12" height="80" rx="3" fill="url(#gNi)"/>
+ <path d="M118 84H190Q198 84 198 92V148Q198 156 190 156H118Z" fill="url(#gC)"/><path d="M118 90H194" stroke="#fff" stroke-width="3" opacity=".5"/>
+ <rect x="143" y="64" width="14" height="112" rx="5" fill="none" stroke="#1d1f23" stroke-width="5"/>
+ <circle cx="176" cy="112" r="9" fill="#2a2520"/><path d="M176 117c-6-3-8-6-8-8a4 4 0 0 1 8-1a4 4 0 0 1 8 1c0 2-2 5-8 8z" fill="none" stroke="#e8d9b0" stroke-width="1.4"/>
+ <rect x="168" y="128" width="16" height="9" rx="4.5" fill="#2a2520"/><circle cx="180" cy="132.5" r="3.4" fill="#e8d9b0"/>
+ <rect x="198" y="100" width="12" height="40" rx="3" fill="url(#gNi)"/>${[0,1,2].map(i=>`<rect x="${200+i*3.5}" y="100" width="1" height="40" fill="#000" opacity=".3"/>`).join('')}`},
+ gtr:{s:[198,166],l:'גיטרה חשמלית',o:'jack',g:gtr('url(#gSun)',6)},
+ bass:{s:[198,166],l:'גיטרה בס',o:'jack',g:gtr('url(#gBlu)',4)},
+ keys:{s:[214,104],l:'קלידים',o:'jack',g:keys('OUT L')},
+ keys2:{s:[214,104],s2:[[214,104],[214,128]],l:'קלידים',o:'jack',g:keys('')+`<circle cx="214" cy="128" r="3.5" fill="#000" stroke="#aaa"/>`},
+ keysm:{s:[214,150],l:'קלידים',o:'din',g:keys('MIDI OUT')},
+ pc:{s:[206,182],l:'מחשב',o:'usbA',g:`<rect x="30" y="56" width="160" height="112" rx="7" fill="#222"/><rect x="38" y="64" width="144" height="94" fill="#1d2b3d"/>${[0,1,2,3].map(i=>`<rect x="44" y="${72+i*21}" width="132" height="16" fill="#2a4a6e"/><path d="M48 ${80+i*21}${Array.from({length:30},(_,k)=>`L${50+k*4} ${80+i*21+((k*37+i*11)%13-6)}`).join('')}" stroke="#8fd3ff" fill="none" stroke-width="1.2"/>`).join('')}<path d="M18 170H202L214 192H6Z" fill="url(#gM)"/><rect x="200" y="176" width="10" height="9" fill="#333"/>`},
+ dj:{s:[214,124],l:'קונטרולר DJ',o:'rca',g:`<rect x="6" y="64" width="208" height="120" rx="12" fill="#1e2126"/>${[52,132].map(x=>`<circle cx="${x}" cy="122" r="34" fill="#2c3036" stroke="#8a9097" stroke-width="2"/><circle cx="${x}" cy="122" r="22" fill="#15171a"/><circle cx="${x}" cy="122" r="4" fill="#ccc"/><rect x="${x-24}" y="162" width="14" height="10" rx="2" fill="#2fd36b"/><rect x="${x-6}" y="162" width="14" height="10" rx="2" fill="#ff8a1c"/>`).join('')}<rect x="176" y="80" width="4" height="70" fill="#555"/><rect x="190" y="80" width="4" height="70" fill="#555"/><rect x="172" y="104" width="12" height="8" fill="#ddd"/><rect x="186" y="122" width="12" height="8" fill="#ddd"/><rect x="208" y="112" width="8" height="24" fill="#444"/>`},
+ dj2:{s:[214,118],s2:[[214,114],[214,138]],l:'קונטרולר DJ',o:'rca',g:`<rect x="6" y="64" width="208" height="120" rx="12" fill="#1e2126"/>${[52,132].map(x=>`<circle cx="${x}" cy="122" r="34" fill="#2c3036" stroke="#8a9097" stroke-width="2"/><circle cx="${x}" cy="122" r="22" fill="#15171a"/><circle cx="${x}" cy="122" r="4" fill="#ccc"/><rect x="${x-24}" y="162" width="14" height="10" rx="2" fill="#2fd36b"/><rect x="${x-6}" y="162" width="14" height="10" rx="2" fill="#ff8a1c"/>`).join('')}<rect x="176" y="80" width="4" height="70" fill="#555"/><rect x="190" y="80" width="4" height="70" fill="#555"/><rect x="172" y="104" width="12" height="8" fill="#ddd"/><rect x="186" y="122" width="12" height="8" fill="#ddd"/><rect x="208" y="112" width="8" height="24" fill="#444"/><rect x="208" y="104" width="10" height="44" fill="#444"/><circle cx="214" cy="114" r="4" fill="#eee"/><circle cx="214" cy="138" r="4" fill="#d33"/>`},
+ mon:{s:[204,120],l:'מוניטור (רמקול סטודיו)',o:'xlrF',g:`<rect x="36" y="14" width="146" height="212" rx="12" fill="#1f2125"/><circle cx="109" cy="58" r="20" fill="#333"/><circle cx="109" cy="58" r="10" fill="url(#gCone)"/><circle cx="109" cy="148" r="56" fill="#2b2d31"/><circle cx="109" cy="148" r="48" fill="url(#gCone)"/><circle cx="109" cy="148" r="12" fill="#444"/><rect x="186" y="96" width="20" height="48" rx="4" fill="#3a3d42"/><circle cx="196" cy="120" r="7" fill="#111" stroke="#999"/>`},
+ hp:{s:[150,196],l:'אוזניות',o:'built',g:`<path d="M40 130A70 70 0 0 1 180 130" stroke="#222" stroke-width="12" fill="none"/><rect x="22" y="112" width="40" height="74" rx="18" fill="#2b2e33"/><rect x="158" y="112" width="40" height="74" rx="18" fill="#2b2e33"/><rect x="30" y="122" width="24" height="54" rx="12" fill="#555"/><rect x="166" y="122" width="24" height="54" rx="12" fill="#555"/><path d="M178 186Q170 200 150 196" stroke="#1b1d21" stroke-width="5" fill="none"/>`}
+};
+function gtr(fill,ns){return`<rect x="2" y="133" width="22" height="22" rx="4" fill="#3b2412"/><rect x="20" y="136" width="${ns>4?96:100}" height="16" fill="#8a5a2b"/>${Array.from({length:9},(_,i)=>`<rect x="${30+i*10}" y="136" width="1.5" height="16" fill="#ddd"/>`).join('')}
+ <path d="M118 104C140 88 160 112 176 104C204 92 214 134 206 150C200 168 214 186 186 194C160 202 150 176 128 186C106 196 96 166 106 144C112 132 102 116 118 104Z" fill="${fill}" stroke="#2a1205" stroke-width="2"/>
+ <path d="M126 124C140 118 150 128 162 124L170 168C150 176 140 170 128 176Z" fill="#f4efe6" opacity=".9"/><rect x="136" y="132" width="10" height="24" rx="3" fill="#111"/><rect x="154" y="132" width="10" height="24" rx="3" fill="#111"/><rect x="176" y="134" width="8" height="22" fill="url(#gM)"/>
+ ${Array.from({length:ns},(_,i)=>`<line x1="6" y1="${138+i*12/(ns-1)}" x2="180" y2="${138+i*12/(ns-1)}" stroke="#eee" stroke-width=".7"/>`).join('')}
+ ${[0,1,2].map(i=>`<circle cx="${172+i*8}" cy="${178-i*6}" r="4.5" fill="url(#gM)"/>`).join('')}<circle cx="198" cy="166" r="5" fill="#111" stroke="#aaa" stroke-width="2"/>`}
+function keys(lb){let k='';for(let i=0;i<14;i++)k+=`<rect x="${18+i*13}" y="118" width="12.4" height="52" rx="1.5" fill="#f7f7f4" stroke="#999" stroke-width=".5"/>`;
+ [0,1,3,4,5,7,8,10,11,12].forEach(i=>k+=`<rect x="${27+i*13}" y="118" width="8" height="32" rx="1" fill="#111"/>`);
+ return`<rect x="8" y="78" width="206" height="100" rx="8" fill="#2b2e33"/><rect x="18" y="88" width="50" height="18" rx="2" fill="#1a3b2a"/><text x="43" y="101" font-size="9" fill="#6f6" text-anchor="middle" font-family="monospace">PIANO 1</text>${[90,110,130,150,170].map(x=>`<circle cx="${x}" cy="97" r="6" fill="#111" stroke="#666"/>`).join('')}${k}<rect x="208" y="88" width="10" height="80" fill="#44474d"/><circle cx="214" cy="104" r="3.5" fill="#000" stroke="#aaa"/><circle cx="214" cy="150" r="4" fill="#000" stroke="#aaa"/>`}
+const PORTN=p=>!p?'':/^U[12]$/.test(p)?'MIC/LINE '+p.slice(1):({UPH:'PHONES',U5V:'5V DC',UUSB:'USB 2.0',UMO:'MIDI OUT',UMI:'MIDI IN',ULO1:'LINE OUT 1/L',ULO2:'LINE OUT 2/R'})[p]||/^F/.test(p)?'כניסה '+p.slice(1)+' (קדמי)':/^LI/.test(p)?'Line In '+p.slice(2):/^LO/.test(p)?'Line Out '+p.slice(2):({PH1:'Phones 1',PH2:'Phones 2',MI:'MIDI In',MO:'MIDI Out',USB:'USB',AESI:'AES In',AESO:'AES Out',A1I:'ADAT 1 In',A1O:'ADAT 1 Out',A2I:'ADAT 2 In',A2O:'ADAT 2 Out',WCI:'WC In',WCO:'WC Out',PWR:'Power',IEC:'חשמל'})[p]||p;
+function bench(t){if(t.stereo)return benchStereo(t);const D=DV[t.dv],[sx,sy]=D.s,IX=640,IY=120;let c='',fl='';
+ if(t.dv==='hp'){c=`<path d="M${sx} ${sy}C300 236 470 210 ${IX-100} ${IY}" stroke="#1b1d21" stroke-width="6" fill="none"/><g transform="translate(${IX},${IY})">${conn('trs')}</g>`}
+ else if(!ex.cable)c=`<path d="M${sx+4} ${sy}C320 ${sy+60} 470 ${IY+60} ${IX} ${IY}" stroke="#f28c28" stroke-width="3" stroke-dasharray="8 8" fill="none"/><text x="420" y="${Math.max(sy,IY)+56}" text-anchor="middle" font-size="18" font-weight="700" fill="#f28c28">בחרו כבל ↓</text>`;
+ else{const C=CAB[ex.cable],sym=C.e[0]===C.e[1],en=ex.end??0,a=C.e[en],b=C.e[1-en];if(!sym&&ex.end==null)fl=' opacity=".45"';
+  c=`<g${fl}><path d="M${sx+BACK[a]} ${sy}C${sx+BACK[a]+70} ${sy+70} ${IX-BACK[b]-70} ${IY+70} ${IX-BACK[b]} ${IY}" stroke="#1b1d21" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="translate(${sx},${sy}) scale(-1,1)">${conn(a)}</g><g transform="translate(${IX},${IY})">${conn(b)}</g>
+  ${face(a,sx+60,sy-42)}${gender(a)?`<text x="${sx+60}" y="${sy-64}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${gender(a)}</text>`:''}${face(b,IX-60,IY-42)}${gender(b)?`<text x="${IX-60}" y="${IY-64}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${gender(b)}</text>`:''}</g>`}
+ return`<svg class="bench" viewBox="0 0 760 245" role="img" aria-label="${esc(D.l)} מחובר לכרטיס">${DEFS}${D.g}
+ <circle cx="${sx}" cy="${sy}" r="13" fill="none" stroke="#f28c28" stroke-width="3"/><text x="110" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${esc(t.sock)}</text>
+ <rect x="${IX}" y="62" width="114" height="116" rx="8" fill="url(#gM)" stroke="#6d7480"/><rect x="${IX+8}" y="70" width="98" height="20" rx="3" fill="#1d3e7a"/><text x="${IX+57}" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${CARDN()}</text>
+ <text x="${IX+57}" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2230">${ex.port?esc(PORTN(ex.port)):'?'}</text><text x="${IX+57}" y="146" text-anchor="middle" font-size="10" fill="#333">${ex.port?'':'בחרו שקע למטה'}</text>${c}</svg>`}
+/* ===== exercises ===== */
+const fch=p=>/^F(9|10|11|12)$/.test(p||'')?+p.slice(1):0;
+const need=p=>p?null:'לא בחרתם שקע. לחצו על השקע שאליו מחברים את הכבל.';
+function micCheck(port,needP48,name){let e=need(port);if(e)return[0,e];const n=fch(port);
+ if(!n)return[0,'מיקרופון מחברים לכניסת XLR בפאנל הקדמי (9–12) — רק שם יש פרה־אמפ.'];const c=dev.ch[n];
+ if(needP48&&!c.p48)return[0,name+' צריך 48V כדי לעבוד. הפעילו 48V: בלשונית TotalMix ← סמל המפתח של AN '+n+' ← 48V.'];
+ if(!needP48&&c.p48)return[0,'מיקרופון דינמי לא צריך 48V — משאירים כבוי.'];
+ if(c.inst)return[0,'INST מיועד לגיטרה ובס, לא למיקרופון.'];
+ if(c.g>=(needP48?54:58))return[0,'ה־Gain גבוה מדי — נורת SIG אדומה (Clip). הנמיכו קצת.'];if(c.g<20)return[0,'החיבור נכון, אבל ה־Gain נמוך מדי — נורת SIG לא נדלקה. הרימו Gain (לפחות 20dB).'];
+ return[1,'מעולה! XLR בערוץ '+n+(needP48?', 48V דולק':', בלי 48V')+', INST כבוי ו־Gain מורם.']}
+function instCheck(port,name){let e=need(port);if(e)return[0,e];const n=fch(port);
+ if(!n)return[0,name+' מחברים ישירות לכניסה קדמית (9–12) — רק שם יש מצב INST (Hi‑Z).'];const c=dev.ch[n];
+ if(!c.inst)return[0,'החיבור נכון, אבל צריך להדליק INST (בלשונית TotalMix ← סמל המפתח של AN '+n+' ← Inst) — גיטרה/בס צריכים כניסה בעכבה גבוהה.'];
+ if(c.p48)return[0,'כבו את ה־48V! לא שולחים מתח לכלי נגינה.'];return[1,'נכון! כניסה '+n+' עם INST דולק ו־48V כבוי.']}
+function lineCheck(port,name){let e=need(port);if(e)return[0,e];if(/^LI\d$/.test(port))return[1,'נכון! '+name+' הוא מכשיר ברמת Line ← כניסת Line In מאחור.'];
+ const n=fch(port);if(n){const c=dev.ch[n];if(!c.inst&&!c.p48)return[1,'עובד — אבל המקום הטבעי למכשיר קו הוא Line In 1–8 מאחור, ושומרים את הכניסות הקדמיות למיקרופונים.'];return[0,'זה מכשיר קו: בכניסה קדמית INST ו־48V חייבים להיות כבויים. ועדיף בכלל Line In מאחור.']}
+ return[0,name+' מוציא אות ברמת Line, אז הוא נכנס לכניסת קו: Line In 1–8 בפאנל האחורי.']}
+const ALL_FF=[
+ {k:'c',src:'מיקרופון קונדנסר',dv:'cond',sock:'יציאה: XLR זכר (פינים)',cab:['xlrFM'],se:'xlrF',em:'הפכתם את הכבל: הנקבה (חורים) מתחברת למיקרופון שיש לו פינים, והזכר נכנס לשקע ה־XLR בכרטיס. כלל אצבע: האות יוצא מזכר ונכנס לנקבה.',cm:{xlrMM:'לכבל הזה שני צדדי זכר. למיקרופון יש מחבר זכר (פינים), לכן הצד שמתחבר אליו חייב להיות נקבה (חורים).',xlrFF:'לכבל הזה שני צדדי נקבה: לשקע ה־XLR בכרטיס (נקבה) צריך להכניס זכר.',trsxlr:'בצד ה־XLR של הכבל הזה יש זכר — הוא לא יתחבר למיקרופון, שגם לו יש זכר.'},cd:'למיקרופון מחברים כבל מיקרופון XLR: נקבה בצד המיקרופון, זכר בצד הכרטיס.',st:'cond',q:'חברו את מיקרופון הקונדנסר לכרטיס והכינו את הערוץ להקלטה (שימו לב לנורות; 48V ו־INST נמצאים ב־TotalMix).',v:'front',chk:p=>micCheck(p,1,'קונדנסר')},
+ {k:'c',src:'מיקרופון דינמי',dv:'dyn',sock:'יציאה: XLR זכר (פינים)',cab:['xlrFM'],se:'xlrF',em:'הפכתם את הכבל: הנקבה (חורים) מתחברת למיקרופון שיש לו פינים, והזכר נכנס לשקע ה־XLR בכרטיס. כלל אצבע: האות יוצא מזכר ונכנס לנקבה.',cm:{xlrMM:'לכבל הזה שני צדדי זכר. למיקרופון יש מחבר זכר (פינים), לכן הצד שמתחבר אליו חייב להיות נקבה (חורים).',xlrFF:'לכבל הזה שני צדדי נקבה: לשקע ה־XLR בכרטיס (נקבה) צריך להכניס זכר.',trsxlr:'בצד ה־XLR של הכבל הזה יש זכר — הוא לא יתחבר למיקרופון, שגם לו יש זכר.'},cd:'למיקרופון מחברים כבל מיקרופון XLR: נקבה בצד המיקרופון, זכר בצד הכרטיס.',st:'dyn',q:'חברו מיקרופון דינמי (כמו SM58) והכינו את הערוץ.',v:'front',chk:p=>micCheck(p,0,'דינמי')},
+ {k:'c',src:'גיטרה חשמלית',dv:'gtr',sock:'יציאה: שקע 6.3 בגוף הגיטרה',cab:['ts'],cm:{trs:'כבל TRS אולי ייכנס, אבל לכלי נגינה משתמשים בכבל TS מונו (טבעת שחורה אחת) — כבל כלי נגינה.'},cd:'לגיטרה ולבס מחברים כבל כלי נגינה: תקע 6.3 TS בשני הצדדים.',st:'inst',q:'חברו גיטרה חשמלית ישירות לכרטיס, בלי מגבר.',v:'front',chk:p=>instCheck(p,'גיטרה')},
+ {k:'c',src:'גיטרה בס',dv:'bass',sock:'יציאה: שקע 6.3 בגוף הבס',cab:['ts'],cm:{trs:'כבל TRS אולי ייכנס, אבל לכלי נגינה משתמשים בכבל TS מונו (טבעת שחורה אחת) — כבל כלי נגינה.'},cd:'לגיטרה ולבס מחברים כבל כלי נגינה: תקע 6.3 TS בשני הצדדים.',st:'inst',q:'חברו את הבס ישירות לכרטיס.',v:'front',chk:p=>instCheck(p,'בס')},
+ {k:'c',stereo:1,src:'קלידים – אודיו סטריאו (L+R)',dv:'keys2',snd:'keys',sock:'יציאות: OUT L + OUT R (שקעי 6.3)',cab:['ts','trs'],cm:{trsxlr:'צד ה־XLR הזכר לא נכנס ל־Line In — זה שקע 6.3. צריך כבל 6.3 בשני הצדדים.',rca:'בקלידים יש שקע 6.3, לא RCA.'},cd:'ביציאת הקלידים יש שקע 6.3, וגם Line In בכרטיס הוא שקע 6.3 — צריך כבל 6.3 בשני הצדדים.',st:'line',q:'הקלידים בסטריאו: חברו את שתי היציאות, L ו־R — כל אחת בכבל משלה לכניסה נפרדת.',v:'rear',chk:p=>lineCheck(p,'קלידים')},
+ {k:'c',src:'קלידים – MIDI',dv:'keysm',snd:'keys',sock:'יציאה: MIDI OUT (DIN 5 פינים)',cab:['midi'],cd:'ל־MIDI יש כבל מיוחד: תקע עגול של 5 פינים (DIN) בשני הצדדים.',q:'הכבל יוצא מ־MIDI OUT של המקלדת. לאן הוא מתחבר בכרטיס?',v:'rear',chk:p=>{let e=need(p);if(e)return[0,e];if(p==='MI')return[1,'נכון! OUT של המקלדת נכנס ל־MIDI IN של הכרטיס.'];if(p==='MO')return[0,'הפוך: מה שיוצא מהמקלדת (OUT) צריך להיכנס לכרטיס (IN).'];return[0,'MIDI מתחבר רק לשקעי MIDI (5 פינים) בפאנל האחורי.']}},
+ {k:'c',src:'מחשב',dv:'pc',snd:'pc',sock:'שקע USB-A במחשב',cab:['usb'],se:'usbA',em:'הפוך: התקע השטוח (USB-A) נכנס למחשב, והתקע המרובע (USB-B) נכנס לכרטיס.',cd:'הכרטיס מתחבר למחשב בכבל USB: A (שטוח) למחשב, B (מרובע) לכרטיס.',st:'pc',q:'חברו את הכרטיס למחשב שעליו תוכנת ההקלטה (שימו לב לנורת USB בפאנל הקדמי).',v:'rear',chk:p=>{let e=need(p);if(e)return[0,e];return p==='USB'?[1,'נכון! דרך ה־USB עוברים כל ערוצי האודיו וה־MIDI.']:[0,'המחשב מתחבר בכבל USB בפאנל האחורי.']}},
+ {k:'c',stereo:1,src:'קונטרולר DJ – Master סטריאו (L+R)',dv:'dj2',snd:'dj',sock:'יציאות: MASTER L + R (שקעי RCA)',cab:['rca'],se:'rca',em:'הפוך: צד ה־RCA (תקע עם פין באמצע) מתחבר לקונטרולר, וצד ה־6.3 נכנס ל־Line In.',cd:'ביציאת ה־Master של הקונטרולר יש שקעי RCA — צריך כבל RCA ל־6.3.',st:'line',q:'הקליטו סט DJ בסטריאו: חברו את MASTER L ואת MASTER R — כל אחד בכבל משלו לכניסה נפרדת.',v:'rear',chk:p=>lineCheck(p,'קונטרולר DJ')},
+ {k:'c',src:'מוניטור שמאל',dv:'mon',snd:'pc',sock:'כניסה: XLR נקבה (חורים)',cab:['trsxlr'],se:'xlrM',em:'הפוך: צד ה־XLR הזכר נכנס למוניטור (בכניסה שלו יש נקבה), וצד ה־TRS נכנס ל־Line Out בכרטיס.',cm:{xlrFM:'בכבל הזה יש נקבה בצד אחד — אבל Line Out בכרטיס הוא שקע 6.3. צריך כבל TRS ל־XLR זכר.',trs:'בכניסת המוניטור הזה יש שקע XLR — צריך כבל TRS ל־XLR זכר.'},cd:'מוניטור מקבל אות: מ־Line Out בכרטיס (שקע 6.3 TRS) אל כניסת ה־XLR (נקבה) של הרמקול — כבל TRS ל־XLR זכר.',q:'חברו את רמקול הסטודיו השמאלי (מוניטור L).',v:'rear',chk:p=>{let e=need(p);if(e)return[0,e];if(p==='LO1')return[1,'נכון! Line Out 1 = שמאל (ו־2 = ימין) — זה AN 1/2 ב־TotalMix.'];if(/^LO\d$/.test(p))return[0,'יציאת קו זה נכון, אבל המוניטורים מחוברים בדרך כלל ל־Line Out 1 (שמאל) ו־2 (ימין).'];if(/^LI/.test(p))return[0,'זו כניסה! רמקול מקבל אות — הוא מתחבר ליציאה (Line Out).'];return[0,'מוניטורים מתחברים ליציאות Line Out בפאנל האחורי.']}},
+ {k:'c',src:'אוזניות',dv:'hp',snd:'pc',sock:'כבל מובנה עם תקע 6.3 TRS',q:'חברו אוזניות כדי שהזמר ישמע את עצמו.',v:'front',chk:p=>{let e=need(p);if(e)return[0,e];return/^PH/.test(p)?[1,'נכון! יציאת אוזניות בפאנל הקדמי.']:[0,'אוזניות מתחברות לאחת משתי יציאות ה־PHONES בפאנל הקדמי.']}},
+ {k:'m',q:'רוצים להקליט פטיפון. מה נכון?',o:['מחברים אותו ישר לכניסה קדמית ומדליקים 48V','צריך פרה־אמפ פונו (מובנה בפטיפון או חיצוני), ורק אחריו לכניסת Line In','מחברים לשקע MIDI IN','מחברים ל־ADAT'],a:1,ex:'לפטיפון אות חלש ומיוחד (Phono) שצריך פרה־אמפ פונו. אחריו האות ברמת Line ← Line In. ל־48V אין שום קשר.'},
+ {k:'m',q:'מה ההבדל בין אות Mic לאות Line?',o:['אין הבדל, רק השם','אות Mic חלש מאוד וצריך פרה־אמפ (Gain); אות Line חזק יותר ומוכן להיכנס כמו שהוא','אות Line הוא דיגיטלי','אות Mic תמיד סטריאו'],a:1,ex:'מיקרופון מוציא אות חלש — לכן יש פרה־אמפ עם Gain בכניסות הקדמיות. מכשירי קו (קלידים, מיקסר, מחשב) מוציאים אות חזק בהרבה.'},
+ {k:'m',q:'למה משמש שקע ADAT?',o:['לחבר אוזניות','להוסיף עוד 8 ערוצים דיגיטליים בכבל אופטי, למשל מפרה־אמפ חיצוני','לחשמל','לכבל MIDI'],a:1,ex:'ADAT מעביר 8 ערוצים בכבל אופטי אחד — הדרך להוסיף עוד מיקרופונים לכרטיס.'},
+ {k:'t',live:{11:'cond'},q:'ב־TotalMix: על AN 11 מחובר מיקרופון קונדנסר, אבל המד שלו מת. פתחו את ה־Settings של הערוץ (סמל המפתח) והדליקו 48V.',v:'tm',chk:()=>dev.ch[11].p48?(dev.ch[11].inst?[0,'48V דולק, אבל גם INST — כבו אותו, זה מיקרופון.']:[1,'נכון! אפשר להדליק 48V גם מהתוכנה.']):[0,'מצאו את AN 11 בשורה העליונה (Hardware Inputs), לחצו על סמל המפתח שבתחתית הערוץ, ואז על 48V.']},
+ {k:'t',live:{9:'dyn'},lo:'PH910',q:'ב־TotalMix: הזמר על AN 9. גרמו לו לשמוע את עצמו באוזניות 1 (PH 9/10).',v:'tm',chk:()=>{const s=dev.sends.PH910;if((s.AN9||0)>0)return[1,'מצוין! בחרתם את PH 9/10 בשורה התחתונה והרמתם את AN 9 — זה המיקס של אוזניות 1.'];if((dev.sends.AN12.AN9||0)>0)return[0,'הרמתם את AN 9 — אבל במיקס של המוניטורים (AN 1/2). קודם לחצו על PH 9/10 בשורה התחתונה, ואז הרימו את AN 9.'];return[0,'שני שלבים: (1) לחצו על PH 9/10 בשורה התחתונה. (2) הרימו את הפיידר של AN 9 בשורה העליונה.']}},
+ {k:'m',q:'ב־TotalMix, באיזו שורה נמצא הסאונד שמגיע מתוכנת ההקלטה (הפלייבק)?',o:['Hardware Inputs','Software Playback','Hardware Outputs'],a:1,ex:'Software Playback (השורה האמצעית) = מה שהמחשב מנגן.'}
+];
+const CABTXT={xlrFM:'כבל המיקרופון הרגיל. הנקבה מתחברת למיקרופון, הזכר נכנס לכרטיס/מיקסר.',xlrMM:'קיים, אבל נדיר — ברוב המקרים זו טעות לבחור בו.',xlrFF:'קיים, אבל נדיר — ברוב המקרים זו טעות לבחור בו.',ts:'Tip + Sleeve — טבעת שחורה אחת. מונו, לא מאוזן. לגיטרה, בס וקלידים.',trs:'Tip + Ring + Sleeve — שתי טבעות שחורות. אות מאוזן (פחות רעש בכבל ארוך) או סטריאו, למשל באוזניות.',trsxlr:'מיציאת Line Out (6.3) של הכרטיס אל כניסת XLR של מוניטור.',midi:'לא מעביר סאונד — רק מידע: אילו תווים נוגנו ובאיזה חוזק. מ־MIDI OUT ל־MIDI IN.',usb:'USB-A (שטוח) למחשב, USB-B (מרובע) לכרטיס הקול.',rca:'RCA (תקע עם פין באמצע) נפוץ בציוד DJ ובציוד ביתי. כאן לצד השני יש 6.3 ל־Line In.',opt:'כבל אור! מעביר אות דיגיטלי — ב־ADAT עד 8 ערוצים בכבל אחד.'};
+function cabView(){return`<div class="card"><h2>זכר ונקבה ב־XLR</h2>
+ <div class="mf"><svg viewBox="0 0 360 120" role="img" aria-label="XLR זכר ונקבה">${DEFS}<g transform="translate(150,40)">${conn('xlrM')}</g>${face('xlrM',300,40)}<text x="300" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">זכר – פינים</text></svg>
+ <svg viewBox="0 0 360 120" role="img" aria-label="XLR נקבה">${DEFS}<g transform="translate(150,40)">${conn('xlrF')}</g>${face('xlrF',300,40)}<text x="300" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">נקבה – חורים</text></svg></div>
+ <p><b>זכר</b> = מחבר עם פינים בולטים. <b>נקבה</b> = מחבר עם חורים (ולרוב עם לשונית נעילה).</p>
+ <p><b>כלל אצבע: האות יוצא מזכר ונכנס לנקבה.</b> למיקרופון יש יציאה זכר, לכן כבל המיקרופון מתחיל בנקבה (שמתחברת למיקרופון) ונגמר בזכר (שנכנס לשקע הנקבה בכרטיס). גם במוניטור: הכניסה שלו נקבה, לכן נכנס אליה צד זכר.</p></div>
+ <div class="card"><h2>מדף הכבלים</h2><div class="shelf big2">${Object.keys(CAB).map(id=>`<div class="cb">${miniCable(id)}${cabLbl(id)}<small>${CABTXT[id]}</small></div>`).join('')}</div></div>`}
+function preset(){const t=T[ex.i];if(t&&t.live)for(const n in t.live)dev.ch[n].g=30;if(t&&t.mix0)dev.ur.mix=0}
+const SN=['ערוץ שמאל (L)','ערוץ ימין (R)'];
+function syncSide(){if(ex&&ex.sides)ex.sides[ex.side]={cable:ex.cable,end:ex.end,port:ex.port}}
+function withSide(i,fn){syncSide();const a={cable:ex.cable,end:ex.end,port:ex.port},s=ex.sides[i];ex.cable=s.cable;ex.end=s.end;ex.port=s.port;try{return fn()}finally{ex.cable=a.cable;ex.end=a.end;ex.port=a.port}}
+function stereoCheck(t){const ports=[];for(const i of [0,1]){const s=ex.sides[i];if(!s.cable&&!s.port)return[0,'חסר החיבור של '+SN[i]+'. לחצו על "'+SN[i]+'" למעלה וחברו גם אותו.'];const r=withSide(i,()=>cabCheck(t)||t.chk(ex.port));if(!r[0])return[0,SN[i]+': '+r[1]];ports.push(s.port)}
+ if(ports[0]===ports[1])return[0,'שני הכבלים באותה כניסה. L ו־R צריכים שתי כניסות נפרדות.'];
+ const num=p=>+(p.match(/\d+$/)||[0])[0],a=num(ports[0]),b=num(ports[1]);
+ if(a===b+1&&b%2)return[0,'הפכתם: L נכנס לכניסה עם המספר הנמוך, ו־R לזו שאחריה.'];
+ if(b!==a+1||a%2===0)return[0,'כדי שיהיו זוג סטריאו: L לכניסה אי־זוגית ו־R לכניסה שמיד אחריה (למשל 1 ו־2).'];
+ return[1,'נכון! L ← '+PORTN(ports[0])+', ‏R ← '+PORTN(ports[1])+' — זוג סטריאו, שני כבלים לשתי כניסות.']}
+function sidesUI(){syncSide();return`<div class="sides">${[0,1].map(i=>{const s=ex.sides[i],ok=s.cable&&s.port;return`<button data-side="${i}" aria-pressed="${ex.side===i}" class="${ex.side===i?'on':''}"><i class="${i?'r':'l'}"></i>${SN[i]}${ok?' ✓':''}</button>`}).join('')}</div><p class="hint" style="margin-top:4px">עובדים עכשיו על: <b>${SN[ex.side]}</b>. לחצו כדי לעבור לערוץ השני.</p>`}
+function benchStereo(t){const D=DV[t.dv],IX=640,IY=120;syncSide();let c='',lab='';
+ for(const i of [0,1]){const [sx,sy]=D.s2[i],sd=ex.sides[i],iy=IY+(i?22:-22),act=i===ex.side;
+  lab+=`<circle cx="${sx}" cy="${sy}" r="11" fill="none" stroke="${act?'#f28c28':'#999'}" stroke-width="3"/><text x="${sx-18}" y="${sy+5}" text-anchor="middle" font-size="14" font-weight="800" fill="${i?'#d33':'currentColor'}">${i?'R':'L'}</text>`;
+  if(!sd.cable){c+=`<path d="M${sx+4} ${sy}C330 ${sy+50+i*25} 470 ${iy+50} ${IX} ${iy}" stroke="${act?'#f28c28':'#999'}" stroke-width="3" stroke-dasharray="8 8" fill="none"/>`;continue}
+  const C=CAB[sd.cable],en=sd.end??0,a=C.e[en],b=C.e[1-en],fade=(C.e[0]!==C.e[1]&&sd.end==null)?.45:act?1:.6;
+  c+=`<g opacity="${fade}"><path d="M${sx+BACK[a]*.8} ${sy}C${sx+BACK[a]+60} ${sy+60+i*20} ${IX-BACK[b]-60} ${iy+60} ${IX-BACK[b]*.8} ${iy}" stroke="${i?'#b8282d':'#1b1d21'}" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="translate(${sx},${sy}) scale(-.8,.8)">${conn(a)}</g><g transform="translate(${IX},${iy}) scale(.8)">${conn(b)}</g></g>`}
+ const pl=i=>ex.sides[i].port?esc(PORTN(ex.sides[i].port)):'?';
+ return`<svg class="bench" viewBox="0 0 760 245" role="img" aria-label="${esc(D.l)} – שני כבלים לכרטיס">${DEFS}${D.g}${lab}<text x="110" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${esc(t.sock)}</text>
+ <rect x="${IX}" y="62" width="114" height="116" rx="8" fill="url(#gM)" stroke="#6d7480"/><rect x="${IX+8}" y="70" width="98" height="20" rx="3" fill="#1d3e7a"/><text x="${IX+57}" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${CARDN()}</text>
+ <text x="${IX+57}" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2230">L: ${pl(0)}</text><text x="${IX+57}" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#b8282d">R: ${pl(1)}</text>${c}</svg>`}
+function cabCheck(t){if(!t.cab)return null;const nm=DV[t.dv].l;if(!ex.cable)return[0,'בחרו כבל מהמדף.'];
+ if(!t.cab.includes(ex.cable))return[0,(t.cm&&t.cm[ex.cable])||t.cd];const C=CAB[ex.cable];
+ if(C.e[0]!==C.e[1]){if(ex.end==null)return[0,'בחרו איזה צד של הכבל מתחבר ל'+nm+'.'];if(t.se&&C.e[ex.end]!==t.se)return[0,t.em]}return null}
+/* ===== Steinberg UR22mkII ===== */
+const CARDS={ff:'RME Fireface 802',ur:'Steinberg UR22mkII'};
+const CARDN=()=>card==='ur'?'UR22mkII':'Fireface 802';
+const CH=()=>card==='ur'?[1,2]:[9,10,11,12];
+const DEMO=()=>card==='ur'?1:9;
+const inP=n=>(card==='ur'?'U':'F')+n;
+Object.assign(INFO,{
+ U1:['MIC/LINE 1 (קומבו)','שקע קומבו: XLR למיקרופון, או שקע 6.3 (TRS/TS) למכשיר ברמת קו כמו קלידים. אין לכניסה הזו HI-Z — גיטרה ובס מחברים לכניסה 2.'],
+ U2:['MIC/LINE 2 (קומבו)','שקע קומבו: XLR למיקרופון, או שקע 6.3 לקו. לכניסה הזו יש מתג HI-Z — כאן מחברים גיטרה חשמלית או בס ישירות, בכבל PL מונו (TS).'],
+ UG1:['INPUT 1 GAIN','מכוון את רמת הכניסה של MIC/LINE 1. כלל עבודה: מעלים עד שנורת PEAK מהבהבת לרגע רק בקטע הכי חזק.'],
+ UG2:['INPUT 2 GAIN','מכוון את רמת הכניסה של MIC/LINE 2. כלל עבודה: מעלים עד שנורת PEAK מהבהבת לרגע רק בקטע הכי חזק.'],
+ UPK1:['נורת PEAK – כניסה 1','נדלקת כשהאות מגיע ל־3dB מתחת לעיוות (Clip). אם היא דולקת כל הזמן — הנמיכו את ה־GAIN. בסימולטור: חברו מקור לדוגמה וסובבו GAIN.'],
+ UPK2:['נורת PEAK – כניסה 2','נדלקת כשהאות מגיע ל־3dB מתחת לעיוות (Clip). אם היא דולקת כל הזמן — הנמיכו את ה־GAIN.'],
+ U48L:['נורת +48V','דולקת כשמתג ה־+48V (פנטום) בפאנל האחורי מופעל.'],
+ UUSBL:['נורת USB','דולקת כשיש חשמל. מהבהבת אם המחשב לא מזהה את הכרטיס או שאין מספיק חשמל.'],
+ UHIZ:['מתג INPUT 2 HI-Z','מעביר את כניסה 2 לעכבה גבוהה — לגיטרה חשמלית או בס שמחוברים ישירות בכבל PL מונו (TS). בלי HI-Z הגיטרה נשמעת חלשה ועמומה. לפני שמזיזים את המתג — מנמיכים מוניטורים.'],
+ UMIX:['MIX','מאזן בין מה שנכנס לכרטיס (INPUT — המיקרופון/הגיטרה) לבין מה שמגיע מהמחשב (DAW — הפלייבק), במוניטורים ובאוזניות. לא משנה את מה שמוקלט. בסימולטור: חברו מקור לדוגמה, הפעילו האזנה וסובבו.'],
+ UPHK:['PHONES (ווליום)','עוצמת האוזניות. לא קשור לכפתור OUTPUT.'],
+ UPH:['שקע PHONES','יציאת אוזניות סטריאו (6.3).'],
+ UOUT:['OUTPUT','עוצמת יציאות LINE OUTPUT — כלומר המוניטורים.'],
+ U5V:['5V DC (Micro USB)','חשמל נוסף מספק USB או סוללה ניידת — כשמחברים ל־iPad או למחשב שלא נותן מספיק חשמל. דרכו לא עובר סאונד.'],
+ UPS:['POWER SOURCE','בוחר מאיפה מגיע החשמל: מה־USB 2.0 (מהמחשב) או מה־5V DC (ספק חיצוני). עם iPad — מעבירים ל־5V DC.'],
+ UUSB:['USB 2.0','החיבור למחשב או ל־iPad — דרכו עוברים הסאונד וה־MIDI, ובדרך כלל גם החשמל. כבל USB רגיל: A למחשב, B לכרטיס.'],
+ UMO:['MIDI OUT','שולח MIDI מהמחשב אל MIDI IN של מכשיר חיצוני.'],
+ UMI:['MIDI IN','מקבל MIDI מ־MIDI OUT של מקלדת או קונטרולר.'],
+ U48S:['מתג +48V','מדליק פנטום (48V) לשקעי ה־XLR של שתי הכניסות יחד. בכרטיס הזה זה מתג אחד, בפאנל האחורי. מחברים מיקרופונים, מנמיכים מוניטורים — ורק אז מדליקים.'],
+ ULO1:['LINE OUTPUT 1/L','יציאה למוניטור השמאלי. שקע 6.3 (מאוזן TRS או לא מאוזן). העוצמה נקבעת בכפתור OUTPUT.'],
+ ULO2:['LINE OUTPUT 2/R','יציאה למוניטור הימני. שקע 6.3 (TRS/TS).']});
+const UK=(k,lb,big)=>`<div class="uc"><button class="knob${big?' big':''}" data-uk="${k}" aria-label="${lb}" style="transform:rotate(${-135+dev.ur[k]*2.7}deg)"></button><span class="ul">${lb}</span></div>`;
+const UL=(id,on,txt,c)=>`<span class="ulr"><button class="led ${on?c:''}" data-i="${id}" aria-label="${txt}"></button>${txt}</span>`;
+const SW=(k,on,lb,info)=>`<button class="sw${on?' on':''}" data-u="${k}" aria-pressed="${on}" aria-label="${lb}"><i></i></button><span class="ul">${lb}</span>`;
+function urFront(){const t=view==='ex'&&ex&&ex.i<T.length?T[ex.i]:null,usb=t&&t.st==='pc'?ex.port==='UUSB':true,pk=n=>sig(n)==='r';
+ const chn=n=>`<div class="uc">
+ <button class="knob" data-k="${n}" aria-label="INPUT ${n} GAIN" style="transform:rotate(${rot(dev.ch[n].g)}deg)"></button><span class="ul">INPUT ${n} GAIN</span>
+ ${P('U'+n,'combo','MIC/LINE '+n,'<i></i><i></i><i></i>')}${UL('UPK'+n,pk(n),'PEAK','r')}</div>`;
+ return`<div class="scroll"><div class="urk">
+ <div class="ulogo"><b>steinberg</b><span>UR22mkII</span></div>
+ ${chn(1)}<div class="uc lc">${UL('U48L',dev.ch[1].p48,'+48V','r')}${UL('UUSBL',usb,'USB','g')}</div>${chn(2)}
+ <div class="uc">${SW('hiz',dev.ch[2].inst,'INPUT 2 HI-Z')}</div>
+ <div class="uc">${UK('mix','MIX')}<span class="ul ulx"><span>INPUT</span><span>DAW</span></span></div>
+ <div class="uc">${UK('ph','PHONES')}${P('UPH','jack','PHONES')}</div>
+ ${UK('out','OUTPUT',1)}
+ </div></div>${view==='ex'?'':`<div class="demo"><span>חברו מקור לדוגמה לכניסה 1:</span>${SRCS.map(x=>`<button data-d="${x[0]}" aria-pressed="${dev.demo===x[0]}">${x[1]}</button>`).join('')}</div>`}
+ <p class="hint">הסידור מפושט מעט. בטלפון: גללו לצדדים. כפתורים: גררו למעלה/למטה או הקישו.</p>`}
+function urRear(){return`<div class="scroll"><div class="urk rear">
+ <div class="uc">${P('U5V','musb','5V DC')}</div>
+ <div class="uc"><button class="ps" data-u="ps" aria-label="POWER SOURCE"><span class="${dev.ur.ps==='5v'?'':'on'}">USB2.0</span><span class="${dev.ur.ps==='5v'?'on':''}">5V DC</span></button><span class="ul">POWER SOURCE</span></div>
+ <div class="uc">${P('UUSB','usbb','USB 2.0')}</div>
+ <div class="uc">${P('UMO','din','MIDI OUT')}</div><div class="uc">${P('UMI','din','MIDI IN')}</div>
+ <div class="uc">${SW('p48',dev.ch[1].p48,'+48V')}</div>
+ <div class="uc">${P('ULO2','jack','2/R')}</div><div class="uc">${P('ULO1','jack','1/L')}<span class="ul">LINE OUTPUT</span></div>
+ </div></div><p class="hint">הסידור מפושט מעט; השקעים והתפקידים לפי המדריך של Steinberg.</p>`}
+const uch=p=>/^U(1|2)$/.test(p||'')?+p.slice(1):0;
+function urMic(port,need48,name){let e=need(port);if(e)return[0,e];const n=uch(port);
+ if(!n)return[0,'מיקרופון מחברים לשקע XLR באחת הכניסות בפאנל הקדמי (MIC/LINE 1 או 2).'];const c=dev.ch[n];
+ if(need48&&!c.p48)return[0,name+' צריך +48V. ב־UR22mkII המתג נמצא בפאנל האחורי, והוא מדליק פנטום לשתי הכניסות.'];
+ if(!need48&&c.p48)return[0,'מיקרופון דינמי לא צריך +48V — כבו את המתג בפאנל האחורי.'];
+ if(n===2&&c.inst)return[0,'כבו את HI-Z — הוא מיועד לגיטרה ובס, לא למיקרופון.'];
+ if(c.g>=(need48?54:58))return[0,'ה־GAIN גבוה מדי — נורת PEAK דולקת. הנמיכו קצת.'];
+ if(c.g<20)return[0,'החיבור נכון, אבל ה־GAIN נמוך מדי. הרימו את INPUT '+n+' GAIN.'];
+ return[1,'מעולה! XLR בכניסה '+n+(need48?', ‏+48V דולק':', בלי +48V')+' ו־GAIN מורם.']}
+function urInst(port,name){let e=need(port);if(e)return[0,e];const n=uch(port);
+ if(!n)return[0,name+' מחברים ישירות לכניסה בפאנל הקדמי, בכבל PL מונו.'];
+ if(n===1)return[0,'ב־UR22mkII רק לכניסה 2 יש HI-Z — חברו את '+name+' לכניסה 2.'];
+ if(!dev.ch[2].inst)return[0,'החיבור נכון, אבל צריך להדליק את מתג INPUT 2 HI-Z.'];
+ return[1,'נכון! כניסה 2 עם HI-Z דולק.']}
+function urLine(port,name){let e=need(port);if(e)return[0,e];const n=uch(port);
+ if(!n)return[0,/^ULO/.test(port)?'זו יציאה! '+name+' שולח אות — הוא מתחבר לכניסה.':'ב־UR22mkII אין כניסות קו מאחור — מחברים לשקע ה־6.3 של כניסה 1 או 2 בפאנל הקדמי.'];
+ if(n===2&&dev.ch[2].inst)return[0,'כבו את HI-Z — '+name+' הוא מכשיר ברמת קו, לא גיטרה.'];return[1,'נכון! '+name+' ← שקע ה־6.3 של כניסה '+n+'.']}
+const MIC=(dv,st)=>({k:'c',dv,st,v:'front',sock:'יציאה: XLR זכר (פינים)',cab:['xlrFM'],se:'xlrF',em:'הפכתם את הכבל: הנקבה (חורים) מתחברת למיקרופון שיש לו פינים, והזכר נכנס לשקע ה־XLR בכרטיס. כלל אצבע: האות יוצא מזכר ונכנס לנקבה.',cm:{xlrMM:'לכבל הזה שני צדדי זכר. למיקרופון יש מחבר זכר (פינים), לכן הצד שמתחבר אליו חייב להיות נקבה (חורים).',xlrFF:'לכבל הזה שני צדדי נקבה: לשקע ה־XLR בכרטיס (נקבה) צריך להכניס זכר.'},cd:'למיקרופון מחברים כבל מיקרופון XLR: נקבה בצד המיקרופון, זכר בצד הכרטיס.'});
+const GTR=dv=>({k:'c',dv,st:'inst',v:'front',sock:'יציאה: שקע 6.3 בגוף הכלי',cab:['ts'],cm:{trs:'כבל TRS אולי ייכנס, אבל לכלי נגינה משתמשים בכבל PL מונו (TS — טבעת שחורה אחת).'},cd:'לגיטרה ולבס מחברים כבל PL מונו: תקע 6.3 TS בשני הצדדים.'});
+const ALL_UR=[
+ {...MIC('cond','cond'),src:'מיקרופון קונדנסר',q:'חברו את מיקרופון הקונדנסר והכינו את הכניסה להקלטה (שימו לב: +48V נמצא מאחור).',chk:p=>urMic(p,1,'קונדנסר')},
+ {...MIC('dyn','dyn'),src:'מיקרופון דינמי',q:'חברו מיקרופון דינמי (כמו SM58) והכינו את הכניסה.',chk:p=>urMic(p,0,'דינמי')},
+ {...GTR('gtr'),src:'גיטרה חשמלית',q:'חברו גיטרה חשמלית ישירות לכרטיס, בלי מגבר.',chk:p=>urInst(p,'הגיטרה')},
+ {...GTR('bass'),src:'גיטרה בס',q:'חברו את הבס ישירות לכרטיס.',chk:p=>urInst(p,'הבס'),sock:'יציאה: שקע 6.3 בגוף הבס'},
+ {k:'c',stereo:1,src:'קלידים – אודיו סטריאו (L+R)',dv:'keys2',snd:'keys',st:'line',v:'front',sock:'יציאות: OUT L + OUT R (שקעי 6.3)',cab:['ts','trs'],cm:{trsxlr:'צד ה־XLR הזכר לא נכנס לקלידים — יש להם שקע 6.3. צריך כבל 6.3 בשני הצדדים.',rca:'בקלידים יש שקע 6.3, לא RCA.'},cd:'ביציאת הקלידים יש שקע 6.3 — צריך כבל 6.3 בשני הצדדים, אל שקע ה־6.3 של אחת הכניסות.',q:'הקלידים בסטריאו: חברו את שתי היציאות, L ו־R — כל אחת בכבל משלה לכניסה נפרדת.',chk:p=>urLine(p,'הקלידים')},
+ {k:'c',src:'קלידים – MIDI',dv:'keysm',snd:'keys',v:'rear',sock:'יציאה: MIDI OUT (DIN 5 פינים)',cab:['midi'],cd:'ל־MIDI יש כבל מיוחד: תקע עגול של 5 פינים (DIN) בשני הצדדים.',q:'הכבל יוצא מ־MIDI OUT של המקלדת. לאן הוא מתחבר בכרטיס?',chk:p=>{let e=need(p);if(e)return[0,e];if(p==='UMI')return[1,'נכון! OUT של המקלדת נכנס ל־MIDI IN של הכרטיס.'];if(p==='UMO')return[0,'הפוך: מה שיוצא מהמקלדת (OUT) צריך להיכנס לכרטיס (IN).'];return[0,'MIDI מתחבר לשקעי ה־MIDI העגולים בפאנל האחורי.']}},
+ {k:'c',src:'מחשב',dv:'pc',snd:'pc',st:'pc',v:'rear',sock:'שקע USB-A במחשב',cab:['usb'],se:'usbA',em:'הפוך: התקע השטוח (USB-A) נכנס למחשב, והתקע המרובע (USB-B) נכנס לכרטיס.',cd:'הכרטיס מתחבר למחשב בכבל USB: A (שטוח) למחשב, B (מרובע) לכרטיס.',q:'חברו את הכרטיס למחשב (שימו לב לנורת USB בפאנל הקדמי).',chk:p=>{let e=need(p);if(e)return[0,e];if(p==='UUSB')return[1,'נכון! דרך ה־USB 2.0 עוברים הסאונד, ה־MIDI והחשמל.'];if(p==='U5V')return[0,'שקע 5V DC הוא רק לחשמל נוסף (Micro USB) — הסאונד עובר דרך שקע USB 2.0.'];return[0,'המחשב מתחבר לשקע USB 2.0 בפאנל האחורי.']}},
+ {k:'c',stereo:1,src:'קונטרולר DJ – Master סטריאו (L+R)',dv:'dj2',snd:'dj',st:'line',v:'front',sock:'יציאות: MASTER L + R (שקעי RCA)',cab:['rca'],se:'rca',em:'הפוך: צד ה־RCA (תקע עם פין באמצע) מתחבר לקונטרולר, וצד ה־6.3 נכנס לכרטיס.',cd:'ביציאת ה־Master של הקונטרולר יש שקעי RCA — צריך כבל RCA ל־6.3.',q:'הקליטו סט DJ בסטריאו: חברו את MASTER L ואת MASTER R — כל אחד בכבל משלו לכניסה נפרדת.',chk:p=>urLine(p,'הקונטרולר')},
+ {k:'c',src:'מוניטור שמאל',dv:'mon',snd:'pc',v:'rear',sock:'כניסה: XLR נקבה (חורים)',cab:['trsxlr'],se:'xlrM',em:'הפוך: צד ה־XLR הזכר נכנס למוניטור (בכניסה שלו יש נקבה), וצד ה־TRS נכנס ל־LINE OUTPUT בכרטיס.',cm:{xlrFM:'בכבל הזה יש נקבה בצד אחד — אבל LINE OUTPUT בכרטיס הוא שקע 6.3. צריך כבל TRS ל־XLR זכר.',trs:'בכניסת המוניטור הזה יש שקע XLR — צריך כבל TRS ל־XLR זכר.'},cd:'מוניטור מקבל אות: מ־LINE OUTPUT בכרטיס (6.3 TRS) אל כניסת ה־XLR של הרמקול — כבל TRS ל־XLR זכר.',q:'חברו את רמקול הסטודיו השמאלי (מוניטור L).',chk:p=>{let e=need(p);if(e)return[0,e];if(p==='ULO1')return[1,'נכון! LINE OUTPUT 1/L = שמאל. העוצמה בכפתור OUTPUT.'];if(p==='ULO2')return[0,'זו היציאה הימנית (2/R). המוניטור השמאלי מתחבר ל־1/L.'];if(uch(p))return[0,'זו כניסה! רמקול מקבל אות — הוא מתחבר ליציאה LINE OUTPUT.'];return[0,'מוניטורים מתחברים ליציאות LINE OUTPUT בפאנל האחורי.']}},
+ {k:'c',src:'אוזניות',dv:'hp',snd:'pc',v:'front',sock:'כבל מובנה עם תקע 6.3 TRS',q:'חברו אוזניות כדי שהזמר ישמע את עצמו.',chk:p=>{let e=need(p);if(e)return[0,e];return p==='UPH'?[1,'נכון! שקע PHONES בפאנל הקדמי, והעוצמה בכפתור PHONES.']:[0,'אוזניות מתחברות לשקע PHONES בפאנל הקדמי.']}},
+ {k:'m',lbx:'+48V (שאלה)',q:'איפה מדליקים +48V ב־UR22mkII?',o:['בכפתור נפרד ליד כל כניסה בפאנל הקדמי','במתג אחד בפאנל האחורי — לשתי הכניסות יחד','רק מתוך תוכנה במחשב','אין לו +48V'],a:1,ex:'מתג +48V אחד בפאנל האחורי מדליק פנטום לשקעי ה־XLR של שתי הכניסות. בפאנל הקדמי יש רק נורה.'},
+ {k:'m',lbx:'MIX (שאלה)',q:'מה עושה כפתור MIX?',o:['מגביר את המיקרופון','מאזן בין מה שנכנס לכרטיס (INPUT) לבין הפלייבק מהמחשב (DAW) במוניטורים ובאוזניות','משנה את מה שמוקלט למחשב','בוחר בין כניסה 1 ל־2'],a:1,ex:'MIX משנה רק את מה ששומעים — לא את מה שמוקלט.'},
+ {k:'m',lbx:'HI-Z (שאלה)',q:'לאיזו כניסה מחברים גיטרה ישירות ב־UR22mkII?',o:['כניסה 1','כניסה 2, עם HI-Z דולק','לשתיהן, עם +48V','ל־LINE OUTPUT'],a:1,ex:'רק לכניסה 2 יש מתג HI-Z (עכבה גבוהה) — מחברים בכבל PL מונו.'},
+ {k:'m',lbx:'חשמל ל־iPad (שאלה)',q:'מחברים את הכרטיס ל־iPad. מה צריך?',o:['כלום, זה עובד כמו במחשב','ספק USB או סוללה לשקע 5V DC, ולהעביר את POWER SOURCE ל־5V DC','להדליק +48V','לחבר ל־MIDI IN'],a:1,ex:'iPad לא נותן מספיק חשמל: מחברים חשמל ל־5V DC ומעבירים את POWER SOURCE ל־5V DC.'},
+ {k:'u',lbx:'הדלקת +48V',live:{1:'cond'},v:'rear',q:'על כניסה 1 מחובר מיקרופון קונדנסר, אבל לא שומעים כלום. תקנו.',chk:()=>dev.ch[1].p48?[1,'נכון! קונדנסר צריך +48V — המתג בפאנל האחורי.']:[0,'קונדנסר צריך חשמל: מצאו את מתג +48V בפאנל האחורי.']},
+ {k:'u',lbx:'כפתור MIX',live:{1:'dyn'},mixT:1,mix0:1,v:'front',q:'הזמר שר עם פלייבק, אבל באוזניות הוא שומע רק את עצמו. סובבו את MIX כך שישמע גם את עצמו וגם את הפלייבק.',chk:()=>{const m=dev.ur.mix;return m>=30&&m<=75?[1,'מצוין! MIX באמצע — שומעים גם את המיקרופון (INPUT) וגם את המחשב (DAW).']:m>75?[0,'עכשיו הוא שומע כמעט רק את הפלייבק (DAW). החזירו קצת לכיוון INPUT.']:[0,'עדיין כמעט רק INPUT. סובבו את MIX לכיוון DAW — בערך לאמצע.']}}
+];
+ALL_UR.forEach(t=>t.lb=t.lbx||t.src||t.q);
+
+const LB=['פטיפון (שאלה)','Mic מול Line (שאלה)','ADAT (שאלה)','TotalMix: הדלקת 48V','TotalMix: ניתוב לאוזניות','TotalMix: שורת הפלייבק (שאלה)'];
+const lbl=(t,i)=>t.lbx||t.src||LB[i-10]||t.q;
+ALL_FF.forEach((t,i)=>t.lb=lbl(t,i));
+let ALL=card==='ur'?ALL_UR:ALL_FF,T=ALL,sel;
+const selKey=()=>card==='ur'?'ur22sel':'ff802sel';
+function loadSel(){sel=new Set(ALL.map((_,i)=>i));try{const v=JSON.parse(localStorage.getItem(selKey())||'null');if(Array.isArray(v)&&v.length)sel=new Set(v.filter(i=>i<ALL.length))}catch(e){}}
+loadSel();
+const saveSel=()=>{try{localStorage.setItem(selKey(),JSON.stringify([...sel]))}catch(e){}};
+function setCard(c){if(c===card)return;card=c;try{localStorage.setItem('simcard',c)}catch(e){}ALL=c==='ur'?ALL_UR:ALL_FF;T=ALL;loadSel();ex=null;LD=fresh();XD=fresh();dev=LD;view='front';infoId=c==='ur'?'U1':'F9';for(const k in eng.nodes)kill(k);render()}
+function startEx(name){T=ALL.filter((_,i)=>sel.has(i));ex={name,i:0,score:0,res:[],port:null,pick:null,done:false,sub:null,cable:null,end:null,side:0,sides:[{},{}]};XD=dev=fresh();preset();render()}
+function exView(){
+ if(!ex){const chip=i=>`<button class="chip${sel.has(i)?' on':''}" data-sel="${i}" aria-pressed="${sel.has(i)}">${esc(lbl(ALL[i],i))}</button>`,idx=ALL.map((_,i)=>i);
+ return `<div class="card task"><h2>תרגול עם ציון — ${CARDS[card]}</h2><p>בחרו מה לתרגל — לחצו כדי לסמן או לבטל. רק הניסיון הראשון בכל משימה נספר.</p>
+ <h3 class="stp">מה מחברים</h3><div class="chips">${idx.filter(i=>ALL[i].k==='c').map(chip).join('')}</div>
+ <h3 class="stp">${card==='ur'?'שאלות והגדרות':'שאלות ו־TotalMix'}</h3><div class="chips">${idx.filter(i=>ALL[i].k!=='c').map(chip).join('')}</div>
+ <div class="acts"><button class="btn" id="selAll">בחר הכול</button><button class="btn" id="selNone">נקה הכול</button><span class="hint" style="margin:0">נבחרו ${sel.size} מתוך ${ALL.length}</span></div>
+ <div class="acts"><label for="nm">שם מלא:</label><input type="text" id="nm" autocomplete="name"><button class="btn pri" id="go"${sel.size?'':' disabled'}>התחל (${sel.size} משימות)</button><button class="btn" id="quitYes">חזרה ללימוד</button></div></div>`}
+ if(ex.i>=T.length)return results();
+ const t=T[ex.i],sub=ex.sub||t.v;let body='';
+ if(t.k==='m')body=`<div class="opts">${t.o.map((o,j)=>`<button data-m="${j}" class="${ex.pick===j?'pick':''}">${esc(o)}</button>`).join('')}</div>`;
+ else{if(t.dv){const C=ex.cable&&CAB[ex.cable];body=`<div class="benchw">${bench(t)}</div>`+(t.cab?`${t.stereo?sidesUI():''}<h3 class="stp">1. בחרו כבל${t.stereo?' ל'+SN[ex.side]:''}</h3><div class="shelf">${Object.keys(CAB).map(id=>`<button class="cb${ex.cable===id?' pick':''}" data-cb="${id}" aria-pressed="${ex.cable===id}">${miniCable(id)}${cabLbl(id)}${CAB[id].d?`<small>${CAB[id].d}</small>`:''}</button>`).join('')}</div>`+(C&&C.e[0]!==C.e[1]?`<h3 class="stp">2. איזה צד של הכבל מתחבר ל${esc(DV[t.dv].l)}?</h3><div class="ends">${[0,1].map(j=>`<button data-en="${j}" class="${ex.end===j?'pick':''}" aria-pressed="${ex.end===j}">${CN[C.e[j]]}${gender(C.e[j])?' ('+gender(C.e[j])+')':''}</button>`).join('')}</div>`:''):'')+`<h3 class="stp">${t.cab?(C&&C.e[0]!==C.e[1]?'3':'2'):'1'}. חברו לשקע בכרטיס${t.st&&t.st!=='pc'?' והגדירו את הערוץ':''}</h3>`}else body='';body+=`<div class="tabs" style="margin-top:12px">${[['front','פאנל קדמי'],['rear','פאנל אחורי'],['tm','TotalMix']].filter(v=>card!=='ur'||v[0]!=='tm').map(v=>`<button data-s="${v[0]}" aria-selected="${sub===v[0]}">${v[1]}</button>`).join('')}</div>${sub==='front'?front():sub==='rear'?rear():tm()}`}
+ const fb=ex.fb?`<div class="fb ${ex.fb[0]?'ok':'no'}">${esc(ex.fb[1])}</div>`:'';
+ return `<div class="card task"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>משימה ${ex.i+1} מתוך ${T.length}</b><span class="qh">ניקוד: ${ex.score}<button class="btn qb" id="quit">יציאה מהתרגול</button></span></div>${ex.quit?`<div class="qc" role="alertdialog" aria-label="יציאה מהתרגול"><b>לצאת מהתרגול?</b> ההתקדמות והציון לא יישמרו.<div class="acts" style="margin-top:8px"><button class="btn pri" id="quitNo">המשך בתרגול</button><button class="btn" id="quitYes">כן, לצאת</button></div></div>`:''}
+ <div class="prog"><i style="width:${ex.i/T.length*100}%"></i></div>
+ ${t.src?`<span class="src">מקור: ${esc(t.src)}</span>`:''}<h2 style="margin-top:8px">${esc(t.q)}</h2>${body}${fb}${t.k!=='m'?`<p class="hint">${eng.on?'האזנה פועלת: אם הכול מחובר ומוגדר נכון — תשמעו את המקור. בלי 48V, עם Gain נמוך/גבוה מדי או בלי '+(card==='ur'?'HI-Z':'INST')+' תשמעו את ההבדל.':'טיפ: לחצו על "האזנה" למעלה כדי לשמוע אם החיבור עובד.'}</p>`:''}
+ <div class="acts">${ex.done?`<button class="btn pri" id="next">${ex.i+1<T.length?'למשימה הבאה':'לתוצאות'}</button>`:`<button class="btn pri" id="chk">בדוק</button>`}</div></div>`}
+function check(){const t=T[ex.i];let r;
+ if(t.k==='m'){if(ex.pick==null){ex.fb=[0,'בחרו תשובה.'];return render()}r=[ex.pick===t.a?1:0,(ex.pick===t.a?'נכון! ':'לא נכון. ')+t.ex]}
+ else r=t.stereo?stereoCheck(t):cabCheck(t)||t.chk(ex.port);
+ if(!ex.res[ex.i]&&ex.res[ex.i]!==0){ex.res[ex.i]=r[0];ex.score+=r[0]}
+ ex.fb=r;if(r[0]&&t.k!=='m')successPlay(taskSound(t));ex.done=!!r[0]||ex.tries>=1;ex.tries=(ex.tries||0)+1;if(!r[0]&&ex.tries<2)ex.fb=[0,r[1]+' (נסו לתקן — הציון כבר נקבע לפי הניסיון הראשון)'];render()}
+function next(){if(win){try{win.stop()}catch(e){}win=null}ex.i++;ex.port=null;ex.cable=null;ex.end=null;ex.side=0;ex.sides=[{},{}];ex.pick=null;ex.fb=null;ex.done=false;ex.tries=0;ex.sub=null;XD=dev=fresh();preset();render()}
+function results(){const pct=Math.round(ex.score/T.length*100);
+ const det=T.map((t,i)=>(i+1)+':'+(ex.res[i]?'V':'X')).join(' ');
+ let send='';if(FORM.url){const u=FORM.url.replace(/\/viewform.*$/,'/viewform')+'?usp=pp_url&'+FORM.name+'='+encodeURIComponent(ex.name)+'&'+FORM.score+'='+pct+(FORM.detail?'&'+FORM.detail+'='+encodeURIComponent(det):'');send=`<a class="btn pri" style="text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">שלח ציון למורה</a>`}
+ else send=`<p class="hint">הראו את המסך הזה למורה.</p>`;
+ return `<div class="card task"><h2>${esc(ex.name)} — סיימת!</h2><div class="big">${pct}</div><p>${ex.score} משימות נכונות מתוך ${T.length}</p>
+ <table><tbody>${T.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.lb||t.src||t.q)}</td><td style="color:${ex.res[i]?'var(--ok)':'var(--red)'};font-weight:700">${ex.res[i]?'✓':'✗'}</td></tr>`).join('')}</tbody></table>
+ <div class="acts">${send}<button class="btn" id="cp">העתק תוצאה</button><button class="btn" id="again">שוב מההתחלה</button><button class="btn" id="quitYes">יציאה</button></div></div>`}
+
+/* ===== audio engine ===== */
+const BUNDLED=['voice','acoustic','guitar','keys','bass','dj','pc']; /* שמות צלילים שהוטמעו כקבצים בתיקיית sounds/ */
+const SNDN={voice:'שירה (מיקרופון דינמי)',acoustic:'גיטרה אקוסטית (מיקרופון קונדנסר)',guitar:'גיטרה חשמלית (חיבור ישיר בכבל PL מונו)',bass:'גיטרה בס',keys:'קלידים',dj:'קונטרולר DJ',pc:'פלייבק מהמחשב'};
+const eng={ctx:null,on:false,buf:{},src:{},nodes:{},names:{}};
+const dbl=d=>Math.pow(10,d/20);
+function norm(b){let m=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]))}if(m>0){const k=.8/m;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=k}}return b}
+function ks(d,sr,t0,f,dur,amp){const N=Math.round(sr/f),buf=new Float32Array(N);for(let i=0;i<N;i++)buf[i]=Math.random()*2-1;let s=Math.round(t0*sr),e=Math.min(d.length,s+Math.round(dur*sr)),p=0;
+ for(let i=s;i<e;i++){const a=buf[p],b=buf[(p+1)%N];buf[p]=.4985*(a+b);d[i]+=a*amp*Math.min(1,(e-i)/400);p=(p+1)%N}}
+async function synth(){const C=eng.ctx,sr=C.sampleRate,L=4*sr,mk=()=>C.createBuffer(1,L,sr);
+ const g=mk(),gd=g.getChannelData(0),ch=[[82.4,123.5,164.8,207.7,246.9,329.6],[110,164.8,220,277.2,329.6],[73.4,110,146.8,185,220],[82.4,123.5,164.8,207.7,246.9,329.6]];
+ ch.forEach((c,k)=>c.forEach((f,j)=>ks(gd,sr,k+j*.018,f,1,.35)));
+ const b=mk(),bd=b.getChannelData(0);[41.2,41.2,55,61.7,55,49,41.2,36.7].forEach((f,k)=>ks(bd,sr,k*.5,f,.5,.9));
+ const off=(fn)=>{const o=new OfflineAudioContext(1,L,sr);fn(o);return o.startRendering()};
+ const keys=await off(o=>{[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]].forEach((c,k)=>c.forEach(f=>{for(const [ty,am] of [['triangle',.25],['sine',.2]]){const os=o.createOscillator(),ga=o.createGain();os.type=ty;os.frequency.value=f*(ty==='sine'?2:1);ga.gain.setValueAtTime(0,k);ga.gain.linearRampToValueAtTime(am,k+.01);ga.gain.exponentialRampToValueAtTime(.001,k+.98);os.connect(ga).connect(o.destination);os.start(k);os.stop(k+1)}}))});
+ const nb=o=>{const n=o.createBuffer(1,sr,sr),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return n};
+ const dj=await off(o=>{const nz=nb(o);for(let k=0;k<8;k++){const t=k*.5,os=o.createOscillator(),ga=o.createGain();os.frequency.setValueAtTime(150,t);os.frequency.exponentialRampToValueAtTime(45,t+.15);ga.gain.setValueAtTime(1,t);ga.gain.exponentialRampToValueAtTime(.001,t+.35);os.connect(ga).connect(o.destination);os.start(t);os.stop(t+.4);
+  const h=o.createBufferSource(),hf=o.createBiquadFilter(),hg=o.createGain();h.buffer=nz;hf.type='highpass';hf.frequency.value=7000;hg.gain.setValueAtTime(.35,t+.25);hg.gain.exponentialRampToValueAtTime(.001,t+.3);h.connect(hf).connect(hg).connect(o.destination);h.start(t+.25,0,.1);
+  if(k%2){const c=o.createBufferSource(),cf=o.createBiquadFilter(),cg=o.createGain();c.buffer=nz;cf.type='bandpass';cf.frequency.value=1500;cg.gain.setValueAtTime(.8,t);cg.gain.exponentialRampToValueAtTime(.001,t+.18);c.connect(cf).connect(cg).connect(o.destination);c.start(t,.2,.2)}
+  for(const q of [0,.25]){const bo=o.createOscillator(),bf=o.createBiquadFilter(),bg=o.createGain();bo.type='sawtooth';bo.frequency.value=[55,55,65.4,49][Math.floor(k/2)];bf.type='lowpass';bf.frequency.value=500;bg.gain.setValueAtTime(.25,t+q);bg.gain.exponentialRampToValueAtTime(.001,t+q+.22);bo.connect(bf).connect(bg).connect(o.destination);bo.start(t+q);bo.stop(t+q+.24)}}});
+ const voice=await off(o=>{const os=o.createOscillator(),lf=o.createOscillator(),lg=o.createGain(),env=o.createGain();os.type='sawtooth';lf.frequency.value=5.5;lg.gain.value=4;lf.connect(lg).connect(os.frequency);
+  [220,246.9,261.6,293.7,261.6,246.9,220,196].forEach((f,k)=>{const t=k*.5;os.frequency.setValueAtTime(f,t);env.gain.setValueAtTime(.05,t);env.gain.linearRampToValueAtTime(.9,t+.06);env.gain.linearRampToValueAtTime(.6,t+.42);env.gain.linearRampToValueAtTime(.05,t+.5)});
+  os.connect(env);for(const [f,q,a] of [[730,8,1],[1090,10,.5],[2440,12,.25]]){const bp=o.createBiquadFilter(),ga=o.createGain();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;ga.gain.value=a*4;env.connect(bp).connect(ga).connect(o.destination)}os.start();lf.start()});
+ const pc=mk(),pd=pc.getChannelData(0),kd=keys.getChannelData(0),dd=dj.getChannelData(0);for(let i=0;i<L;i++)pd[i]=kd[i]*.7+dd[i]*.6;
+ Object.assign(eng.buf,{acoustic:g,guitar:norm(g),bass:norm(b),keys:norm(keys),dj:norm(dj),voice:norm(voice),pc:norm(pc)})}
+/* stored uploads (this browser only) */
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('ff802snd',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbDo(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('s',mode),st=t.objectStore('s'),r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
+async function loadAll(){await synth();
+ for(const k in SNDN){try{const rec=await idbDo('readonly',s=>s.get(k));if(rec){eng.buf[k]=norm(await eng.ctx.decodeAudioData(rec.data.slice(0)));eng.names[k]=rec.name;continue}}catch(e){}
+  if(BUNDLED.includes(k))try{const r=await fetch('sounds/'+k+'.mp3');if(r.ok){eng.buf[k]=norm(await eng.ctx.decodeAudioData(await r.arrayBuffer()));eng.names[k]='קובץ של המורה'}}catch(e){}}}
+async function ensure(){if(eng.ctx)return;const AC=window.AudioContext||window.webkitAudioContext;eng.ctx=new AC();eng.master=eng.ctx.createGain();eng.master.gain.value=.7;eng.master.connect(eng.ctx.destination);
+ const cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*3)/Math.tanh(3)}eng.curve=cv;eng.ready=loadAll();await eng.ready}
+function node(key,name){let n=eng.nodes[key];if(n&&n.name===name&&n.b===eng.buf[name])return n;if(n)kill(key);const C=eng.ctx,s=C.createBufferSource();s.buffer=eng.buf[name];s.loop=true;
+ const pre=C.createGain(),lp=C.createBiquadFilter(),sh=C.createWaveShaper(),post=C.createGain();lp.type='lowpass';lp.frequency.value=20000;sh.curve=eng.curve;post.gain.value=0;
+ s.connect(pre).connect(lp).connect(sh).connect(post).connect(eng.master);s.start();return eng.nodes[key]={name,b:eng.buf[name],s,pre,lp,post}}
+function kill(k){const n=eng.nodes[k];if(!n)return;try{n.post.gain.setTargetAtTime(0,eng.ctx.currentTime,.02);n.s.stop(eng.ctx.currentTime+.1)}catch(e){}delete eng.nodes[k]}
+const bufOf=(st,t)=>st==='cond'?'acoustic':st==='dyn'?'voice':st==='inst'?(t&&t.dv==='bass'?'bass':'guitar'):st==='line'?(t&&t.snd)||'keys':null;
+function chanP(n,st,t){const c=dev.ch[n];if(!st||(st==='cond'&&!c.p48))return null;let pre,mf=false;
+ if(st==='cond'||st==='dyn')pre=dbl(c.g-36);else if(st==='inst'){pre=dbl(c.g-24-(c.inst?0:10));mf=!c.inst}else pre=dbl(c.g-8);return{b:bufOf(st,t),pre,mf}}
+function curTask(){return view==='ex'&&ex&&ex.i<T.length?T[ex.i]:null}
+function chSrc(n,t){if(!t)return view==='ex'?'':n===DEMO()?dev.demo:'';if(t.live&&t.live[n])return t.live[n];if(t.stereo){syncSide();return [0,1].some(i=>ex.sides[i].port===inP(n)&&!withSide(i,()=>cabCheck(t)))?t.st:''}if(t.k!=='c'||ex.port!==inP(n)||!t.st)return'';return t.cab&&cabCheck(t)?'':t.st}
+function want(){const W={};if(!eng.on||!eng.ctx||!dev.on)return W;const t=curTask(),mixOut=view==='tm'?(dev.listen||dev.out):t&&t.lo;
+ if(mixOut){const ov=dbl(+fdb(dev.outv[mixOut]??78)),sd=dev.sends[mixOut]||{};
+  for(let n=9;n<=12;n++){const p=chanP(n,chSrc(n,t),t),v=sd['AN'+n]||0;if(p&&v&&!dev.ms['mAN'+n])W['in'+n]={b:p.b,pre:p.pre*dbl(+fdb(v))*ov,mf:p.mf}}
+  let pv=0;PBS.forEach(p=>{const v=sd[p[0]]||0;if(v&&!dev.ms['m'+p[0]])pv+=dbl(+fdb(v))});if(pv)W.pb={b:'pc',pre:pv*ov*.8,mf:false};return W}
+ for(const n of CH()){const p=chanP(n,chSrc(n,t),t);if(p)W['in'+n]={b:p.b,pre:p.pre,mf:p.mf}}
+ if(t&&t.k==='c'&&!t.st&&t.snd&&!(t.cab&&cabCheck(t))&&ex.port&&t.chk(ex.port)[0])W.line={b:t.snd,pre:.9,mf:false};
+ if(t&&t.k==='c'&&t.st==='line'&&!t.stereo&&!(t.cab&&cabCheck(t))&&/^LI/.test(ex.port||''))W.line={b:t.snd,pre:.9,mf:false};
+ if(t&&t.stereo){const n=[0,1].filter(i=>/^LI/.test(ex.sides[i].port||'')&&!withSide(i,()=>cabCheck(t))).length;if(n)W.line={b:t.snd,pre:.9,mf:false,vol:n===2?1:.6}}
+ if(card==='ur'){const ph=dev.ur.ph/70;if(!t||t.mixT){const m=dev.ur.mix/100,iS=Math.min(1,(1-m)*2),pS=Math.min(1,m*2);for(const k in W)W[k].vol=iS;if(pS>.01)W.pb={b:'pc',pre:.8,mf:false,vol:pS}}for(const k in W)W[k].vol=(W[k].vol??1)*ph}
+ return W}
+function engUpdate(){if(!eng.ctx||!eng.buf.pc)return;const W=want(),now=eng.ctx.currentTime;
+ for(const k in eng.nodes)if(!W[k])kill(k);
+ for(const k in W){const w=W[k];if(!w||!eng.buf[w.b])continue;const n=node(k,w.b);n.pre.gain.setTargetAtTime(Math.min(w.pre,40),now,.03);n.lp.frequency.setTargetAtTime(w.mf?1100:20000,now,.03);n.post.gain.setTargetAtTime(.5*(w.vol??1),now,.03)}
+ const st=document.getElementById('lst');if(st)st.textContent=eng.on?(Object.keys(W).length?'מתנגן':'שקט — אין אות שמגיע'):''}
+let win=null;
+async function successPlay(name){if(eng.on||!name)return;await ensure();try{await eng.ctx.resume()}catch(e){}if(win){try{win.stop()}catch(e){}}const C=eng.ctx,s=C.createBufferSource(),g=C.createGain(),t=C.currentTime;s.buffer=eng.buf[name];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.05);g.gain.setValueAtTime(.9,t+7);g.gain.linearRampToValueAtTime(0,t+8);s.connect(g).connect(eng.master);s.start(t);s.stop(t+8.1);win=s}
+function taskSound(t){if(t.st&&t.st!=='pc')return bufOf(t.st,t);if(t.live){const v=Object.values(t.live)[0];return bufOf(v,t)}return t.snd}
+async function toggleListen(){if(win){try{win.stop()}catch(e){}win=null}eng.on=!eng.on;if(eng.on){await ensure();try{await eng.ctx.resume()}catch(e){}}render()}
+let prev=null;
+async function preview(k){await ensure();await eng.ctx.resume();if(prev){try{prev.stop()}catch(e){}prev=null;render();return}const s=eng.ctx.createBufferSource();s.buffer=eng.buf[k];s.connect(eng.master);s.start();s.stop(eng.ctx.currentTime+4);prev=s;s.onended=()=>{prev=null;render()};render()}
+async function upload(k,file){await ensure();try{const data=await file.arrayBuffer();eng.buf[k]=norm(await eng.ctx.decodeAudioData(data.slice(0)));eng.names[k]=file.name;
+ try{await idbDo('readwrite',s=>s.put({name:file.name,data},k))}catch(e){eng.names[k]=file.name+' (לא נשמר לפעם הבאה)'}}catch(e){eng.names[k]='שגיאה: הקובץ לא נקרא'}for(const n in eng.nodes)kill(n);render()}
+async function resetSnd(k){try{await idbDo('readwrite',s=>s.delete(k))}catch(e){}delete eng.names[k];try{eng.ctx.close()}catch(e){}eng.ctx=null;for(const n in eng.nodes)delete eng.nodes[n];eng.buf={};await ensure();render()}
+function sndView(){return`<div class="card"><h2>צלילים</h2><p>אלה הצלילים שהתלמידים שומעים כשהם לוחצים "האזנה" ומחברים נכון. בהתחלה יש צלילים מובנים שהדף מייצר. אפשר להחליף כל אחד בהקלטה אמיתית (MP3, WAV, M4A).</p>
+ <p class="hint">קובץ שמעלים כאן נשמר רק בדפדפן ובמחשב הזה (מתאים למחשב הכיתה). כדי שכל התלמידים ישמעו אותו בכל מכשיר — שלחו את הקבצים ל־Claude בצ'אט, והם יוטמעו בסימולטור.</p>
+ <div class="sndl">${Object.keys(SNDN).map(k=>`<div class="sr"><div><b>${SNDN[k]}</b><small>${eng.names[k]?esc(eng.names[k]):'צליל מובנה'}</small></div><div class="sb2">
+ <button class="btn" data-pv="${k}">${prev?'עצור':'השמע'}</button><label class="btn pri upl">העלה קובץ<input type="file" accept="audio/*" data-up="${k}"></label>${eng.names[k]&&eng.names[k]!=='קובץ של המורה'?`<button class="btn" data-rs="${k}">${BUNDLED.includes(k)?'חזור לקובץ של המורה':'חזור למובנה'}</button>`:''}</div></div>`).join('')}</div></div>`}
+/* ===== render & events ===== */
+function render(){
+ document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));$('[data-v=tm]').hidden=card==='ur';$('#ttl').textContent='סימולטור כרטיס הקול '+CARDN();document.title='סימולטור '+CARDN();document.querySelectorAll('[data-card]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.card===card));
+ let h='';if(view==='ex')h=exView();else if(view==='cab')h=cabView();else if(view==='snd')h=sndView();else{h=view==='front'?front():view==='rear'?rear():tm();const e=info(infoId);
+  h+=`<div class="card"><h2>${esc(e[0]||'לחצו על רכיב')}</h2><p>${esc(e[1]||'בחרו שקע, כפתור או שורה כדי לקרוא עליהם.')}</p></div>`}
+ $('#view').innerHTML=h;const L=$('#lsn');L.setAttribute('aria-pressed',eng.on);L.querySelector('span').textContent=eng.on?'האזנה פועלת':'האזנה';engUpdate()}
+function setInfo(id){if(view!=='ex'){infoId=id;render()}}
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.v){view=d.v;dev=view==='ex'?XD:LD;if(view==='tm'&&!/^TM/.test(infoId))infoId='TM3';if(card==='ur'){if(view==='front'&&!['U1','U2','UG1','UG2','UPK1','UPK2','U48L','UUSBL','UHIZ','UMIX','UPHK','UPH','UOUT'].includes(infoId))infoId='U1';if(view==='rear'&&!['U5V','UPS','UUSB','UMO','UMI','U48S','ULO1','ULO2'].includes(infoId))infoId='UUSB'}else{if(view==='front'&&!/^F|^PH|^PWR|^VOL|^ST|^[GPIS]\d/.test(infoId))infoId='F9';if(view==='rear'&&!/^L[IO]|^A|^W|^M|^USB|^IEC/.test(infoId))infoId='LI1'}render()}
+ else if(d.p){if(ex&&view==='ex'){if(!ex.done){ex.port=d.p;render()}}else{if(d.p==='PWR')dev.on=!dev.on;setInfo(d.p)}}
+ else if(d.t){const[n,k]=d.t.split(':');if(ex&&ex.done&&view==='ex')return;dev.ch[n][k]=!dev.ch[n][k];if(view!=='ex')infoId=(k==='p48'?'P':'I')+n;render()}
+ else if(d.i){setInfo(d.i)}
+ else if(d.set){if(ex&&ex.done&&view==='ex')return;dev.set=dev.set===d.set?null:d.set;if(view!=='ex')infoId='TMtool';render()}
+ else if(d.ms){dev.ms[d.ms]=!dev.ms[d.ms];if(view!=='ex')infoId='TMms';render()}
+ else if(d.x){dev.misc[d.x]=!dev.misc[d.x];if(view!=='ex')infoId=d.x.startsWith('cr')?'TMcr':'TMtool';render()}
+ else if(d.card){setCard(d.card)}
+ else if(d.u){if(ex&&ex.done&&view==='ex')return;if(d.u==='p48'){const v=!dev.ch[1].p48;dev.ch[1].p48=dev.ch[2].p48=v;if(view!=='ex')infoId='U48S'}else if(d.u==='hiz'){dev.ch[2].inst=!dev.ch[2].inst;if(view!=='ex')infoId='UHIZ'}else if(d.u==='ps'){dev.ur.ps=dev.ur.ps==='5v'?'usb':'5v';if(view!=='ex')infoId='UPS'}render()}
+ else if(b.id==='lsn')toggleListen();
+ else if(d.pv)preview(d.pv);
+ else if(d.rs)resetSnd(d.rs);
+ else if(d.lo){dev.listen=d.lo;render()}
+ else if(d.side!=null&&ex&&!ex.done){syncSide();ex.side=+d.side;const s=ex.sides[ex.side];ex.cable=s.cable||null;ex.end=s.end??null;ex.port=s.port||null;render()}
+ else if(d.cb&&ex&&!ex.done){ex.cable=d.cb;ex.end=null;render()}
+ else if(d.en!=null&&ex&&!ex.done){ex.end=+d.en;render()}
+ else if(d.d!=null&&view!=='ex'){dev.demo=d.d;infoId=card==='ur'?'UPK1':'S9';render()}
+ else if(d.o){if(ex&&ex.done&&view==='ex')return;dev.out=d.o;if(view!=='ex')infoId='TM3';render()}
+ else if(d.s){ex.sub=d.s;render()}
+ else if(d.m!=null&&ex&&!ex.done){ex.pick=+d.m;render()}
+ else if(d.sel!=null&&!ex){const i=+d.sel;sel.has(i)?sel.delete(i):sel.add(i);saveSel();const nm=$('#nm')?.value;render();if(nm)$('#nm').value=nm}
+ else if(b.id==='selAll'||b.id==='selNone'){sel=new Set(b.id==='selAll'?ALL.map((_,i)=>i):[]);saveSel();const nm=$('#nm')?.value;render();if(nm)$('#nm').value=nm}
+ else if(b.id==='go'){if(!sel.size)return;const n=$('#nm').value.trim();if(!n){$('#nm').focus();$('#nm').placeholder='כתבו שם כדי להתחיל';return}startEx(n)}
+ else if(b.id==='chk')check();else if(b.id==='next')next();
+ else if(b.id==='again'){ex=null;XD=dev=fresh();render()}
+ else if(b.id==='quit'){ex.quit=true;render();$('#quitNo')?.focus()}
+ else if(b.id==='quitNo'){ex.quit=false;render()}
+ else if(b.id==='quitYes'){ex=null;XD=fresh();view='front';dev=LD;window.scrollTo(0,0);render()}
+ else if(b.id==='cp'){const t=`${ex.name} – סימולטור ${CARDN()}: ${Math.round(ex.score/T.length*100)} (${ex.score}/${T.length}) | `+T.map((t,i)=>(i+1)+(ex.res[i]?'✓':'✗')).join(' ');
+  navigator.clipboard?.writeText(t).then(()=>{b.textContent='הועתק'},()=>{b.textContent='לא ניתן להעתיק'})}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset,f=d.f||d.fo;if(!f)return;if(ex&&ex.done&&view==='ex')return;const v=+e.target.value;if(d.f)dev.sends[dev.out][f]=v;else dev.outv[f]=v;const g=document.querySelector(`[data-gn="${f}"]`);if(g)g.textContent=fdb(v);engUpdate()});
+document.addEventListener('change',e=>{const up=e.target.dataset&&e.target.dataset.up;if(up&&e.target.files[0]){upload(up,e.target.files[0]);return}if(e.target.dataset.f||e.target.dataset.fo)render()});
+document.addEventListener('keydown',e=>{if(e.target.id==='nm'&&e.key==='Enter')$('#go').click();const uk=e.target.closest&&e.target.closest('.knob[data-uk]');if(uk&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();const q=uk.dataset.uk;dev.ur[q]=Math.max(0,Math.min(100,dev.ur[q]+(e.key==='ArrowUp'?5:-5)));render();$(`.knob[data-uk="${q}"]`).focus();return}const k=e.target.closest&&e.target.closest('.knob[data-k]');if(k&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();const c=dev.ch[k.dataset.k];c.g=Math.max(6,Math.min(60,c.g+(e.key==='ArrowUp'?2:-2)));render();$(`.knob[data-k="${k.dataset.k}"]`).focus()}});
+/* knob drag */
+let drag=null;
+document.addEventListener('pointerdown',e=>{const k=e.target.closest('.knob[data-k],.knob[data-uk]');if(!k)return;if(ex&&ex.done&&view==='ex')return;const uk=k.dataset.uk;drag={k,uk,n:k.dataset.k,y:e.clientY,g0:uk?dev.ur[uk]:dev.ch[k.dataset.k].g,moved:false};k.setPointerCapture(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!drag)return;const dy=drag.y-e.clientY;if(Math.abs(dy)>4)drag.moved=true;if(!drag.moved)return;if(drag.uk){const v=Math.max(0,Math.min(100,Math.round(drag.g0+dy/1.5)));dev.ur[drag.uk]=v;drag.k.style.transform=`rotate(${-135+v*2.7}deg)`;engUpdate();return}const c=dev.ch[drag.n];c.g=Math.max(6,Math.min(60,Math.round(drag.g0+dy/2)));drag.k.style.transform=`rotate(${rot(c.g)}deg)`;drag.k.nextElementSibling.textContent='GAIN '+c.g+' dB';const sl=document.querySelector(`[data-i="S${drag.n}"]`);if(sl)sl.className='led '+sig(+drag.n);engUpdate()});
+document.addEventListener('pointerup',()=>{if(!drag)return;if(drag.uk){const k=drag.uk;if(!drag.moved)dev.ur[k]=dev.ur[k]>=100?0:Math.min(100,dev.ur[k]+25);drag=null;if(view!=='ex')infoId={mix:'UMIX',ph:'UPHK',out:'UOUT'}[k];render();return}const c=dev.ch[drag.n];if(!drag.moved)c.g=c.g>=60?6:Math.min(60,c.g+10);const n=drag.n;drag=null;if(view!=='ex')infoId=(card==='ur'?'UG':'G')+n;render()});
+render();
+}
+</script>
+<a href="../" id="homeBtn" aria-label="חזרה למסך הבית" style="position:fixed;z-index:2147483000;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;background:#12151dE6;color:#f5b335;font:700 15px Rubik,system-ui,sans-serif;text-decoration:none;border:1px solid #f5b33566;box-shadow:0 6px 18px #0007;direction:rtl">⌂ בית</a>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});</script>
+</body>
+</html>
