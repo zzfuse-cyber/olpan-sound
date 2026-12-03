@@ -1,0 +1,166 @@
+{
+ "channels": [
+  {
+   "id": "kick_in",
+   "he": "בס תוף פנימי",
+   "en": "Kick In",
+   "file": "kick_in.mp3",
+   "stereo": false,
+   "trim": -9.31,
+   "target": -5.3,
+   "pan": -0.01
+  },
+  {
+   "id": "kick_out",
+   "he": "בס תוף חיצוני",
+   "en": "Kick Out",
+   "file": "kick_out.mp3",
+   "stereo": false,
+   "trim": -13.18,
+   "target": -4.2,
+   "pan": 0.01
+  },
+  {
+   "id": "snare_top",
+   "he": "סנר עליון",
+   "en": "Snare Top",
+   "file": "snare_top.mp3",
+   "stereo": false,
+   "trim": -10.2,
+   "target": 4.0,
+   "pan": 0.02
+  },
+  {
+   "id": "snare_bot",
+   "he": "סנר תחתון",
+   "en": "Snare Bottom",
+   "file": "snare_bot.mp3",
+   "stereo": false,
+   "trim": -9.24,
+   "target": -3.5,
+   "pan": -0.03
+  },
+  {
+   "id": "rack",
+   "he": "טום עליון",
+   "en": "Rack Tom",
+   "file": "rack.mp3",
+   "stereo": false,
+   "trim": -4.61,
+   "target": -12.0,
+   "pan": -0.09
+  },
+  {
+   "id": "floor",
+   "he": "טום רצפה",
+   "en": "Floor Tom",
+   "file": "floor.mp3",
+   "stereo": false,
+   "trim": -4.79,
+   "target": -16.5,
+   "pan": 0.09
+  },
+  {
+   "id": "oh",
+   "he": "אוברהד",
+   "en": "Overheads",
+   "file": "oh.mp3",
+   "stereo": true,
+   "trim": -4.26,
+   "target": -16.7,
+   "pan": -0.06
+  },
+  {
+   "id": "room",
+   "he": "חדר תופים",
+   "en": "Drum Room",
+   "file": "room.mp3",
+   "stereo": true,
+   "trim": -5.12,
+   "target": -14.9,
+   "pan": -0.0
+  },
+  {
+   "id": "gtr1",
+   "he": "גיטרה חשמלית 1",
+   "en": "Guitar Amp 1",
+   "file": "gtr1.mp3",
+   "stereo": false,
+   "trim": -12.82,
+   "target": 2.6,
+   "pan": -0.11
+  },
+  {
+   "id": "gtr2",
+   "he": "גיטרה חשמלית 2",
+   "en": "Guitar Amp 2",
+   "file": "gtr2.mp3",
+   "stereo": false,
+   "trim": -12.12,
+   "target": 1.4,
+   "pan": -0.09
+  },
+  {
+   "id": "organ",
+   "he": "אורגן",
+   "en": "Organ",
+   "file": "organ.mp3",
+   "stereo": true,
+   "trim": -13.27,
+   "target": -17.6,
+   "pan": -0.01
+  },
+  {
+   "id": "wurli",
+   "he": "וורליצר",
+   "en": "Wurlitzer",
+   "file": "wurli.mp3",
+   "stereo": false,
+   "trim": -24.46,
+   "target": -0.7,
+   "pan": -0.0
+  },
+  {
+   "id": "lead",
+   "he": "שירה ראשית",
+   "en": "Lead Vocal",
+   "file": "lead.mp3",
+   "stereo": false,
+   "trim": -7.66,
+   "target": -7.1,
+   "pan": -0.0
+  },
+  {
+   "id": "bv1",
+   "he": "קולות רקע 1",
+   "en": "BV 1",
+   "file": "bv1.mp3",
+   "stereo": false,
+   "trim": -11.53,
+   "target": -17.6,
+   "pan": -0.25
+  },
+  {
+   "id": "bv2",
+   "he": "קולות רקע 2",
+   "en": "BV 2",
+   "file": "bv2.mp3",
+   "stereo": false,
+   "trim": -12.8,
+   "target": -15.9,
+   "pan": 0.22
+  },
+  {
+   "id": "chamber",
+   "he": "צ'יימבר (הדהוד)",
+   "en": "Chamber",
+   "file": "chamber.mp3",
+   "stereo": false,
+   "trim": -6.26,
+   "target": -25.4,
+   "pan": -0.01
+  }
+ ],
+ "refGain": -12.54,
+ "dur": 60
+}
