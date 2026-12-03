@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bf461173-89fe-4bad-a710-b1bc5e65e45d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אולפן הכיתה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12151d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="אולפן הכיתה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, encouraging studio — a place you walk into, not a menu.
+IDEA: a mixing console; each app is a channel strip you "push up".
+PICTURE: three channel strips with faders, meters and a scribble-strip label.
+COLOUR and TYPE: console charcoal, amber fader caps, one signal green on meters; Rubik.
+LAYOUT: title, then the three strips side by side (stacked cards under 600px), install help below.
+*/
+:root{--bg:#12151d;--panel:#1b202c;--edge:#2a3142;--ink:#eef1f6;--mute:#9aa3b5;--amber:#f5b335;--green:#4ade80}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:100dvh}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1100px;margin:auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:linear-gradient(#202636,#161a24);border:1px solid var(--edge);border-radius:20px;padding:18px;box-shadow:0 20px 50px #0008, inset 0 1px 0 #ffffff12}
+.strip{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px 16px;text-decoration:none;color:inherit;transition:transform .2s, border-color .2s}
+.strip:hover,.strip:focus-visible{border-color:var(--amber);transform:translateY(-3px);outline:none}
+.scribble{background:#f4f1e6;color:#1b1b1b;border-radius:6px;padding:6px 10px;font-weight:700;font-size:18px;text-align:center;box-shadow:inset 0 -2px 0 #0002}
+.mid{display:flex;gap:14px;justify-content:center;align-items:stretch;height:170px}
+.meter{width:10px;border-radius:5px;background:#0c0f15;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:auto 0 0 0;height:var(--h);background:linear-gradient(to top,var(--green) 70%,var(--amber) 88%,#ef4444);border-radius:5px;transition:height .6s}
+.track{width:12px;border-radius:6px;background:#0c0f15;position:relative;box-shadow:inset 0 0 0 1px #ffffff10}
+.cap{position:absolute;left:50%;width:46px;height:26px;margin-left:-23px;bottom:var(--p);border-radius:6px;background:linear-gradient(#ffd27a,#e89a1a);box-shadow:0 4px 8px #0009;transition:bottom .5s cubic-bezier(.3,1.4,.5,1)}
+.cap::after{content:"";position:absolute;left:8px;right:8px;top:12px;height:2px;background:#0006}
+.strip:hover .cap,.strip:focus-visible .cap{bottom:calc(100% - 30px)}
+.strip:hover .meter i,.strip:focus-visible .meter i{height:92%}
+.desc{color:var(--mute);font-size:15px;margin:0;flex:1}
+.go{align-self:stretch;text-align:center;background:var(--amber);color:#1a1300;font-weight:700;border-radius:10px;padding:11px;min-height:44px}
+.install{margin-top:28px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px 20px}
+.install h2{font-size:20px;margin:0 0 8px}
+.install p{margin:4px 0;color:var(--mute)}
+.install b{color:var(--ink)}
+#installBtn{display:none;margin-top:10px;background:var(--green);color:#052e12;border:0;border-radius:10px;font:700 16px Rubik,sans-serif;padding:12px 18px;min-height:44px;cursor:pointer}
+.off{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:700px){
+ .desk{grid-template-columns:minmax(0,1fr);padding:12px}
+ .strip{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"mid name" "mid desc" "mid go";column-gap:16px;row-gap:8px}
+ .scribble{grid-area:name;text-align:start}
+ .mid{grid-area:mid;height:auto;min-height:150px;gap:8px}
+ .desc{grid-area:desc}.go{grid-area:go}
+ .cap{width:34px;margin-left:-17px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){.strip,.cap,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>אולפן הכיתה</h1>
+  <p class="lead">שלושה כלים לתרגול סאונד, במקום אחד. בוחרים ערוץ ומעלים את הפיידר.</p>
+
+  <nav class="desk" aria-label="האפליקציות">
+    <a class="strip" href="ear/">
+      <div class="scribble">חדר כושר לאוזניים</div>
+      <div class="mid" aria-hidden="true"><div class="meter"><i style="--h:55%"></i></div><div class="track"><span class="cap" style="--p:40%"></span></div><div class="meter"><i style="--h:48%"></i></div></div>
+      <p class="desc">אקולייזר, ריוורב, גיין, קומפרסור ואיזון ערוצים. מאמנים את האוזן ושולחים ציון.</p>
+      <span class="go">לאימון</span>
+    </a>
+    <a class="strip" href="sim/">
+      <div class="scribble">סימולטור כרטיס קול</div>
+      <div class="mid" aria-hidden="true"><div class="meter"><i style="--h:68%"></i></div><div class="track"><span class="cap" style="--p:60%"></span></div><div class="meter"><i style="--h:62%"></i></div></div>
+      <p class="desc">RME Fireface 802 ו-Steinberg UR22mkII: לוח קדמי, לוח אחורי, TotalMix ותרגילים.</p>
+      <span class="go">לסימולטור</span>
+    </a>
+    <a class="strip" href="lab/">
+      <div class="scribble">מעבדת הסאונד</div>
+      <div class="mid" aria-hidden="true"><div class="meter"><i style="--h:40%"></i></div><div class="track"><span class="cap" style="--p:25%"></span></div><div class="meter"><i style="--h:35%"></i></div></div>
+      <p class="desc">אקוסטיקה בסיסית, חישוב אורך גל, "תבנו אולפן" וחדר הבריחה מהאולפן.</p>
+      <span class="go">למעבדה</span>
+    </a>
+  </nav>
+
+  <section class="install" id="help">
+    <h2>להתקין כאפליקציה בטלפון</h2>
+    <p><b>אנדרואיד (Chrome):</b> תפריט ⋮ ואז "הוספה למסך הבית" או "התקנת אפליקציה".</p>
+    <p><b>אייפון (Safari):</b> כפתור השיתוף ואז "הוספה למסך הבית".</p>
+    <button id="installBtn" type="button">התקנה עכשיו</button>
+    <p class="off" id="offline">אחרי הפתיחה הראשונה, האפליקציה עובדת גם בלי אינטרנט.</p>
+  </section>
+</main>
+<script>
+{
+  let deferred = null;
+  const btn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.style.display = 'inline-block'; });
+  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.style.display = 'none'; });
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) document.getElementById('help').hidden = true;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
