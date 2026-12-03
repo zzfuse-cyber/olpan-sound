@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bf461173-89fe-4bad-a710-b1bc5e65e45d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#12151d">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדר כושר לאוזניים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: צעיר, אנרגטי ומעודד – משחק, לא מבחן; ברור וגדול לתלמידים בחינוך מיוחד
+   IDEA: אקולייזר גרפי צבעוני של אולפן – כל פס בצבע משלו; בריוורב הפסים הם "מדרגות" של זמני דעיכה
+   PICTURE: לוח הפסים הוא לוח המשחק: לוחצים על פס כדי לנחש; אחרי הבדיקה רואים עקומה או גרף דעיכה
+   COLOUR and TYPE: לילה סגול־כהה, פסי קשת, ורוד חם וצהוב לכפתורים; Fredoka לכותרות, Rubik לטקסט
+   LAYOUT: תפריט (בחירת תרגיל + כרטיסים + כפתור גדול) ומסך משחק (סרגל עם חזרה, פסים, שליטה, תוצאה) */
+:root{color-scheme:dark;--bg:#130f26;--panel:#1e1a3b;--panel2:#29234f;--ink:#fff;--mut:#c2bde0;--line:#3b346a;--pink:#ff3d81;--yel:#ffd23f;--cy:#2ee6d6;--lime:#9bf04a;--org:#ff8a3d;--vio:#a678ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(60vw 40vw at 90% -10%,#ff3d8133,transparent 70%),radial-gradient(50vw 40vw at 0% 30%,#2ee6d622,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+h1,h2,h3,button,.f{font-family:Fredoka,Rubik,sans-serif}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+h1 span{background:linear-gradient(90deg,var(--yel),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font-size:17px;min-height:50px;padding:8px 18px;border-radius:16px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font-weight:600;transition:transform .12s}
+button:hover:not(:disabled){border-color:#fff8}
+button:active:not(:disabled){transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+.hero{display:grid;gap:14px;margin-bottom:22px}
+.hero p{margin:0;color:var(--mut);max-width:62ch}
+.vint{display:block;width:100%;height:auto;max-height:280px;margin-top:8px;filter:drop-shadow(0 18px 28px #000a)}
+.deco{display:flex;gap:6px;align-items:flex-end;height:100px;direction:ltr;margin-top:6px}
+.deco i{flex:1;border-radius:8px 8px 3px 3px;background:var(--c);height:30%;animation:dance var(--d) ease-in-out infinite alternate;box-shadow:0 0 18px -4px var(--c)}
+@keyframes dance{from{height:var(--lo)}to{height:var(--hi)}}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.exs button{min-height:110px;border-radius:24px;padding:16px 20px;text-align:start;display:grid;gap:4px;align-content:center;border-width:3px}
+.exs button b{font-size:28px}
+.exs button span{font-family:Rubik;font-weight:400;font-size:16px;color:var(--mut)}
+.exs button.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 22%,var(--panel));box-shadow:0 0 28px -8px var(--k)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px;align-content:start}
+.card h2{margin:0;font-size:21px;display:flex;align-items:center;gap:10px}
+.card h2 b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#130f26;font-size:18px;flex:none}
+.card small{color:var(--mut);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button.on{background:var(--k);border-color:var(--k);color:#130f26}
+input[type=text]{font:inherit;font-size:17px;min-height:50px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);width:100%}
+.sendT{display:inline-flex;align-items:center;min-height:56px;padding:8px 22px;border-radius:16px;font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:#130f26;background:linear-gradient(90deg,var(--yel),var(--org),var(--pink));box-shadow:0 8px 24px -10px var(--pink)}
+.sendT:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tbtn{display:block;margin:14px auto 0;background:transparent;border-color:var(--cy);color:var(--cy)}
+#saveNote{text-align:center;color:var(--mut);font-size:15px;margin-top:6px}
+.saved{color:var(--lime);font-weight:700}.unsaved{color:var(--yel)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
+select{font:inherit;font-size:16px;min-height:50px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+.scroll{overflow-x:auto}
+table.tt{background:var(--panel);border-radius:18px;overflow:hidden}
+table.tt th{text-align:start;padding:10px 8px;background:var(--panel2);font-family:Fredoka;font-weight:600;white-space:nowrap}
+table.tt td{padding:10px 8px;text-align:start;font-weight:400;color:var(--ink);white-space:normal}
+table.tt td.num{font-family:Fredoka;font-weight:700;color:var(--yel);white-space:nowrap}
+table.tt details{font-size:14px;color:var(--mut)}
+table.tt summary{cursor:pointer;color:var(--cy)}
+#tSum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#tSum span{padding:6px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+#tSum b{color:var(--yel)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut)}}
+.wrap.wide{max-width:1500px}
+.console{display:flex;gap:6px;direction:ltr;padding:12px;background:linear-gradient(#2b2650,#16122e);border-radius:22px;border:2px solid var(--line);overflow-x:auto;scroll-snap-type:x proximity}
+.strip{flex:0 0 80px;display:flex;flex-direction:column;gap:8px;align-items:center;padding:8px 4px 10px;border-radius:14px;background:linear-gradient(180deg,#3a3466,#221d44);border-top:5px solid var(--g);scroll-snap-align:start}
+.strip.sc{background:transparent;border-top-color:transparent;flex-basis:38px}
+.strip.sc>*:not(.fz){visibility:hidden}
+.nm{text-align:center;height:56px;direction:rtl;overflow:hidden}.nm b{display:block;font-size:13px;line-height:1.2}.nm span{font-size:11px;color:var(--mut)}
+.panw{display:grid;justify-items:center;gap:2px}
+.knob{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a74a8,#2a2550);border:2px solid #0d0a1d;position:relative;cursor:ns-resize;touch-action:none;box-shadow:0 3px 6px #0007}
+.knob i{position:absolute;left:50%;top:3px;width:4px;height:15px;margin-left:-2px;background:var(--g);border-radius:2px}
+.knob.lock{opacity:.45;cursor:default}
+.eqw{display:grid;gap:4px;justify-items:center;padding:6px 0 4px;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;width:100%}
+.eqk{display:grid;justify-items:center;gap:1px}
+.eqk .knob{width:34px;height:34px;cursor:ns-resize}
+.eqk .knob i{height:12px;background:var(--b)}
+.eqk small{font-size:10px;color:var(--mut);white-space:nowrap;line-height:1.1}
+.eqk small b{color:var(--ink);font-weight:600}
+.pv{font-size:11px;color:var(--mut);height:14px}
+.ms{display:flex;gap:4px}.ms button{min-height:32px;min-width:32px;padding:0;border-radius:8px;font-size:14px}
+.ms .on.mb{background:var(--pink);color:#130f26;border-color:var(--pink)}.ms .on.sb{background:var(--yel);color:#130f26;border-color:var(--yel)}
+.fz{display:flex;gap:6px;height:250px;position:relative;margin:16px 0 18px}
+.meter2{width:8px;background:#0d0a1d;border-radius:4px;position:relative;overflow:hidden}.meter2 i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(0deg,var(--lime),var(--yel) 80%,var(--pink))}
+.fdr{width:38px;position:relative;touch-action:none;cursor:ns-resize}
+.fdr::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#0d0a1d;border-radius:3px;box-shadow:inset 0 1px 3px #000}
+.fdr .tk{position:absolute;left:6px;right:6px;border-top:1px solid #ffffff30}
+.cap{position:absolute;left:1px;right:1px;height:32px;margin-top:-16px;border-radius:6px;background:linear-gradient(180deg,#f1eff8,#a39fbd 44%,#24204a 50%,#a39fbd 56%,#f1eff8);box-shadow:0 5px 9px #0009}
+.cap::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:3px;margin-top:-1.5px;background:var(--g)}
+.ftgt{position:absolute;left:-7px;right:-7px;height:0;border-top:4px solid var(--yel);display:none;z-index:2;box-shadow:0 0 8px var(--yel)}
+.done .ftgt{display:block}
+.dbv{font-family:Fredoka;font-weight:700;font-size:15px;white-space:nowrap}
+.er{font-size:12px;font-weight:700;white-space:nowrap;min-height:16px}
+.er.ok{color:var(--lime)}.er.mid{color:var(--yel)}.er.bad{color:var(--pink)}
+.sclab{position:absolute;right:0;font-size:11px;color:var(--mut);transform:translateY(-50%);white-space:nowrap}
+.ab #mA.on{background:var(--cy);color:#130f26}.ab #mB.on{background:var(--pink);color:#130f26}
+#mCheck{background:var(--lime);border-color:var(--lime);color:#130f26;font-size:19px;margin-inline-start:auto}
+#mixLoad{min-height:1.4em}
+.errs{margin:8px 0;padding-inline-start:20px}
+.note{margin-top:18px;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--org) 16%,var(--panel));border:2px solid var(--org);line-height:1.6}
+.note b{color:var(--org)}
+.go{margin-top:20px;width:100%;min-height:68px;font-size:26px;border:0;color:#130f26;background:linear-gradient(90deg,var(--yel),var(--org),var(--pink));box-shadow:0 10px 30px -10px var(--pink)}
+#menuMsg{color:var(--yel);min-height:1.5em;margin-top:10px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.back{background:transparent}
+.stat{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.stat b{font-family:Fredoka;font-size:22px;color:var(--yel)}
+.chip{color:var(--mut);font-size:15px;margin-inline-start:auto}
+.stage{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:clamp(12px,2.4vw,24px);display:grid;gap:16px}
+.readout{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.readout .f{font-size:clamp(22px,3.4vw,30px);font-weight:700}
+.readout .f em{font-style:normal;color:var(--lime)}
+.led{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--panel2)}
+.led i{width:14px;height:14px;border-radius:50%;background:#777}
+.led.a i{background:var(--cy);box-shadow:0 0 12px var(--cy)}.led.b i{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.eq{position:relative;height:clamp(250px,38vw,340px);direction:ltr;touch-action:pan-y;cursor:pointer;user-select:none}
+.bars{position:absolute;inset:0;display:flex;gap:clamp(3px,.8vw,8px)}
+.b{flex:1;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.trk{flex:1;position:relative;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,#0d0a1d);border:2px solid transparent;overflow:hidden;transition:background .15s}
+.trk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #ffffff22}
+.vu{position:absolute;left:18%;right:18%;bottom:50%;height:4%;border-radius:6px;background:var(--c);opacity:.55}
+.eq.play .vu{animation:vu var(--d) ease-in-out infinite alternate}
+@keyframes vu{from{height:3%}to{height:var(--v)}}
+.fill{position:absolute;left:12%;right:12%;border-radius:8px;background:var(--c);box-shadow:0 0 22px var(--c);height:0;transition:height .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.fill.up{bottom:50%}.fill.dn{top:50%}
+.b span{text-align:center;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;height:20px}
+.b.sel .trk{border-color:var(--c);background:color-mix(in srgb,var(--c) 38%,#0d0a1d);box-shadow:0 0 20px -2px var(--c)}
+.b.sel span{color:#fff}
+.b.sel .vu{opacity:1}
+.b.tgt span{color:var(--yel)}
+.rev .trk::before,.rev .vu,.peq .vu{display:none}
+.peq .trk{cursor:ns-resize;touch-action:none}
+.rev .fill{bottom:0;height:var(--h);opacity:.32;border-radius:8px 8px 4px 4px;box-shadow:none}
+.rev .b.sel .fill{opacity:1;box-shadow:0 0 22px var(--c)}
+.rev .b.tgt .trk{border-color:var(--yel);box-shadow:0 0 22px -2px var(--yel)}
+.rev .b.tgt .fill{opacity:1}
+.eq.play.rev .b .fill{animation:breathe 1.6s ease-in-out infinite alternate}
+.gain .vu{display:none}
+.gain .fill{height:var(--h);opacity:.32;box-shadow:none}
+.gain .b.sel .fill{opacity:1;box-shadow:0 0 22px var(--c)}
+.gain .b.tgt .trk{border-color:var(--yel);box-shadow:0 0 22px -2px var(--yel)}
+.gain .b.tgt .fill{opacity:1}
+@keyframes breathe{to{opacity:.5}}
+.eq svg{position:absolute;left:0;right:0;top:0;bottom:26px;width:100%;height:calc(100% - 26px);pointer-events:none}
+.dir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dir .on.up{background:var(--org);border-color:var(--org);color:#130f26}
+.dir .on.dn{background:var(--cy);border-color:var(--cy);color:#130f26}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ab{display:flex;border-radius:18px;padding:4px;background:#0d0a1d;border:2px solid var(--line)}
+.ab button{border:0;background:transparent;min-width:7.5em;font-size:19px}
+.ab #bA.on{background:var(--cy);color:#130f26}
+.ab #bB.on{background:var(--pink);color:#130f26}
+.ab #bC.on{background:var(--lime);color:#130f26}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.fig2{position:relative;height:290px;background:#0d0a1d;border-radius:18px;direction:ltr}
+.fig2 svg{position:absolute;inset:0;width:100%;height:100%}
+.gr{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.gr div{flex:1;height:12px;border-radius:6px;background:#0d0a1d;overflow:hidden;direction:ltr}
+.gr i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--pink))}
+.gr output{white-space:nowrap;font-weight:700;color:var(--ink);min-width:5em}
+.knobs{display:grid;gap:12px}
+.kn{background:var(--panel2);border-radius:16px;padding:10px 14px;border:2px solid color-mix(in srgb,var(--k) 45%,transparent)}
+.kh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kh b{font-family:Fredoka;font-size:19px}
+.kh span{color:var(--mut);font-size:14px}
+.kh output{margin-inline-start:auto;font-family:Fredoka;font-size:22px;font-weight:700;color:var(--k);white-space:nowrap}
+.kn input{width:100%;accent-color:var(--k);height:36px}
+.steps{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:15px}
+.steps b{color:var(--ink)}
+table.res{margin:8px 0}
+table.res td{text-align:start}
+table.res td:last-child{text-align:left;color:var(--yel)}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+#act{background:var(--lime);border-color:var(--lime);color:#130f26;font-size:19px;min-width:9em;margin-inline-start:auto}
+.vol{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px}
+.vol input{width:120px;accent-color:var(--pink)}
+#msg{min-height:1.5em;color:var(--mut)}
+#result,.resbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px;border-radius:22px;background:linear-gradient(120deg,#ff3d8126,#2ee6d61f);border:2px solid var(--line);margin-top:16px}
+.pts{text-align:center;padding:4px 16px}
+.pts b{display:block;font-family:Fredoka;font-size:clamp(52px,8vw,76px);line-height:1;color:var(--yel)}
+#result h3,.resbox h3{margin:0 0 6px;font-size:26px}
+#result p,.resbox p{margin:4px 0}
+.desc{color:var(--mut)}
+#decay{display:block;width:100%;height:170px;margin:10px 0 4px;direction:ltr;background:#0d0a1d;border-radius:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.row .on{background:var(--yel);border-color:var(--yel);color:#130f26}
+.meter{height:14px;border-radius:7px;background:var(--panel2);overflow:hidden;margin-top:18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--pink));transition:width .5s}
+#hist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#hist li{padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+#hist li b{color:var(--yel)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:30px;color:var(--mut)}
+.notes h2{color:var(--ink);font-size:20px;margin:0 0 8px}
+.notes ul{margin:0;padding-inline-start:20px}.notes li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:6px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:left;font-weight:700;color:var(--ink);white-space:nowrap}
+@media(max-width:820px){.dense:not(.alt) .b:not(.oct) span,.dense.alt .b.odd span{visibility:hidden}}
+@media(max-width:600px){.exs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.chip{margin-inline-start:0;width:100%}.exs button{min-height:84px}}
+@media(max-width:600px){#result,.resbox{grid-template-columns:minmax(0,1fr)}#act{margin-inline-start:0;flex:1}.ab{flex:1}.ab button{flex:1;min-width:0}.vol{width:100%}.vol input{flex:1}.deco{height:70px}}
+@media(prefers-reduced-motion:reduce){.deco i,.eq.play .vu,.eq.play.rev .b .fill{animation:none}.fill,.meter i{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="menu">
+  <header class="hero">
+    <h1>חדר כושר <span>לאוזניים</span></h1>
+    <p>חמישה תרגילים: לגלות איזה תדר האקולייזר שינה, לשמוע כמה זמן נמשך הריוורב על קול של זמרת, לזהות בכמה dB הקטע הוגבר או הונחת, לכוון קומפרסור כך שיישמע בדיוק כמו הרפרנס, ולאזן 16 ערוצים של שיר אמיתי על מיקסר. אתם מחליטים מתי לשמוע את הצליל המקורי ומתי את הצליל עם האפקט. ככל שתהיו קרובים יותר, תקבלו יותר נקודות.</p>
+    <div class="arts"><svg class="vint" data-art="eq_" direction="ltr" style="direction:ltr" viewBox="0 0 1000 300" role="img" aria-label="איור של אקולייזר גרפי וינטג'"><defs>
+<linearGradient id="eq_wood" x1="0" x2="1"><stop offset="0" stop-color="#5a2e15"/><stop offset=".5" stop-color="#8f532a"/><stop offset="1" stop-color="#5a2e15"/></linearGradient>
+<linearGradient id="eq_face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset=".55" stop-color="#e3d7bd"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+<linearGradient id="eq_dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3430"/><stop offset="1" stop-color="#1d1915"/></linearGradient>
+<linearGradient id="eq_cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".5" stop-color="#e4dac4"/><stop offset="1" stop-color="#b9ad93"/></linearGradient>
+<radialGradient id="eq_glow" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f3c85e"/><stop offset="1" stop-color="#c9952f"/></radialGradient>
+<radialGradient id="eq_knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b5148"/><stop offset=".6" stop-color="#231c17"/><stop offset="1" stop-color="#0e0b09"/></radialGradient>
+<radialGradient id="eq_lamp" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2c4"/><stop offset=".35" stop-color="#ff4a2e"/><stop offset="1" stop-color="#8e1608"/></radialGradient>
+<radialGradient id="eq_amber" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#1a0f06" stop-opacity="0"/></radialGradient>
+<pattern id="eq_grain" width="40" height="300" patternUnits="userSpaceOnUse"><path d="M6 0 C10 80 2 160 8 300 M20 0 C26 90 16 200 22 300 M33 0 C30 100 38 190 32 300" stroke="#3e1d0b" stroke-opacity=".35" fill="none" stroke-width="1.4"/></pattern>
+</defs><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#eq_wood)"/><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#eq_grain)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#eq_wood)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#eq_grain)"/><rect x="38" y="20" width="924" height="260" rx="6" fill="url(#eq_face)" stroke="#8c7f66" stroke-width="2"/><rect x="38" y="20" width="924" height="34" rx="6" fill="#2a2420"/><text x="500" y="43" text-anchor="middle" font-size="15" letter-spacing="5" fill="#e9dcc0" font-family="Georgia,serif">GRAPHIC EQUALIZER · EQ-10</text><circle cx="60" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="74" x2="64" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="60" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="262" x2="64" y2="262" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="74" x2="944" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="262" x2="944" y2="262" stroke="#5e533f" stroke-width="1.6"/><rect x="80" y="74" width="220" height="170" rx="10" fill="#2a2420"/><rect x="88" y="82" width="204" height="154" rx="6" fill="url(#eq_glow)"/><clipPath id="eq_c88"><rect x="88" y="82" width="204" height="154" rx="6"/></clipPath><g clip-path="url(#eq_c88)"><line x1="86.6" y1="160.6" x2="93.6" y2="167.6" stroke="#2b2117" stroke-width="2"/><line x1="110.3" y1="141.3" x2="115.8" y2="149.7" stroke="#2b2117" stroke-width="2"/><line x1="135.2" y1="128.4" x2="138.9" y2="137.6" stroke="#2b2117" stroke-width="2"/><line x1="162.1" y1="120.4" x2="164.0" y2="130.2" stroke="#2b2117" stroke-width="2"/><line x1="190.0" y1="117.7" x2="190.0" y2="127.7" stroke="#2b2117" stroke-width="2"/><line x1="217.9" y1="120.4" x2="216.0" y2="130.2" stroke="#b3261e" stroke-width="2"/><line x1="244.8" y1="128.4" x2="241.1" y2="137.6" stroke="#b3261e" stroke-width="2"/><line x1="269.7" y1="141.3" x2="264.2" y2="149.7" stroke="#b3261e" stroke-width="2"/><line x1="293.4" y1="160.6" x2="286.4" y2="167.6" stroke="#b3261e" stroke-width="2"/><text x="190.0" y="218" text-anchor="middle" font-size="22" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="190.0" y1="264" x2="169.4" y2="117.1" stroke="#1a1410" stroke-width="2.2"/></g><text x="316" y="96.0" text-anchor="end" font-size="11" fill="#5a4e40" font-family="Georgia,serif">+12</text><text x="316" y="166.0" text-anchor="end" font-size="11" fill="#5a4e40" font-family="Georgia,serif">0</text><text x="316" y="236.0" text-anchor="end" font-size="11" fill="#5a4e40" font-family="Georgia,serif">-12</text><line x1="324" x2="761" y1="162.0" y2="162.0" stroke="#8a7d64" stroke-dasharray="3 4"/><rect x="337" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="327" y="112.2" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="327" y="120.2" width="26" height="2.2" fill="#2a221b"/><text x="340" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">31</text><rect x="382" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="372" y="123.8" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="372" y="131.8" width="26" height="2.2" fill="#2a221b"/><text x="385" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">63</text><rect x="427" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="417" y="141.3" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="417" y="149.3" width="26" height="2.2" fill="#2a221b"/><text x="430" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">125</text><rect x="472" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="462" y="158.8" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="462" y="166.8" width="26" height="2.2" fill="#2a221b"/><text x="475" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">250</text><rect x="517" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="507" y="170.5" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="507" y="178.5" width="26" height="2.2" fill="#2a221b"/><text x="520" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">500</text><rect x="562" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="552" y="164.7" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="552" y="172.7" width="26" height="2.2" fill="#2a221b"/><text x="565" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">1k</text><rect x="607" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="597" y="147.2" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="597" y="155.2" width="26" height="2.2" fill="#2a221b"/><text x="610" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">2k</text><rect x="652" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="642" y="129.7" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="642" y="137.7" width="26" height="2.2" fill="#2a221b"/><text x="655" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">4k</text><rect x="697" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="687" y="118.0" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="687" y="126.0" width="26" height="2.2" fill="#2a221b"/><text x="700" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">8k</text><rect x="742" y="92" width="6" height="140" rx="3" fill="#1c1713"/><rect x="732" y="106.3" width="26" height="18" rx="3" fill="url(#eq_cap)" stroke="#3a3128"/><rect x="732" y="114.3" width="26" height="2.2" fill="#2a221b"/><text x="745" y="252" text-anchor="middle" font-size="12" fill="#3b3229" font-family="Georgia,serif">16k</text><circle cx="813.8" cy="146.2" r="1.6" fill="#5a4e40"/><circle cx="804.8" cy="131.4" r="1.6" fill="#5a4e40"/><circle cx="803.5" cy="114.2" r="1.6" fill="#5a4e40"/><circle cx="810.1" cy="98.3" r="1.6" fill="#5a4e40"/><circle cx="823.2" cy="87.0" r="1.6" fill="#5a4e40"/><circle cx="840.0" cy="83.0" r="1.6" fill="#5a4e40"/><circle cx="856.8" cy="87.0" r="1.6" fill="#5a4e40"/><circle cx="869.9" cy="98.3" r="1.6" fill="#5a4e40"/><circle cx="876.5" cy="114.2" r="1.6" fill="#5a4e40"/><circle cx="875.2" cy="131.4" r="1.6" fill="#5a4e40"/><circle cx="866.2" cy="146.2" r="1.6" fill="#5a4e40"/><circle cx="840" cy="120" r="33" fill="#9d917a"/><circle cx="840" cy="120" r="28" fill="url(#eq_knob)"/><line x1="843.6" y1="115.7" x2="855.3" y2="101.8" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="840" y="174" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">LEVEL</text><g transform="translate(800 222)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="#bfb398" stroke="#7a6e57"/><rect x="-3" y="-20" width="6" height="18" rx="3" fill="#d9d2c2" stroke="#5e533f" transform="rotate(-18)"/></g><text x="800" y="256" text-anchor="middle" font-size="10" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">POWER</text><circle cx="874" cy="222" r="11" fill="#5c1208"/><circle cx="874" cy="222" r="8" fill="url(#eq_lamp)"/><circle cx="874" cy="222" r="18" fill="#ff4a2e" opacity=".18"/></svg>
+<svg class="vint" data-art="rv_" direction="ltr" style="direction:ltr" viewBox="0 0 1000 300" role="img" aria-label="איור של מכשיר ריוורב וינטג' עם קפיצים"><defs>
+<linearGradient id="rv_wood" x1="0" x2="1"><stop offset="0" stop-color="#5a2e15"/><stop offset=".5" stop-color="#8f532a"/><stop offset="1" stop-color="#5a2e15"/></linearGradient>
+<linearGradient id="rv_face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset=".55" stop-color="#e3d7bd"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+<linearGradient id="rv_dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3430"/><stop offset="1" stop-color="#1d1915"/></linearGradient>
+<linearGradient id="rv_cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".5" stop-color="#e4dac4"/><stop offset="1" stop-color="#b9ad93"/></linearGradient>
+<radialGradient id="rv_glow" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f3c85e"/><stop offset="1" stop-color="#c9952f"/></radialGradient>
+<radialGradient id="rv_knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b5148"/><stop offset=".6" stop-color="#231c17"/><stop offset="1" stop-color="#0e0b09"/></radialGradient>
+<radialGradient id="rv_lamp" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2c4"/><stop offset=".35" stop-color="#ff4a2e"/><stop offset="1" stop-color="#8e1608"/></radialGradient>
+<radialGradient id="rv_amber" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#1a0f06" stop-opacity="0"/></radialGradient>
+<pattern id="rv_grain" width="40" height="300" patternUnits="userSpaceOnUse"><path d="M6 0 C10 80 2 160 8 300 M20 0 C26 90 16 200 22 300 M33 0 C30 100 38 190 32 300" stroke="#3e1d0b" stroke-opacity=".35" fill="none" stroke-width="1.4"/></pattern>
+</defs><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#rv_wood)"/><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#rv_grain)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#rv_wood)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#rv_grain)"/><rect x="38" y="20" width="924" height="260" rx="6" fill="url(#rv_face)" stroke="#8c7f66" stroke-width="2"/><rect x="38" y="20" width="924" height="34" rx="6" fill="#2a2420"/><text x="500" y="43" text-anchor="middle" font-size="15" letter-spacing="5" fill="#e9dcc0" font-family="Georgia,serif">SPRING REVERB · RV-2</text><circle cx="60" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="74" x2="64" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="60" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="262" x2="64" y2="262" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="74" x2="944" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="262" x2="944" y2="262" stroke="#5e533f" stroke-width="1.6"/><rect x="76" y="74" width="320" height="170" rx="10" fill="#2a2420"/><rect x="84" y="82" width="304" height="154" rx="6" fill="#160f0a"/><rect x="84" y="82" width="304" height="154" rx="6" fill="url(#rv_amber)"/><rect x="94" y="106" width="8" height="12" fill="#8c7f66"/><rect x="370" y="106" width="8" height="12" fill="#8c7f66"/><path d="M100 112 L102.6 119.0 L105.2 120.8 L107.8 115.8 L110.4 108.0 L113.0 103.2 L115.6 105.0 L118.2 112.2 L120.8 119.1 L123.4 120.7 L126.0 115.7 L128.6 107.9 L131.2 103.2 L133.8 105.1 L136.4 112.3 L139.0 119.2 L141.6 120.7 L144.2 115.6 L146.8 107.7 L149.4 103.1 L152.0 105.2 L154.6 112.5 L157.2 119.3 L159.8 120.7 L162.4 115.4 L165.0 107.6 L167.6 103.1 L170.2 105.3 L172.8 112.6 L175.4 119.4 L178.0 120.6 L180.6 115.3 L183.2 107.5 L185.8 103.1 L188.4 105.4 L191.0 112.8 L193.6 119.5 L196.2 120.6 L198.8 115.1 L201.4 107.4 L204.0 103.1 L206.6 105.5 L209.2 112.9 L211.8 119.6 L214.4 120.5 L217.0 115.0 L219.6 107.2 L222.2 103.1 L224.8 105.7 L227.4 113.1 L230.0 119.7 L232.6 120.5 L235.2 114.9 L237.8 107.1 L240.4 103.0 L243.0 105.8 L245.6 113.2 L248.2 119.7 L250.8 120.4 L253.4 114.7 L256.0 107.0 L258.6 103.0 L261.2 105.9 L263.8 113.4 L266.4 119.8 L269.0 120.4 L271.6 114.6 L274.2 106.8 L276.8 103.0 L279.4 106.0 L282.0 113.5 L284.6 119.9 L287.2 120.3 L289.8 114.4 L292.4 106.7 L295.0 103.0 L297.6 106.1 L300.2 113.7 L302.8 120.0 L305.4 120.2 L308.0 114.3 L310.6 106.6 L313.2 103.0 L315.8 106.2 L318.4 113.8 L321.0 120.0 L323.6 120.2 L326.2 114.1 L328.8 106.5 L331.4 103.0 L334.0 106.3 L336.6 114.0 L339.2 120.1 L341.8 120.1 L344.4 114.0 L347.0 106.4 L349.6 103.0 L352.2 106.4 L354.8 114.1 L357.4 120.2 L360.0 120.0 L362.6 113.8 L365.2 106.2 L367.8 103.0 L370.4 106.6 L373.0 114.2 L375.6 120.2 L378.2 120.0 L380.8 113.7 L383.4 106.1 L386.0 103.0" stroke="#d9b36c" stroke-width="1.6" fill="none"/><rect x="94" y="153" width="8" height="12" fill="#8c7f66"/><rect x="370" y="153" width="8" height="12" fill="#8c7f66"/><path d="M100 159 L102.6 166.0 L105.2 167.8 L107.8 162.8 L110.4 155.0 L113.0 150.2 L115.6 152.0 L118.2 159.2 L120.8 166.1 L123.4 167.7 L126.0 162.7 L128.6 154.9 L131.2 150.2 L133.8 152.1 L136.4 159.3 L139.0 166.2 L141.6 167.7 L144.2 162.6 L146.8 154.7 L149.4 150.1 L152.0 152.2 L154.6 159.5 L157.2 166.3 L159.8 167.7 L162.4 162.4 L165.0 154.6 L167.6 150.1 L170.2 152.3 L172.8 159.6 L175.4 166.4 L178.0 167.6 L180.6 162.3 L183.2 154.5 L185.8 150.1 L188.4 152.4 L191.0 159.8 L193.6 166.5 L196.2 167.6 L198.8 162.1 L201.4 154.4 L204.0 150.1 L206.6 152.5 L209.2 159.9 L211.8 166.6 L214.4 167.5 L217.0 162.0 L219.6 154.2 L222.2 150.1 L224.8 152.7 L227.4 160.1 L230.0 166.7 L232.6 167.5 L235.2 161.9 L237.8 154.1 L240.4 150.0 L243.0 152.8 L245.6 160.2 L248.2 166.7 L250.8 167.4 L253.4 161.7 L256.0 154.0 L258.6 150.0 L261.2 152.9 L263.8 160.4 L266.4 166.8 L269.0 167.4 L271.6 161.6 L274.2 153.8 L276.8 150.0 L279.4 153.0 L282.0 160.5 L284.6 166.9 L287.2 167.3 L289.8 161.4 L292.4 153.7 L295.0 150.0 L297.6 153.1 L300.2 160.7 L302.8 167.0 L305.4 167.2 L308.0 161.3 L310.6 153.6 L313.2 150.0 L315.8 153.2 L318.4 160.8 L321.0 167.0 L323.6 167.2 L326.2 161.1 L328.8 153.5 L331.4 150.0 L334.0 153.3 L336.6 161.0 L339.2 167.1 L341.8 167.1 L344.4 161.0 L347.0 153.4 L349.6 150.0 L352.2 153.4 L354.8 161.1 L357.4 167.2 L360.0 167.0 L362.6 160.8 L365.2 153.2 L367.8 150.0 L370.4 153.6 L373.0 161.2 L375.6 167.2 L378.2 167.0 L380.8 160.7 L383.4 153.1 L386.0 150.0" stroke="#d9b36c" stroke-width="1.6" fill="none"/><rect x="94" y="200" width="8" height="12" fill="#8c7f66"/><rect x="370" y="200" width="8" height="12" fill="#8c7f66"/><path d="M100 206 L102.6 213.0 L105.2 214.8 L107.8 209.8 L110.4 202.0 L113.0 197.2 L115.6 199.0 L118.2 206.2 L120.8 213.1 L123.4 214.7 L126.0 209.7 L128.6 201.9 L131.2 197.2 L133.8 199.1 L136.4 206.3 L139.0 213.2 L141.6 214.7 L144.2 209.6 L146.8 201.7 L149.4 197.1 L152.0 199.2 L154.6 206.5 L157.2 213.3 L159.8 214.7 L162.4 209.4 L165.0 201.6 L167.6 197.1 L170.2 199.3 L172.8 206.6 L175.4 213.4 L178.0 214.6 L180.6 209.3 L183.2 201.5 L185.8 197.1 L188.4 199.4 L191.0 206.8 L193.6 213.5 L196.2 214.6 L198.8 209.1 L201.4 201.4 L204.0 197.1 L206.6 199.5 L209.2 206.9 L211.8 213.6 L214.4 214.5 L217.0 209.0 L219.6 201.2 L222.2 197.1 L224.8 199.7 L227.4 207.1 L230.0 213.7 L232.6 214.5 L235.2 208.9 L237.8 201.1 L240.4 197.0 L243.0 199.8 L245.6 207.2 L248.2 213.7 L250.8 214.4 L253.4 208.7 L256.0 201.0 L258.6 197.0 L261.2 199.9 L263.8 207.4 L266.4 213.8 L269.0 214.4 L271.6 208.6 L274.2 200.8 L276.8 197.0 L279.4 200.0 L282.0 207.5 L284.6 213.9 L287.2 214.3 L289.8 208.4 L292.4 200.7 L295.0 197.0 L297.6 200.1 L300.2 207.7 L302.8 214.0 L305.4 214.2 L308.0 208.3 L310.6 200.6 L313.2 197.0 L315.8 200.2 L318.4 207.8 L321.0 214.0 L323.6 214.2 L326.2 208.1 L328.8 200.5 L331.4 197.0 L334.0 200.3 L336.6 208.0 L339.2 214.1 L341.8 214.1 L344.4 208.0 L347.0 200.4 L349.6 197.0 L352.2 200.4 L354.8 208.1 L357.4 214.2 L360.0 214.0 L362.6 207.8 L365.2 200.2 L367.8 197.0 L370.4 200.6 L373.0 208.2 L375.6 214.2 L378.2 214.0 L380.8 207.7 L383.4 200.1 L386.0 197.0" stroke="#d9b36c" stroke-width="1.6" fill="none"/><text x="236" y="262" text-anchor="middle" font-size="11" letter-spacing="3" fill="#3b3229" font-family="Georgia,serif">SPRING TANK</text><rect x="430" y="84" width="170" height="76" rx="8" fill="#1a0d08" stroke="#5a4e40" stroke-width="3"/><text x="515" y="140" text-anchor="middle" font-size="46" fill="#ff5a36" font-family="Courier New,monospace" font-weight="700">2.5s</text><rect x="430" y="84" width="170" height="76" rx="8" fill="#ff5a36" opacity=".06"/><text x="515" y="178" text-anchor="middle" font-size="11" letter-spacing="3" fill="#3b3229" font-family="Georgia,serif">DECAY TIME</text><circle cx="455" cy="214" r="8" fill="#5c1208"/><text x="455" y="246" text-anchor="middle" font-size="10" letter-spacing="1" fill="#3b3229" font-family="Georgia,serif">ROOM</text><circle cx="515" cy="214" r="11" fill="#5c1208"/><circle cx="515" cy="214" r="8" fill="url(#rv_lamp)"/><circle cx="515" cy="214" r="18" fill="#ff4a2e" opacity=".18"/><text x="515" y="246" text-anchor="middle" font-size="10" letter-spacing="1" fill="#3b3229" font-family="Georgia,serif">HALL</text><circle cx="575" cy="214" r="8" fill="#5c1208"/><text x="575" y="246" text-anchor="middle" font-size="10" letter-spacing="1" fill="#3b3229" font-family="Georgia,serif">PLATE</text><circle cx="641.7" cy="138.3" r="1.6" fill="#5a4e40"/><circle cx="633.6" cy="125.2" r="1.6" fill="#5a4e40"/><circle cx="632.4" cy="109.8" r="1.6" fill="#5a4e40"/><circle cx="638.3" cy="95.6" r="1.6" fill="#5a4e40"/><circle cx="650.0" cy="85.6" r="1.6" fill="#5a4e40"/><circle cx="665.0" cy="82.0" r="1.6" fill="#5a4e40"/><circle cx="680.0" cy="85.6" r="1.6" fill="#5a4e40"/><circle cx="691.7" cy="95.6" r="1.6" fill="#5a4e40"/><circle cx="697.6" cy="109.8" r="1.6" fill="#5a4e40"/><circle cx="696.4" cy="125.2" r="1.6" fill="#5a4e40"/><circle cx="688.3" cy="138.3" r="1.6" fill="#5a4e40"/><circle cx="665" cy="115" r="29" fill="#9d917a"/><circle cx="665" cy="115" r="24" fill="url(#rv_knob)"/><line x1="660.8" y1="112.6" x2="647.3" y2="104.8" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="665" y="165" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">PRE-DELAY</text><circle cx="761.7" cy="138.3" r="1.6" fill="#5a4e40"/><circle cx="753.6" cy="125.2" r="1.6" fill="#5a4e40"/><circle cx="752.4" cy="109.8" r="1.6" fill="#5a4e40"/><circle cx="758.3" cy="95.6" r="1.6" fill="#5a4e40"/><circle cx="770.0" cy="85.6" r="1.6" fill="#5a4e40"/><circle cx="785.0" cy="82.0" r="1.6" fill="#5a4e40"/><circle cx="800.0" cy="85.6" r="1.6" fill="#5a4e40"/><circle cx="811.7" cy="95.6" r="1.6" fill="#5a4e40"/><circle cx="817.6" cy="109.8" r="1.6" fill="#5a4e40"/><circle cx="816.4" cy="125.2" r="1.6" fill="#5a4e40"/><circle cx="808.3" cy="138.3" r="1.6" fill="#5a4e40"/><circle cx="785" cy="115" r="29" fill="#9d917a"/><circle cx="785" cy="115" r="24" fill="url(#rv_knob)"/><line x1="787.4" y1="110.8" x2="795.2" y2="97.3" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="785" y="165" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">DECAY</text><circle cx="641.7" cy="233.3" r="1.6" fill="#5a4e40"/><circle cx="633.6" cy="220.2" r="1.6" fill="#5a4e40"/><circle cx="632.4" cy="204.8" r="1.6" fill="#5a4e40"/><circle cx="638.3" cy="190.6" r="1.6" fill="#5a4e40"/><circle cx="650.0" cy="180.6" r="1.6" fill="#5a4e40"/><circle cx="665.0" cy="177.0" r="1.6" fill="#5a4e40"/><circle cx="680.0" cy="180.6" r="1.6" fill="#5a4e40"/><circle cx="691.7" cy="190.6" r="1.6" fill="#5a4e40"/><circle cx="697.6" cy="204.8" r="1.6" fill="#5a4e40"/><circle cx="696.4" cy="220.2" r="1.6" fill="#5a4e40"/><circle cx="688.3" cy="233.3" r="1.6" fill="#5a4e40"/><circle cx="665" cy="210" r="29" fill="#9d917a"/><circle cx="665" cy="210" r="24" fill="url(#rv_knob)"/><line x1="665.0" y1="205.2" x2="665.0" y2="189.6" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="665" y="260" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">TONE</text><circle cx="761.7" cy="233.3" r="1.6" fill="#5a4e40"/><circle cx="753.6" cy="220.2" r="1.6" fill="#5a4e40"/><circle cx="752.4" cy="204.8" r="1.6" fill="#5a4e40"/><circle cx="758.3" cy="190.6" r="1.6" fill="#5a4e40"/><circle cx="770.0" cy="180.6" r="1.6" fill="#5a4e40"/><circle cx="785.0" cy="177.0" r="1.6" fill="#5a4e40"/><circle cx="800.0" cy="180.6" r="1.6" fill="#5a4e40"/><circle cx="811.7" cy="190.6" r="1.6" fill="#5a4e40"/><circle cx="817.6" cy="204.8" r="1.6" fill="#5a4e40"/><circle cx="816.4" cy="220.2" r="1.6" fill="#5a4e40"/><circle cx="808.3" cy="233.3" r="1.6" fill="#5a4e40"/><circle cx="785" cy="210" r="29" fill="#9d917a"/><circle cx="785" cy="210" r="24" fill="url(#rv_knob)"/><line x1="783.4" y1="205.5" x2="778.0" y2="190.8" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="785" y="260" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">MIX</text><circle cx="910" cy="222" r="11" fill="#5c1208"/><circle cx="910" cy="222" r="8" fill="url(#rv_lamp)"/><circle cx="910" cy="222" r="18" fill="#ff4a2e" opacity=".18"/></svg>
+<svg class="vint" data-art="gn_" direction="ltr" style="direction:ltr" viewBox="0 0 1000 300" role="img" aria-label="איור של מודול פיידרים וינטג'"><defs>
+<linearGradient id="gn_wood" x1="0" x2="1"><stop offset="0" stop-color="#5a2e15"/><stop offset=".5" stop-color="#8f532a"/><stop offset="1" stop-color="#5a2e15"/></linearGradient>
+<linearGradient id="gn_face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset=".55" stop-color="#e3d7bd"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+<linearGradient id="gn_dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3430"/><stop offset="1" stop-color="#1d1915"/></linearGradient>
+<linearGradient id="gn_cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".5" stop-color="#e4dac4"/><stop offset="1" stop-color="#b9ad93"/></linearGradient>
+<radialGradient id="gn_glow" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f3c85e"/><stop offset="1" stop-color="#c9952f"/></radialGradient>
+<radialGradient id="gn_knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b5148"/><stop offset=".6" stop-color="#231c17"/><stop offset="1" stop-color="#0e0b09"/></radialGradient>
+<radialGradient id="gn_lamp" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2c4"/><stop offset=".35" stop-color="#ff4a2e"/><stop offset="1" stop-color="#8e1608"/></radialGradient>
+<radialGradient id="gn_amber" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#1a0f06" stop-opacity="0"/></radialGradient>
+<pattern id="gn_grain" width="40" height="300" patternUnits="userSpaceOnUse"><path d="M6 0 C10 80 2 160 8 300 M20 0 C26 90 16 200 22 300 M33 0 C30 100 38 190 32 300" stroke="#3e1d0b" stroke-opacity=".35" fill="none" stroke-width="1.4"/></pattern>
+</defs><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#gn_wood)"/><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#gn_grain)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#gn_wood)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#gn_grain)"/><rect x="38" y="20" width="924" height="260" rx="6" fill="url(#gn_face)" stroke="#8c7f66" stroke-width="2"/><rect x="38" y="20" width="924" height="34" rx="6" fill="#2a2420"/><text x="500" y="43" text-anchor="middle" font-size="15" letter-spacing="5" fill="#e9dcc0" font-family="Georgia,serif">LEVEL CONTROL · FM-3</text><circle cx="60" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="74" x2="64" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="60" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="262" x2="64" y2="262" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="74" x2="944" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="262" x2="944" y2="262" stroke="#5e533f" stroke-width="1.6"/><rect x="92" y="70" width="190" height="206" rx="8" fill="#d9ceb4" stroke="#a89a7c"/><line x1="124" x2="138" y1="82.0" y2="82.0" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="86.0" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">+10</text><line x1="124" x2="138" y1="101.9" y2="101.9" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="105.9" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">+5</text><line x1="124" x2="138" y1="126.8" y2="126.8" stroke="#5a4e40" stroke-width="2"/><text x="120" y="130.8" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">0</text><line x1="124" x2="138" y1="148.4" y2="148.4" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="152.4" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-5</text><line x1="124" x2="138" y1="168.3" y2="168.3" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="172.3" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-10</text><line x1="124" x2="138" y1="198.2" y2="198.2" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="202.2" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-20</text><line x1="124" x2="138" y1="221.4" y2="221.4" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="225.4" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-30</text><line x1="124" x2="138" y1="248.0" y2="248.0" stroke="#5a4e40" stroke-width="1.2"/><text x="120" y="252.0" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-∞</text><rect x="146" y="82" width="8" height="166" rx="4" fill="#1c1713"/><rect x="130" y="92.9" width="40" height="28" rx="4" fill="url(#gn_cap)" stroke="#3a3128"/><rect x="130" y="105.4" width="40" height="3" fill="#b3261e"/><rect x="190" y="234.0" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="222.6" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="211.1" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="199.7" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="188.3" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="176.9" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="165.4" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="154.0" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="142.6" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="190" y="131.1" width="30" height="8" rx="2" fill="#ffd23f" opacity="1"/><rect x="190" y="119.7" width="30" height="8" rx="2" fill="#ffd23f" opacity="1"/><rect x="190" y="108.3" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="190" y="96.9" width="30" height="8" rx="2" fill="#ff3d3d" opacity="0.18"/><rect x="190" y="85.4" width="30" height="8" rx="2" fill="#ff3d3d" opacity="0.18"/><text x="188" y="270" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">CH 1</text><rect x="322" y="70" width="190" height="206" rx="8" fill="#d9ceb4" stroke="#a89a7c"/><line x1="354" x2="368" y1="82.0" y2="82.0" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="86.0" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">+10</text><line x1="354" x2="368" y1="101.9" y2="101.9" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="105.9" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">+5</text><line x1="354" x2="368" y1="126.8" y2="126.8" stroke="#5a4e40" stroke-width="2"/><text x="350" y="130.8" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">0</text><line x1="354" x2="368" y1="148.4" y2="148.4" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="152.4" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-5</text><line x1="354" x2="368" y1="168.3" y2="168.3" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="172.3" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-10</text><line x1="354" x2="368" y1="198.2" y2="198.2" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="202.2" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-20</text><line x1="354" x2="368" y1="221.4" y2="221.4" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="225.4" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-30</text><line x1="354" x2="368" y1="248.0" y2="248.0" stroke="#5a4e40" stroke-width="1.2"/><text x="350" y="252.0" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-∞</text><rect x="376" y="82" width="8" height="166" rx="4" fill="#1c1713"/><rect x="360" y="112.8" width="40" height="28" rx="4" fill="url(#gn_cap)" stroke="#3a3128"/><rect x="360" y="125.3" width="40" height="3" fill="#b3261e"/><rect x="420" y="234.0" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="222.6" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="211.1" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="199.7" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="188.3" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="176.9" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="165.4" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="154.0" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="420" y="142.6" width="30" height="8" rx="2" fill="#9bf04a" opacity="0.18"/><rect x="420" y="131.1" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="420" y="119.7" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="420" y="108.3" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="420" y="96.9" width="30" height="8" rx="2" fill="#ff3d3d" opacity="0.18"/><rect x="420" y="85.4" width="30" height="8" rx="2" fill="#ff3d3d" opacity="0.18"/><text x="418" y="270" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">CH 2</text><rect x="552" y="70" width="190" height="206" rx="8" fill="#d9ceb4" stroke="#a89a7c"/><line x1="584" x2="598" y1="82.0" y2="82.0" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="86.0" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">+10</text><line x1="584" x2="598" y1="101.9" y2="101.9" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="105.9" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">+5</text><line x1="584" x2="598" y1="126.8" y2="126.8" stroke="#5a4e40" stroke-width="2"/><text x="580" y="130.8" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">0</text><line x1="584" x2="598" y1="148.4" y2="148.4" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="152.4" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-5</text><line x1="584" x2="598" y1="168.3" y2="168.3" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="172.3" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-10</text><line x1="584" x2="598" y1="198.2" y2="198.2" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="202.2" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-20</text><line x1="584" x2="598" y1="221.4" y2="221.4" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="225.4" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-30</text><line x1="584" x2="598" y1="248.0" y2="248.0" stroke="#5a4e40" stroke-width="1.2"/><text x="580" y="252.0" text-anchor="end" font-size="11" fill="#3b3229" font-family="Georgia,serif">-∞</text><rect x="606" y="82" width="8" height="166" rx="4" fill="#1c1713"/><rect x="590" y="160.3" width="40" height="28" rx="4" fill="url(#gn_cap)" stroke="#3a3128"/><rect x="590" y="172.8" width="40" height="3" fill="#b3261e"/><rect x="650" y="234.0" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="650" y="222.6" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="650" y="211.1" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="650" y="199.7" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="650" y="188.3" width="30" height="8" rx="2" fill="#9bf04a" opacity="1"/><rect x="650" y="176.9" width="30" height="8" rx="2" fill="#9bf04a" opacity="0.18"/><rect x="650" y="165.4" width="30" height="8" rx="2" fill="#9bf04a" opacity="0.18"/><rect x="650" y="154.0" width="30" height="8" rx="2" fill="#9bf04a" opacity="0.18"/><rect x="650" y="142.6" width="30" height="8" rx="2" fill="#9bf04a" opacity="0.18"/><rect x="650" y="131.1" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="650" y="119.7" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="650" y="108.3" width="30" height="8" rx="2" fill="#ffd23f" opacity="0.18"/><rect x="650" y="96.9" width="30" height="8" rx="2" fill="#ff3d3d" opacity="0.18"/><rect x="650" y="85.4" width="30" height="8" rx="2" fill="#ff3d3d" opacity="0.18"/><text x="648" y="270" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">MASTER</text><circle cx="912" cy="222" r="11" fill="#5c1208"/><circle cx="912" cy="222" r="8" fill="url(#gn_lamp)"/><circle cx="912" cy="222" r="18" fill="#ff4a2e" opacity=".18"/></svg>
+<svg class="vint" data-art="cp_" direction="ltr" style="direction:ltr" viewBox="0 0 1000 300" role="img" aria-label="איור של קומפרסור וינטג'"><defs>
+<linearGradient id="cp_wood" x1="0" x2="1"><stop offset="0" stop-color="#5a2e15"/><stop offset=".5" stop-color="#8f532a"/><stop offset="1" stop-color="#5a2e15"/></linearGradient>
+<linearGradient id="cp_face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset=".55" stop-color="#e3d7bd"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+<linearGradient id="cp_dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3430"/><stop offset="1" stop-color="#1d1915"/></linearGradient>
+<linearGradient id="cp_cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".5" stop-color="#e4dac4"/><stop offset="1" stop-color="#b9ad93"/></linearGradient>
+<radialGradient id="cp_glow" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f3c85e"/><stop offset="1" stop-color="#c9952f"/></radialGradient>
+<radialGradient id="cp_knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b5148"/><stop offset=".6" stop-color="#231c17"/><stop offset="1" stop-color="#0e0b09"/></radialGradient>
+<radialGradient id="cp_lamp" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2c4"/><stop offset=".35" stop-color="#ff4a2e"/><stop offset="1" stop-color="#8e1608"/></radialGradient>
+<radialGradient id="cp_amber" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#1a0f06" stop-opacity="0"/></radialGradient>
+<pattern id="cp_grain" width="40" height="300" patternUnits="userSpaceOnUse"><path d="M6 0 C10 80 2 160 8 300 M20 0 C26 90 16 200 22 300 M33 0 C30 100 38 190 32 300" stroke="#3e1d0b" stroke-opacity=".35" fill="none" stroke-width="1.4"/></pattern>
+</defs><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#cp_wood)"/><rect x="0" y="14" width="44" height="272" rx="10" fill="url(#cp_grain)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#cp_wood)"/><rect x="956" y="14" width="44" height="272" rx="10" fill="url(#cp_grain)"/><rect x="38" y="20" width="924" height="260" rx="6" fill="url(#cp_face)" stroke="#8c7f66" stroke-width="2"/><rect x="38" y="20" width="924" height="34" rx="6" fill="#2a2420"/><text x="500" y="43" text-anchor="middle" font-size="15" letter-spacing="5" fill="#e9dcc0" font-family="Georgia,serif">COMPRESSOR · CL-4</text><circle cx="60" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="74" x2="64" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="60" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="56" y1="262" x2="64" y2="262" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="74" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="74" x2="944" y2="74" stroke="#5e533f" stroke-width="1.6"/><circle cx="940" cy="262" r="6" fill="#bfb398" stroke="#7a6e57"/><line x1="936" y1="262" x2="944" y2="262" stroke="#5e533f" stroke-width="1.6"/><rect x="76" y="76" width="196" height="144" rx="10" fill="#2a2420"/><rect x="84" y="84" width="180" height="128" rx="6" fill="url(#cp_glow)"/><clipPath id="cp_c84"><rect x="84" y="84" width="180" height="128" rx="6"/></clipPath><g clip-path="url(#cp_c84)"><line x1="88.0" y1="154.0" x2="95.1" y2="161.1" stroke="#2b2117" stroke-width="2"/><line x1="107.8" y1="138.0" x2="113.2" y2="146.4" stroke="#2b2117" stroke-width="2"/><line x1="128.4" y1="127.3" x2="132.2" y2="136.5" stroke="#2b2117" stroke-width="2"/><line x1="150.8" y1="120.6" x2="152.7" y2="130.5" stroke="#2b2117" stroke-width="2"/><line x1="174.0" y1="118.4" x2="174.0" y2="128.4" stroke="#2b2117" stroke-width="2"/><line x1="197.2" y1="120.6" x2="195.3" y2="130.5" stroke="#2b2117" stroke-width="2"/><line x1="219.6" y1="127.3" x2="215.8" y2="136.5" stroke="#2b2117" stroke-width="2"/><line x1="240.2" y1="138.0" x2="234.8" y2="146.4" stroke="#2b2117" stroke-width="2"/><line x1="260.0" y1="154.0" x2="252.9" y2="161.1" stroke="#2b2117" stroke-width="2"/><text x="174.0" y="194" text-anchor="middle" font-size="12" font-style="italic" fill="#2b2117" font-family="Georgia,serif">GAIN REDUCTION</text><line x1="174.0" y1="240" x2="112.2" y2="133.0" stroke="#1a1410" stroke-width="2.2"/></g><rect x="288" y="76" width="196" height="144" rx="10" fill="#2a2420"/><rect x="296" y="84" width="180" height="128" rx="6" fill="url(#cp_glow)"/><clipPath id="cp_c296"><rect x="296" y="84" width="180" height="128" rx="6"/></clipPath><g clip-path="url(#cp_c296)"><line x1="300.0" y1="154.0" x2="307.1" y2="161.1" stroke="#2b2117" stroke-width="2"/><line x1="319.8" y1="138.0" x2="325.2" y2="146.4" stroke="#2b2117" stroke-width="2"/><line x1="340.4" y1="127.3" x2="344.2" y2="136.5" stroke="#2b2117" stroke-width="2"/><line x1="362.8" y1="120.6" x2="364.7" y2="130.5" stroke="#2b2117" stroke-width="2"/><line x1="386.0" y1="118.4" x2="386.0" y2="128.4" stroke="#2b2117" stroke-width="2"/><line x1="409.2" y1="120.6" x2="407.3" y2="130.5" stroke="#b3261e" stroke-width="2"/><line x1="431.6" y1="127.3" x2="427.8" y2="136.5" stroke="#b3261e" stroke-width="2"/><line x1="452.2" y1="138.0" x2="446.8" y2="146.4" stroke="#b3261e" stroke-width="2"/><line x1="472.0" y1="154.0" x2="464.9" y2="161.1" stroke="#b3261e" stroke-width="2"/><text x="386.0" y="194" text-anchor="middle" font-size="18" font-style="italic" fill="#2b2117" font-family="Georgia,serif">OUTPUT</text><line x1="386.0" y1="240" x2="396.8" y2="116.9" stroke="#1a1410" stroke-width="2.2"/></g><circle cx="536.7" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="528.6" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="527.4" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="533.3" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="545.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="560.0" cy="85.0" r="1.6" fill="#5a4e40"/><circle cx="575.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="586.7" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="592.6" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="591.4" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="583.3" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="560" cy="118" r="29" fill="#9d917a"/><circle cx="560" cy="118" r="24" fill="url(#cp_knob)"/><line x1="556.9" y1="114.3" x2="546.9" y2="102.4" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="560" y="168" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">THRESHOLD</text><circle cx="628.7" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="620.6" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="619.4" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="625.3" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="637.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="652.0" cy="85.0" r="1.6" fill="#5a4e40"/><circle cx="667.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="678.7" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="684.6" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="683.4" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="675.3" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="652" cy="118" r="29" fill="#9d917a"/><circle cx="652" cy="118" r="24" fill="url(#cp_knob)"/><line x1="647.2" y1="118.0" x2="631.6" y2="118.0" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="652" y="168" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">ATTACK</text><circle cx="720.7" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="712.6" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="711.4" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="717.3" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="729.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="744.0" cy="85.0" r="1.6" fill="#5a4e40"/><circle cx="759.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="770.7" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="776.6" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="775.4" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="767.3" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="744" cy="118" r="29" fill="#9d917a"/><circle cx="744" cy="118" r="24" fill="url(#cp_knob)"/><line x1="746.4" y1="113.8" x2="754.2" y2="100.3" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="744" y="168" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">RELEASE</text><circle cx="812.7" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="804.6" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="803.4" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="809.3" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="821.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="836.0" cy="85.0" r="1.6" fill="#5a4e40"/><circle cx="851.0" cy="88.6" r="1.6" fill="#5a4e40"/><circle cx="862.7" cy="98.6" r="1.6" fill="#5a4e40"/><circle cx="868.6" cy="112.8" r="1.6" fill="#5a4e40"/><circle cx="867.4" cy="128.2" r="1.6" fill="#5a4e40"/><circle cx="859.3" cy="141.3" r="1.6" fill="#5a4e40"/><circle cx="836" cy="118" r="29" fill="#9d917a"/><circle cx="836" cy="118" r="24" fill="url(#cp_knob)"/><line x1="840.2" y1="115.6" x2="853.7" y2="107.8" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/><text x="836" y="168" text-anchor="middle" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">MAKEUP</text><text x="560" y="212" text-anchor="start" font-size="11" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">RATIO</text><rect x="606" y="194" width="48" height="26" rx="4" fill="#d9d2c2" stroke="#5e533f"/><text x="630" y="212" text-anchor="middle" font-size="12" fill="#2b2117" font-family="Georgia,serif">2:1</text><rect x="668" y="194" width="48" height="26" rx="4" fill="#2a2420" stroke="#5e533f"/><text x="692" y="212" text-anchor="middle" font-size="12" fill="#ffd28a" font-family="Georgia,serif">4:1</text><rect x="730" y="194" width="48" height="26" rx="4" fill="#d9d2c2" stroke="#5e533f"/><text x="754" y="212" text-anchor="middle" font-size="12" fill="#2b2117" font-family="Georgia,serif">8:1</text><rect x="792" y="194" width="48" height="26" rx="4" fill="#d9d2c2" stroke="#5e533f"/><text x="816" y="212" text-anchor="middle" font-size="12" fill="#2b2117" font-family="Georgia,serif">20:1</text><g transform="translate(860 222)"><rect x="-14" y="-14" width="28" height="28" rx="5" fill="#bfb398" stroke="#7a6e57"/><rect x="-3" y="-20" width="6" height="18" rx="3" fill="#d9d2c2" stroke="#5e533f" transform="rotate(-18)"/></g><text x="860" y="256" text-anchor="middle" font-size="10" letter-spacing="2" fill="#3b3229" font-family="Georgia,serif">BYPASS</text><circle cx="912" cy="222" r="11" fill="#5c1208"/><circle cx="912" cy="222" r="8" fill="url(#cp_lamp)"/><circle cx="912" cy="222" r="18" fill="#ff4a2e" opacity=".18"/></svg>
+<svg class="vint" data-art="mx_" direction="ltr" style="direction:ltr" viewBox="0 0 1000 300" role="img" aria-label="איור של קונסולת מיקס וינטג'"><defs>
+<linearGradient id="mx_wood" x1="0" x2="1"><stop offset="0" stop-color="#5a2e15"/><stop offset=".5" stop-color="#8f532a"/><stop offset="1" stop-color="#5a2e15"/></linearGradient>
+<linearGradient id="mx_face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset=".55" stop-color="#e3d7bd"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+<linearGradient id="mx_dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3430"/><stop offset="1" stop-color="#1d1915"/></linearGradient>
+<linearGradient id="mx_cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".5" stop-color="#e4dac4"/><stop offset="1" stop-color="#b9ad93"/></linearGradient>
+<radialGradient id="mx_glow" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f3c85e"/><stop offset="1" stop-color="#c9952f"/></radialGradient>
+<radialGradient id="mx_knob" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5b5148"/><stop offset=".6" stop-color="#231c17"/><stop offset="1" stop-color="#0e0b09"/></radialGradient>
+<radialGradient id="mx_lamp" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd2c4"/><stop offset=".35" stop-color="#ff4a2e"/><stop offset="1" stop-color="#8e1608"/></radialGradient>
+<radialGradient id="mx_amber" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#1a0f06" stop-opacity="0"/></radialGradient>
+<pattern id="mx_grain" width="40" height="300" patternUnits="userSpaceOnUse"><path d="M6 0 C10 80 2 160 8 300 M20 0 C26 90 16 200 22 300 M33 0 C30 100 38 190 32 300" stroke="#3e1d0b" stroke-opacity=".35" fill="none" stroke-width="1.4"/></pattern>
+</defs><rect x="0" y="40" width="1000" height="250" rx="16" fill="url(#mx_wood)"/><rect x="0" y="40" width="1000" height="250" rx="16" fill="url(#mx_grain)"/><rect x="26" y="10" width="948" height="70" rx="8" fill="#2a2420"/><text x="500" y="30" text-anchor="middle" font-size="12" letter-spacing="5" fill="#e9dcc0" font-family="Georgia,serif">MIXING CONSOLE · 12 CHANNELS</text><rect x="44" y="30" width="136" height="50" rx="10" fill="#2a2420"/><rect x="52" y="38" width="120" height="34" rx="6" fill="url(#mx_glow)"/><clipPath id="mx_c52"><rect x="52" y="38" width="120" height="34" rx="6"/></clipPath><g clip-path="url(#mx_c52)"><line x1="89.2" y1="77.2" x2="96.2" y2="84.2" stroke="#2b2117" stroke-width="2"/><line x1="94.4" y1="72.9" x2="99.9" y2="81.3" stroke="#2b2117" stroke-width="2"/><line x1="99.9" y1="70.1" x2="103.6" y2="79.3" stroke="#2b2117" stroke-width="2"/><line x1="105.8" y1="68.3" x2="107.7" y2="78.1" stroke="#2b2117" stroke-width="2"/><line x1="112.0" y1="67.7" x2="112.0" y2="77.7" stroke="#2b2117" stroke-width="2"/><line x1="118.2" y1="68.3" x2="116.3" y2="78.1" stroke="#b3261e" stroke-width="2"/><line x1="124.1" y1="70.1" x2="120.4" y2="79.3" stroke="#b3261e" stroke-width="2"/><line x1="129.6" y1="72.9" x2="124.1" y2="81.3" stroke="#b3261e" stroke-width="2"/><line x1="134.8" y1="77.2" x2="127.8" y2="84.2" stroke="#b3261e" stroke-width="2"/><text x="112.0" y="54" text-anchor="middle" font-size="11" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="112.0" y1="100" x2="97.5" y2="68.9" stroke="#1a1410" stroke-width="2.2"/></g><rect x="198" y="30" width="136" height="50" rx="10" fill="#2a2420"/><rect x="206" y="38" width="120" height="34" rx="6" fill="url(#mx_glow)"/><clipPath id="mx_c206"><rect x="206" y="38" width="120" height="34" rx="6"/></clipPath><g clip-path="url(#mx_c206)"><line x1="243.2" y1="77.2" x2="250.2" y2="84.2" stroke="#2b2117" stroke-width="2"/><line x1="248.4" y1="72.9" x2="253.9" y2="81.3" stroke="#2b2117" stroke-width="2"/><line x1="253.9" y1="70.1" x2="257.6" y2="79.3" stroke="#2b2117" stroke-width="2"/><line x1="259.8" y1="68.3" x2="261.7" y2="78.1" stroke="#2b2117" stroke-width="2"/><line x1="266.0" y1="67.7" x2="266.0" y2="77.7" stroke="#2b2117" stroke-width="2"/><line x1="272.2" y1="68.3" x2="270.3" y2="78.1" stroke="#b3261e" stroke-width="2"/><line x1="278.1" y1="70.1" x2="274.4" y2="79.3" stroke="#b3261e" stroke-width="2"/><line x1="283.6" y1="72.9" x2="278.1" y2="81.3" stroke="#b3261e" stroke-width="2"/><line x1="288.8" y1="77.2" x2="281.8" y2="84.2" stroke="#b3261e" stroke-width="2"/><text x="266.0" y="54" text-anchor="middle" font-size="11" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="266.0" y1="100" x2="256.5" y2="67.0" stroke="#1a1410" stroke-width="2.2"/></g><rect x="352" y="30" width="136" height="50" rx="10" fill="#2a2420"/><rect x="360" y="38" width="120" height="34" rx="6" fill="url(#mx_glow)"/><clipPath id="mx_c360"><rect x="360" y="38" width="120" height="34" rx="6"/></clipPath><g clip-path="url(#mx_c360)"><line x1="397.2" y1="77.2" x2="404.2" y2="84.2" stroke="#2b2117" stroke-width="2"/><line x1="402.4" y1="72.9" x2="407.9" y2="81.3" stroke="#2b2117" stroke-width="2"/><line x1="407.9" y1="70.1" x2="411.6" y2="79.3" stroke="#2b2117" stroke-width="2"/><line x1="413.8" y1="68.3" x2="415.7" y2="78.1" stroke="#2b2117" stroke-width="2"/><line x1="420.0" y1="67.7" x2="420.0" y2="77.7" stroke="#2b2117" stroke-width="2"/><line x1="426.2" y1="68.3" x2="424.3" y2="78.1" stroke="#b3261e" stroke-width="2"/><line x1="432.1" y1="70.1" x2="428.4" y2="79.3" stroke="#b3261e" stroke-width="2"/><line x1="437.6" y1="72.9" x2="432.1" y2="81.3" stroke="#b3261e" stroke-width="2"/><line x1="442.8" y1="77.2" x2="435.8" y2="84.2" stroke="#b3261e" stroke-width="2"/><text x="420.0" y="54" text-anchor="middle" font-size="11" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="420.0" y1="100" x2="415.8" y2="66.0" stroke="#1a1410" stroke-width="2.2"/></g><rect x="506" y="30" width="136" height="50" rx="10" fill="#2a2420"/><rect x="514" y="38" width="120" height="34" rx="6" fill="url(#mx_glow)"/><clipPath id="mx_c514"><rect x="514" y="38" width="120" height="34" rx="6"/></clipPath><g clip-path="url(#mx_c514)"><line x1="551.2" y1="77.2" x2="558.2" y2="84.2" stroke="#2b2117" stroke-width="2"/><line x1="556.4" y1="72.9" x2="561.9" y2="81.3" stroke="#2b2117" stroke-width="2"/><line x1="561.9" y1="70.1" x2="565.6" y2="79.3" stroke="#2b2117" stroke-width="2"/><line x1="567.8" y1="68.3" x2="569.7" y2="78.1" stroke="#2b2117" stroke-width="2"/><line x1="574.0" y1="67.7" x2="574.0" y2="77.7" stroke="#2b2117" stroke-width="2"/><line x1="580.2" y1="68.3" x2="578.3" y2="78.1" stroke="#b3261e" stroke-width="2"/><line x1="586.1" y1="70.1" x2="582.4" y2="79.3" stroke="#b3261e" stroke-width="2"/><line x1="591.6" y1="72.9" x2="586.1" y2="81.3" stroke="#b3261e" stroke-width="2"/><line x1="596.8" y1="77.2" x2="589.8" y2="84.2" stroke="#b3261e" stroke-width="2"/><text x="574.0" y="54" text-anchor="middle" font-size="11" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="574.0" y1="100" x2="575.2" y2="65.7" stroke="#1a1410" stroke-width="2.2"/></g><rect x="660" y="30" width="136" height="50" rx="10" fill="#2a2420"/><rect x="668" y="38" width="120" height="34" rx="6" fill="url(#mx_glow)"/><clipPath id="mx_c668"><rect x="668" y="38" width="120" height="34" rx="6"/></clipPath><g clip-path="url(#mx_c668)"><line x1="705.2" y1="77.2" x2="712.2" y2="84.2" stroke="#2b2117" stroke-width="2"/><line x1="710.4" y1="72.9" x2="715.9" y2="81.3" stroke="#2b2117" stroke-width="2"/><line x1="715.9" y1="70.1" x2="719.6" y2="79.3" stroke="#2b2117" stroke-width="2"/><line x1="721.8" y1="68.3" x2="723.7" y2="78.1" stroke="#2b2117" stroke-width="2"/><line x1="728.0" y1="67.7" x2="728.0" y2="77.7" stroke="#2b2117" stroke-width="2"/><line x1="734.2" y1="68.3" x2="732.3" y2="78.1" stroke="#b3261e" stroke-width="2"/><line x1="740.1" y1="70.1" x2="736.4" y2="79.3" stroke="#b3261e" stroke-width="2"/><line x1="745.6" y1="72.9" x2="740.1" y2="81.3" stroke="#b3261e" stroke-width="2"/><line x1="750.8" y1="77.2" x2="743.8" y2="84.2" stroke="#b3261e" stroke-width="2"/><text x="728.0" y="54" text-anchor="middle" font-size="11" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="728.0" y1="100" x2="734.5" y2="66.3" stroke="#1a1410" stroke-width="2.2"/></g><rect x="814" y="30" width="136" height="50" rx="10" fill="#2a2420"/><rect x="822" y="38" width="120" height="34" rx="6" fill="url(#mx_glow)"/><clipPath id="mx_c822"><rect x="822" y="38" width="120" height="34" rx="6"/></clipPath><g clip-path="url(#mx_c822)"><line x1="859.2" y1="77.2" x2="866.2" y2="84.2" stroke="#2b2117" stroke-width="2"/><line x1="864.4" y1="72.9" x2="869.9" y2="81.3" stroke="#2b2117" stroke-width="2"/><line x1="869.9" y1="70.1" x2="873.6" y2="79.3" stroke="#2b2117" stroke-width="2"/><line x1="875.8" y1="68.3" x2="877.7" y2="78.1" stroke="#2b2117" stroke-width="2"/><line x1="882.0" y1="67.7" x2="882.0" y2="77.7" stroke="#2b2117" stroke-width="2"/><line x1="888.2" y1="68.3" x2="886.3" y2="78.1" stroke="#b3261e" stroke-width="2"/><line x1="894.1" y1="70.1" x2="890.4" y2="79.3" stroke="#b3261e" stroke-width="2"/><line x1="899.6" y1="72.9" x2="894.1" y2="81.3" stroke="#b3261e" stroke-width="2"/><line x1="904.8" y1="77.2" x2="897.8" y2="84.2" stroke="#b3261e" stroke-width="2"/><text x="882.0" y="54" text-anchor="middle" font-size="11" font-style="italic" fill="#2b2117" font-family="Georgia,serif">VU</text><line x1="882.0" y1="100" x2="893.7" y2="67.8" stroke="#1a1410" stroke-width="2.2"/></g><rect x="26" y="86" width="948" height="196" rx="8" fill="url(#mx_face)" stroke="#8c7f66" stroke-width="2"/><rect x="30" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="30" y="92" width="64" height="5" fill="#ff8a3d"/><circle cx="62" cy="114" r="13" fill="#9d917a"/><circle cx="62" cy="114" r="10" fill="url(#mx_knob)"/><line x1="62" y1="114" x2="57.8" y2="106.6" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="140" r="13" fill="#9d917a"/><circle cx="62" cy="140" r="10" fill="url(#mx_knob)"/><line x1="62" y1="140" x2="64.9" y2="132.0" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="166" r="13" fill="#9d917a"/><circle cx="62" cy="166" r="10" fill="url(#mx_knob)"/><line x1="62" y1="166" x2="54.6" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="42" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="65" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="59.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="50" y="216.8" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="50" y="222.8" width="24" height="2" fill="#ff8a3d"/><rect x="106" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="106" y="92" width="64" height="5" fill="#ff8a3d"/><circle cx="138" cy="114" r="13" fill="#9d917a"/><circle cx="138" cy="114" r="10" fill="url(#mx_knob)"/><line x1="138" y1="114" x2="134.7" y2="106.2" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="138" cy="140" r="13" fill="#9d917a"/><circle cx="138" cy="140" r="10" fill="url(#mx_knob)"/><line x1="138" y1="140" x2="140.2" y2="131.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="138" cy="166" r="13" fill="#9d917a"/><circle cx="138" cy="166" r="10" fill="url(#mx_knob)"/><line x1="138" y1="166" x2="138.0" y2="157.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="118" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="141" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="135.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="126" y="220.2" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="126" y="226.2" width="24" height="2" fill="#ff8a3d"/><rect x="182" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="182" y="92" width="64" height="5" fill="#ff8a3d"/><circle cx="214" cy="114" r="13" fill="#9d917a"/><circle cx="214" cy="114" r="10" fill="url(#mx_knob)"/><line x1="214" y1="114" x2="211.7" y2="105.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="214" cy="140" r="13" fill="#9d917a"/><circle cx="214" cy="140" r="10" fill="url(#mx_knob)"/><line x1="214" y1="140" x2="215.5" y2="131.6" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="214" cy="166" r="13" fill="#9d917a"/><circle cx="214" cy="166" r="10" fill="url(#mx_knob)"/><line x1="214" y1="166" x2="221.4" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="194" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="217" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="211.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="202" y="206.6" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="202" y="212.6" width="24" height="2" fill="#ff8a3d"/><rect x="258" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="258" y="92" width="64" height="5" fill="#ff8a3d"/><circle cx="290" cy="114" r="13" fill="#9d917a"/><circle cx="290" cy="114" r="10" fill="url(#mx_knob)"/><line x1="290" y1="114" x2="288.7" y2="105.6" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="290" cy="140" r="13" fill="#9d917a"/><circle cx="290" cy="140" r="10" fill="url(#mx_knob)"/><line x1="290" y1="140" x2="290.7" y2="131.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="290" cy="166" r="13" fill="#9d917a"/><circle cx="290" cy="166" r="10" fill="url(#mx_knob)"/><line x1="290" y1="166" x2="282.6" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="270" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="293" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="287.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="278" y="230.4" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="278" y="236.4" width="24" height="2" fill="#ff8a3d"/><rect x="334" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="334" y="92" width="64" height="5" fill="#ff3d81"/><circle cx="366" cy="114" r="13" fill="#9d917a"/><circle cx="366" cy="114" r="10" fill="url(#mx_knob)"/><line x1="366" y1="114" x2="365.7" y2="105.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="366" cy="140" r="13" fill="#9d917a"/><circle cx="366" cy="140" r="10" fill="url(#mx_knob)"/><line x1="366" y1="140" x2="366.0" y2="131.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="366" cy="166" r="13" fill="#9d917a"/><circle cx="366" cy="166" r="10" fill="url(#mx_knob)"/><line x1="366" y1="166" x2="366.0" y2="157.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="346" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="369" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="363.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="354" y="213.4" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="354" y="219.4" width="24" height="2" fill="#ff3d81"/><rect x="410" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="410" y="92" width="64" height="5" fill="#ff3d81"/><circle cx="442" cy="114" r="13" fill="#9d917a"/><circle cx="442" cy="114" r="10" fill="url(#mx_knob)"/><line x1="442" y1="114" x2="442.7" y2="105.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="442" cy="140" r="13" fill="#9d917a"/><circle cx="442" cy="140" r="10" fill="url(#mx_knob)"/><line x1="442" y1="140" x2="441.3" y2="131.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="442" cy="166" r="13" fill="#9d917a"/><circle cx="442" cy="166" r="10" fill="url(#mx_knob)"/><line x1="442" y1="166" x2="449.4" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="422" y="182" width="17" height="11" rx="2" fill="#ff3d81" stroke="#7a6e57"/><rect x="445" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="439.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="430" y="214.8" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="430" y="220.8" width="24" height="2" fill="#ff3d81"/><rect x="486" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="486" y="92" width="64" height="5" fill="#2ee6d6"/><circle cx="518" cy="114" r="13" fill="#9d917a"/><circle cx="518" cy="114" r="10" fill="url(#mx_knob)"/><line x1="518" y1="114" x2="519.8" y2="105.7" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="518" cy="140" r="13" fill="#9d917a"/><circle cx="518" cy="140" r="10" fill="url(#mx_knob)"/><line x1="518" y1="140" x2="516.5" y2="131.6" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="518" cy="166" r="13" fill="#9d917a"/><circle cx="518" cy="166" r="10" fill="url(#mx_knob)"/><line x1="518" y1="166" x2="510.6" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="498" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="521" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="515.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="506" y="227.0" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="506" y="233.0" width="24" height="2" fill="#2ee6d6"/><rect x="562" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="562" y="92" width="64" height="5" fill="#2ee6d6"/><circle cx="594" cy="114" r="13" fill="#9d917a"/><circle cx="594" cy="114" r="10" fill="url(#mx_knob)"/><line x1="594" y1="114" x2="596.8" y2="106.0" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="594" cy="140" r="13" fill="#9d917a"/><circle cx="594" cy="140" r="10" fill="url(#mx_knob)"/><line x1="594" y1="140" x2="591.8" y2="131.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="594" cy="166" r="13" fill="#9d917a"/><circle cx="594" cy="166" r="10" fill="url(#mx_knob)"/><line x1="594" y1="166" x2="594.0" y2="157.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="574" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="597" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="591.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="582" y="223.6" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="582" y="229.6" width="24" height="2" fill="#2ee6d6"/><rect x="638" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="638" y="92" width="64" height="5" fill="#9bf04a"/><circle cx="670" cy="114" r="13" fill="#9d917a"/><circle cx="670" cy="114" r="10" fill="url(#mx_knob)"/><line x1="670" y1="114" x2="673.7" y2="106.4" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="670" cy="140" r="13" fill="#9d917a"/><circle cx="670" cy="140" r="10" fill="url(#mx_knob)"/><line x1="670" y1="140" x2="667.1" y2="132.0" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="670" cy="166" r="13" fill="#9d917a"/><circle cx="670" cy="166" r="10" fill="url(#mx_knob)"/><line x1="670" y1="166" x2="677.4" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="650" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="673" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="667.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="658" y="203.2" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="658" y="209.2" width="24" height="2" fill="#9bf04a"/><rect x="714" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="714" y="92" width="64" height="5" fill="#9bf04a"/><circle cx="746" cy="114" r="13" fill="#9d917a"/><circle cx="746" cy="114" r="10" fill="url(#mx_knob)"/><line x1="746" y1="114" x2="750.6" y2="106.9" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="746" cy="140" r="13" fill="#9d917a"/><circle cx="746" cy="140" r="10" fill="url(#mx_knob)"/><line x1="746" y1="140" x2="742.4" y2="132.3" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="746" cy="166" r="13" fill="#9d917a"/><circle cx="746" cy="166" r="10" fill="url(#mx_knob)"/><line x1="746" y1="166" x2="738.6" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="726" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="749" y="182" width="17" height="11" rx="2" fill="#ffd23f" stroke="#7a6e57"/><rect x="743.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="734" y="220.2" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="734" y="226.2" width="24" height="2" fill="#9bf04a"/><rect x="790" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="790" y="92" width="64" height="5" fill="#9bf04a"/><circle cx="822" cy="114" r="13" fill="#9d917a"/><circle cx="822" cy="114" r="10" fill="url(#mx_knob)"/><line x1="822" y1="114" x2="827.5" y2="107.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="822" cy="140" r="13" fill="#9d917a"/><circle cx="822" cy="140" r="10" fill="url(#mx_knob)"/><line x1="822" y1="140" x2="817.8" y2="132.6" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="822" cy="166" r="13" fill="#9d917a"/><circle cx="822" cy="166" r="10" fill="url(#mx_knob)"/><line x1="822" y1="166" x2="822.0" y2="157.5" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="802" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="825" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="819.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="810" y="221.6" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="810" y="227.6" width="24" height="2" fill="#9bf04a"/><rect x="866" y="92" width="64" height="184" rx="5" fill="#e8dec8" stroke="#c2b597"/><rect x="866" y="92" width="64" height="5" fill="#a678ff"/><circle cx="898" cy="114" r="13" fill="#9d917a"/><circle cx="898" cy="114" r="10" fill="url(#mx_knob)"/><line x1="898" y1="114" x2="904.2" y2="108.2" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="898" cy="140" r="13" fill="#9d917a"/><circle cx="898" cy="140" r="10" fill="url(#mx_knob)"/><line x1="898" y1="140" x2="893.1" y2="133.0" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><circle cx="898" cy="166" r="13" fill="#9d917a"/><circle cx="898" cy="166" r="10" fill="url(#mx_knob)"/><line x1="898" y1="166" x2="905.4" y2="161.8" stroke="#efe6d2" stroke-width="2" stroke-linecap="round"/><rect x="878" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="901" y="182" width="17" height="11" rx="2" fill="#d9d2c2" stroke="#7a6e57"/><rect x="895.5" y="200" width="5" height="68" rx="2.5" fill="#1c1713"/><rect x="886" y="233.8" width="24" height="14" rx="3" fill="url(#mx_cap)" stroke="#3a3128"/><rect x="886" y="239.8" width="24" height="2" fill="#a678ff"/></svg></div>
+  </header>
+
+  <div class="exs" id="exSeg">
+    <button data-e="eq" class="on" style="--k:var(--pink)"><b>אקולייזר</b><span>איזה תדר הוגבר או הונחת?</span></button>
+    <button data-e="rev" style="--k:var(--vio)"><b>ריוורב</b><span>כמה זמן לוקח לריוורב לדעוך?</span></button>
+    <button data-e="gain" style="--k:var(--lime)"><b>עוצמה</b><span>בכמה dB הקטע הוגבר או הונחת?</span></button>
+    <button data-e="comp" style="--k:var(--org)"><b>קומפרסור</b><span>כוונו Makeup והגדרות כדי להישמע כמו הרפרנס</span></button>
+    <button data-e="mix" style="--k:var(--yel)"><b>איזון ערוצים</b><span>16 ערוצים על מיקסר: איזנו אותם כמו המיקס המקורי</span></button>
+  </div>
+
+  <div class="cards">
+    <section class="card" style="--k:var(--pink)" id="srcCard">
+      <h2><b>1</b>מה מנגנים?</h2>
+      <div class="seg" id="srcSeg"></div>
+      <div class="seg" id="natSeg" hidden></div>
+      <input type="file" id="file" accept="audio/*" hidden>
+      <small id="fname"></small>
+    </section>
+    <section class="card" style="--k:var(--yel)">
+      <h2><b>2</b>רמת קושי</h2>
+      <div class="seg" id="lvSeg">
+        <button data-l="1" class="on">מתחילים</button>
+        <button data-l="2">מתקדמים</button>
+        <button data-l="3">מקצוענים</button>
+      </div>
+      <small id="lvInfo"></small>
+    </section>
+    <section class="card" style="--k:var(--cy)" id="mdCard">
+      <h2><b>3</b>מה מתרגלים?</h2>
+      <div class="seg" id="pmSeg"><button data-p="0" class="on">מבחן עם ציון</button><button data-p="1">תרגול חופשי</button></div>
+      <div class="seg" id="mdSeg">
+        <button data-m="up" class="on">הגברה ▲</button>
+        <button data-m="down">הנחתה ▼</button>
+        <button data-m="both">גם וגם</button>
+      </div>
+      <small id="mdInfo"></small>
+    </section>
+    <section class="card" style="--k:var(--lime)">
+      <h2><b id="nameNum">4</b><label for="name">איך קוראים לך?</label></h2>
+      <input type="text" id="name" autocomplete="off" placeholder="חובה, כדי שהמורה יראה את הציון">
+    </section>
+  </div>
+  <div class="note" id="compNote" hidden><b>שימו לב לפני שמתחילים:</b> בקומפרסור אפשר להגיע לצליל כמעט זהה עם צירופים שונים של סף (Threshold) ויחס (Ratio). למשל, סף נמוך עם יחס קטן יכול להישמע דומה לסף גבוה עם יחס גדול. הציון בודק עד כמה ההגדרות שלכם קרובות להגדרות של הרפרנס, ולכן גם צליל שנשמע נכון יכול לקבל ציון חלקי. הלופ הקבוע בתרגיל הזה הוא לופ תופים.</div>
+  <button class="go" id="go">יאללה, מתחילים!</button>
+  <div id="menuMsg" role="status"></div>
+  <div id="saveNote"><span class="saved">בסוף כל אימון לוחצים "שלח למורה" ואז "שליחה", והציון מגיע למורה.</span></div>
+
+  <div class="notes">
+    <div>
+      <h2>ציון באקולייזר</h2>
+      <table>
+        <tr><td>בדיוק על התדר</td><td>100</td></tr>
+        <tr><td>שליש אוקטבה ליד</td><td>85</td></tr>
+        <tr><td>אוקטבה אחת ליד</td><td>55</td></tr>
+        <tr><td>שתי אוקטבות ליד</td><td>10</td></tr>
+        <tr><td>"גם וגם": טעות בכיוון</td><td>חצי</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>ציון בריוורב</h2>
+      <table>
+        <tr><td>בדיוק על הזמן</td><td>100</td></tr>
+        <tr><td>פי 1.5 (למשל 2 שניות במקום 3)</td><td>71</td></tr>
+        <tr><td>פי 2 (למשל 1 במקום 2)</td><td>50</td></tr>
+        <tr><td>פי 3</td><td>21</td></tr>
+        <tr><td>פי 4 ויותר</td><td>0</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>ציון בעוצמה</h2>
+      <table>
+        <tr><td>בדיוק על הערך</td><td>100</td></tr>
+        <tr><td>1dB ליד</td><td>80</td></tr>
+        <tr><td>2dB ליד</td><td>60</td></tr>
+        <tr><td>3dB ליד</td><td>40</td></tr>
+        <tr><td>5dB ליד ויותר</td><td>0</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>ציון בקומפרסור</h2>
+      <table>
+        <tr><td>סף (Threshold): כל 1dB טעות</td><td>−5</td></tr>
+        <tr><td>יחס (Ratio): פי 2 טעות</td><td>−45</td></tr>
+        <tr><td>עוצמה (Makeup): כל 1dB הבדל</td><td>−20</td></tr>
+        <tr><td>מקצוענים: Attack/Release פי 2</td><td>−35</td></tr>
+        <tr><td>הציון הסופי</td><td>ממוצע משוקלל</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>טיפים למורה</h2>
+      <ul>
+        <li>באקולייזר מתחילים ברעש ורוד ובהגברה בלבד. הנחתה קשה יותר לזיהוי.</li>
+        <li>בריוורב מקשיבים לסוף של כל משפט, ברגע שהזמרת מפסיקה: שם שומעים את הזנב.</li>
+        <li>להקלטה משלכם בריוורב השתמשו בשירה "יבשה" (אקפלה בלי אפקטים).</li>
+        <li>בתרגיל העוצמה המקורי מתנגן חלש יותר בכוונה (12dB מתחת לרגיל), כדי שתהיה מקום להגברה בלי עיוות. הגבירו את הרמקולים בהתאם.</li>
+        <li>בקומפרסור כדאי לעבוד בסדר קבוע: קודם להוריד סף ולהעלות יחס עד שהדינמיקה דומה, ואז להשוות עוצמה עם Makeup.</li>
+        <li>מתחילים בעוצמה נמוכה ועם אוזניות.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap wide" id="mixScreen" hidden>
+  <div class="bar"><button class="back" id="mBack">→ חזרה לתפריט</button><span class="chip" id="mChip"></span></div>
+  <section class="stage">
+    <div class="readout"><span class="f">איזון ערוצים: <em>Naturally</em></span><span class="led" id="mLed"><i></i><span id="mLedTxt">עצור</span></span></div>
+    <div class="ctrl">
+      <button id="mPlay">▶ נגן</button>
+      <div class="ab"><button id="mA">רפרנס</button><button id="mB">המיקס שלי</button></div>
+      <label class="vol">עוצמה <input type="range" id="mVol" min="0" max="1" step="0.01" value="0.6"></label>
+      <button id="mReset">התחל מחדש</button>
+      <button id="mCheck">בדוק את המיקס</button>
+    </div>
+    <div id="mixLoad" class="desc" role="status"></div>
+    <div class="console" id="console"></div>
+    <div class="desc">גוררים פיידר למעלה או למטה (לחיצה כפולה מעמידה אותו על 0). בכל ערוץ יש אקולייזר של 3 בנדים: HIGH (12k), MID ו־LOW (80), עד 15dB הגברה או הנחתה. הכפתור FREQ בוחר את התדר של ה־MID, מ־250Hz עד 8kHz. גוררים כפתור למעלה או למטה, ולחיצה כפולה מאפסת. הכפתור התחתון הוא פאן. M משתיק ערוץ, S משמיע רק אותו. הציון נקבע לפי הפיידרים (ובמקצוענים גם הפאן). האקולייזר עוזר להתקרב לצליל של הרפרנס, אבל לא נכנס לציון.</div>
+  </section>
+  <section id="mResult" hidden style="display:block"></section>
+</div>
+
+<div class="wrap" id="game" hidden>
+  <div class="bar">
+    <button class="back" id="back">→ חזרה לתפריט</button>
+    <span class="stat">סבב <b id="rnd">1</b> / <span id="rtot">10</span></span>
+    <span class="stat">ניקוד <b id="tot">0</b></span>
+    <span class="chip" id="chip"></span>
+  </div>
+  <section class="stage">
+    <div class="readout">
+      <span class="f" id="guessTxt"></span>
+      <span class="led" id="led"><i></i><span id="ledTxt">עצור</span></span>
+    </div>
+    <div class="eq" id="eq"><div class="bars" id="bars"></div><svg id="curve"></svg></div>
+    <div id="compUI" hidden>
+      <div class="steps"><span><b>1.</b> השוו עוצמה בין "רפרנס" ל"שלי" עם Makeup Gain</span><span><b>2.</b> כוונו את הקומפרסור עד שהצליל זהה</span></div>
+      <div class="cgrid" style="margin-top:12px">
+        <div><div class="fig2"><svg id="tc" aria-label="עקומת הקומפרסור"></svg></div>
+          <div class="gr">הנחתה של הקומפרסור שלך (GR) <div><i id="grBar"></i></div><output id="grTxt">0 dB</output></div></div>
+        <div class="knobs" id="knobs"></div>
+      </div>
+    </div>
+    <div class="dir" id="peqTools" hidden><button id="peqReset">אפס את האקולייזר</button></div>
+    <div class="dir" id="dirWrap" hidden>
+      <span class="f">השינוי היה:</span>
+      <button data-d="1" class="up">הגברה ▲</button>
+      <button data-d="-1" class="dn">הנחתה ▼</button>
+    </div>
+    <div class="ctrl">
+      <button id="playBtn">▶ נגן</button>
+      <div class="ab"><button id="bA">מקורי</button><button id="bB">עם EQ</button><button id="bC" hidden>שלי</button></div>
+      <label class="vol">עוצמה <input type="range" id="vol" min="0" max="1" step="0.01" value="0.6"></label>
+      <button id="act">בדוק תשובה</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </section>
+  <section id="result" hidden></section>
+  <div class="meter"><i id="meterBar"></i></div>
+  <ol id="hist"></ol>
+</div>
+
+<script>
+{
+const EX={
+  eq:{name:'אקולייזר',A:'מקורי',B:'עם EQ',ask:'איפה השינוי? לחצו על פס',
+    src:{song:'קטע מהשיר',noise:'רעש ורוד',nat:'ערוצים מפורקים',file:'שיר משלי…'},hint:'אפשר לטעון MP3 או WAV מהמחשב או מהטלפון',
+    L:{1:{name:'מתחילים',bands:[100,315,1000,3150,10000],gain:12,q:1,info:'5 בנדים: נמוך, נמוך־אמצע, אמצע, אמצע־גבוה וגבוה. שינוי גדול של 12dB'},
+       2:{name:'מתקדמים',bands:[31,63,125,250,500,1000,2000,4000,8000,16000],gain:10,q:1.4,info:'10 תדרים, שינוי של 10dB'},
+       3:{name:'מקצוענים',bands:[40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500,16000],gain:6,q:2.2,info:'27 תדרים בשליש אוקטבה, שינוי עדין של 6dB'}}},
+  rev:{name:'ריוורב',A:'יבש',B:'עם ריוורב',ask:'כמה זמן הריוורב? לחצו על פס',
+    src:{voice:'זמרת',clap:'מחיאות כפיים',song:'קטע מהשיר',nat:'ערוצים מפורקים',file:'הקלטה משלי…'},hint:'הכי טוב: שירה "יבשה" בלי ריוורב (אקפלה)',
+    L:{1:{name:'מתחילים',bands:[0.3,1,2.5,6],info:'4 אפשרויות: חדר קטן, סטודיו, אולם, כנסייה. 4 שאלות, כל זמן פעם אחת'},
+       2:{name:'מתקדמים',bands:[0.3,0.5,0.8,1.2,1.8,2.5,4,6],info:'8 אפשרויות בין 0.3 ל־6 שניות. 8 שאלות'},
+       3:{name:'מקצוענים',bands:[0.2,0.3,0.4,0.5,0.6,0.8,1,1.2,1.5,1.8,2.2,2.6,3.2,4,5,6.5,8],info:'17 אפשרויות, הבדלים קטנים. 17 שאלות'}}}
+  ,gain:{name:'עוצמה',A:'מקורי',B:'אחרי השינוי',ask:'בכמה dB השתנה? לחצו על פס',
+    src:{song:'קטע מהשיר',noise:'רעש ורוד',nat:'ערוצים מפורקים',file:'שיר משלי…'},hint:'אפשר לטעון MP3 או WAV מהמחשב או מהטלפון',
+    L:{1:{name:'מתחילים',mags:[3,6,9,12],info:'שינויים של 3, 6, 9 או 12dB'},
+       2:{name:'מתקדמים',mags:[2,4,6,8,10,12],info:'צעדים של 2dB, עד 12dB'},
+       3:{name:'מקצוענים',mags:[1,2,3,4,5,6,7,8,9,10],info:'צעדים של 1dB, מ־1 עד 10dB'}}}
+  ,comp:{name:'קומפרסור',A:'מקורי',B:'רפרנס',C:'שלי',ask:'כוונו את הקומפרסור שלכם',
+    src:{drums:'לופ תופים',voice:'זמרת',song:'קטע מהשיר',nat:'ערוצים מפורקים',file:'שיר משלי…'},hint:'הכי טוב: תופים, שירה או שיר עם הרבה דינמיקה',
+    L:{1:{name:'מתחילים',thr:[-36,-28,-20,-12],ratio:[2,4,8,20],ar:false,info:'סף ויחס בצעדים גדולים, ו־Makeup'},
+       2:{name:'מתקדמים',thr:[-42,-39,-36,-33,-30,-27,-24,-21,-18,-15,-12],ratio:[1.5,2,3,4,6,8,12,20],ar:false,info:'סף בצעדים של 3dB, 8 יחסים, ו־Makeup'},
+       3:{name:'מקצוענים',thr:[-42,-39,-36,-33,-30,-27,-24,-21,-18,-15,-12],ratio:[1.5,2,3,4,6,8,12,20],att:[1,3,10,30,100],rel:[50,100,200,400,800],ar:true,info:'גם Attack ו־Release'}}}
+  ,mix:{name:'איזון ערוצים',A:'רפרנס',B:'המיקס שלי',src:{},hint:'השיר Naturally: 16 ערוצים מהקלטה מקצועית, קטע של דקה. קבוע בתרגיל.',
+    L:{1:{name:'מתחילים',k:6,pan:false,info:'רק פיידרים. הפאן כבר מכוון. ציון סלחני'},
+       2:{name:'מתקדמים',k:9,pan:false,info:'רק פיידרים. ציון מדויק יותר'},
+       3:{name:'מקצוענים',k:12,pan:true,info:'פיידרים וגם פאן לכל ערוץ'}}}
+};
+const MD={up:{name:'הגברה',info:'האקולייזר תמיד מגביר תדר',ginfo:'הקטע תמיד מוגבר'},down:{name:'הנחתה',info:'האקולייזר תמיד מנחית תדר. קשה יותר!',ginfo:'הקטע תמיד מונחת'},both:{name:'גם וגם',info:'צריך לגלות את התדר וגם אם הוא הוגבר או הונחת',ginfo:'צריך לגלות אם הקטע הוגבר או הונחת, ובכמה'}};
+const GDESC=[[1.5,'כמעט לא מורגש: הסף של אוזן מאומנת'],[3.5,'שינוי קטן אבל ברור'],[6.5,'6dB = פי 2 בגובה הגל'],[9.5,'שינוי גדול'],[1e9,'10dB ומעלה: נשמע בערך פי 2 חזק או חלש יותר']];
+const OCT=[31,63,125,250,500,1000,2000,4000,8000,16000];
+const NAT={lead:{n:'שירה ראשית',ids:['lead']},drums:{n:'תופים',ids:['kick_in','kick_out','snare_top','snare_bot','rack','floor','oh','room']},gtr:{n:'גיטרות',ids:['gtr1','gtr2']},keys:{n:'קלידים',ids:['organ','wurli']},bv:{n:'קולות רקע',ids:['bv1','bv2']}};
+let natSel='lead';const natFiles={};
+const ROUNDS=10;
+const TOT=()=>ex==='rev'?(st.total||LVL().bands.length):ROUNDS;
+const $=id=>document.getElementById(id);
+const fmt=f=>f>=1000?(+(f/1000).toFixed(2))+'k':String(f);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DESC=[[50,'סאב־באס: מורגש בגוף יותר משנשמע'],[90,'באס עמוק: ה"בום" של תוף הבס'],[180,'באס עליון: חום ומשקל'],[350,'גוף: כשיש יותר מדי, הצליל נשמע "בוצי"'],[700,'אזור ה"קרטון": צליל חלול ועמום'],[1400,'אנפוף: צליל של טלפון או רמקול קטן'],[2800,'חוד: ההתקפה של גיטרות ושירה'],[5000,'נוכחות: האזור הכי רגיש לאוזן, עלול לצרום'],[9000,'ברק: צלילי ס/ש ומצילות'],[1e9,'אוויר: פתיחות ונצנוץ']];
+const ROOM=[[0.5,'חדר קטן או תא הקלטה'],[1.2,'חדר או סטודיו'],[2.2,'אולם קטן'],[4,'אולם קונצרטים'],[1e9,'כנסייה גדולה או מערה']];
+const pickD=(T,v)=>T.find(d=>v<d[0])[1];
+const hue=(i,n)=>Math.round(n>1?i/(n-1)*285:0);
+let ex='eq',kind='song',level=1,mode='up',practice=false;
+let peq=[],ctx=null,lvl,eq,master,probe,wet,conv=null,convT=0,src=null,buf=null;
+const bufs={};
+const fresh=()=>({round:0,score:0,hist:[],target:null,dir:1,guess:null,gdir:null,answered:false,mode:'A',playing:false,listen:'t',done:false});
+let st=fresh();
+/* שליחת תוצאות למורה דרך טופס גוגל */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScxZ1tTqBa4CHQxW_PtLSHAeMb6zN2Y91Jk0sIrwiBSh-gKNw/viewform';
+const FE={name:1933092803,ex:1870486807,level:146848727,avg:2131909047,n:725625600,det:1072958084};
+try{const n=localStorage.getItem('eargym-name');if(n)$('name').value=n}catch(e){}
+const LVL=()=>EX[ex].L[ex==='eq'&&st&&st.practice?1:level];
+const hasMode=()=>ex==='eq'||ex==='gain';
+const BASE=.5;let compIn,dryG,refComp,refMk,refG,myComp,myMk,myG;
+function BANDS(){const L=LVL();if(ex!=='gain')return L.bands;const neg=L.mags.slice().reverse().map(v=>-v);return mode==='up'?L.mags:mode==='down'?neg:neg.concat(L.mags)}
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+const ZONE={100:'נמוך',315:'נמוך־אמצע',1000:'אמצע',3150:'אמצע־גבוה',10000:'גבוה'};
+const labH=(f,g)=>(ex==='eq'&&zoneOn()&&ZONE[f]?`${ZONE[f]} · <bdi>${fmt(f)}</bdi>`:`<bdi>${esc(lab(f))}</bdi>`)+(g?` · <bdi>${g>0?'+':'−'}${Math.abs(g)}dB</bdi>`:'');
+const zoneOn=()=>ex==='eq'&&(level===1||(st&&st.practice));
+const lab=v=>ex==='eq'?(zoneOn()&&ZONE[v]?ZONE[v]+' · '+fmt(v):fmt(v)):ex==='rev'?v+'s':sgn(v);
+const unit=v=>ex==='eq'?(zoneOn()&&ZONE[v]?ZONE[v]+' ('+fmt(v)+' Hz)':fmt(v)+' Hz'):ex==='rev'?v+' שניות':sgn(v)+' dB';
+const say=t=>{$('msg').textContent=t};
+
+
+/* ---------- מנוע שמע ---------- */
+function ensureCtx(){
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    lvl=ctx.createGain();
+    eq=ctx.createBiquadFilter();eq.type='peaking';eq.gain.value=0;
+    peq=EX.eq.L[1].bands.map(f=>{const q=ctx.createBiquadFilter();q.type='peaking';q.frequency.value=f;q.Q.value=1;q.gain.value=0;return q});
+    lvl.connect(peq[0]);peq.forEach((q,i)=>q.connect(peq[i+1]||eq));
+    probe=ctx.createBiquadFilter();probe.type='peaking';
+    master=ctx.createGain();master.gain.value=+$('vol').value;
+    wet=ctx.createGain();wet.gain.value=0;
+    const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.ratio.value=20;lim.attack.value=.003;lim.release.value=.1;
+    eq.connect(master);wet.connect(master);master.connect(lim);
+    compIn=ctx.createGain();compIn.gain.value=BASE;dryG=ctx.createGain();refG=ctx.createGain();myG=ctx.createGain();
+    refComp=ctx.createDynamicsCompressor();myComp=ctx.createDynamicsCompressor();refMk=ctx.createGain();myMk=ctx.createGain();
+    [dryG,refG,myG].forEach(g=>{g.gain.value=0;g.connect(master)});
+    compIn.connect(dryG);compIn.connect(refComp);refComp.connect(refMk);refMk.connect(refG);compIn.connect(myComp);myComp.connect(myMk);myMk.connect(myG);lim.connect(ctx.destination);
+  }
+  if(ctx.state==='suspended')ctx.resume();
+}
+function normalize(b,peak){let m=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]))}
+  if(m>0){const k=peak/m;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=k}}return b}
+function makeNoise(){
+  const sr=ctx.sampleRate,n=sr*6,b=ctx.createBuffer(2,n,sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.09;b6=w*.115926}}
+  return b;
+}
+async function makeDemo(){
+  const sr=44100,o=new OfflineAudioContext(2,sr*8,sr);
+  const out=o.createGain();out.gain.value=.55;out.connect(o.destination);
+  const nb=o.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()*2-1;
+  const env=(g,t,a,pk,dec)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)};
+  const noise=(t,type,f,pk,dec)=>{const s=o.createBufferSource();s.buffer=nb;const fl=o.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=o.createGain();env(g,t,.001,pk,dec);s.connect(fl).connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+dec+.05)};
+  const tone=(t,type,f,pk,dec,lp)=>{const s=o.createOscillator();s.type=type;s.frequency.value=f;const g=o.createGain();env(g,t,.005,pk,dec);let n=s;if(lp){const fl=o.createBiquadFilter();fl.frequency.value=lp;n.connect(fl);n=fl}n.connect(g).connect(out);s.start(t);s.stop(t+dec+.05)};
+  const CH=[[220,261.63,329.63],[174.61,220,261.63],[196,261.63,329.63],[196,246.94,293.66]],BS=[55,43.65,65.41,49];
+  for(let bar=0;bar<4;bar++){const t0=bar*2,ch=CH[bar];
+    ch.forEach(f=>[f,f*1.006].forEach(ff=>{const s=o.createOscillator();s.type='sawtooth';s.frequency.value=ff;const fl=o.createBiquadFilter();fl.frequency.value=2200;const g=o.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.035,t0+.15);g.gain.setValueAtTime(.035,t0+1.8);g.gain.linearRampToValueAtTime(0,t0+2);s.connect(fl).connect(g).connect(out);s.start(t0);s.stop(t0+2.01)}));
+    for(let i=0;i<16;i++){const t=t0+i*.125;
+      if(i%4===0){const k=o.createOscillator();k.frequency.setValueAtTime(130,t);k.frequency.exponentialRampToValueAtTime(42,t+.12);const g=o.createGain();env(g,t,.002,.9,.32);k.connect(g).connect(out);k.start(t);k.stop(t+.4)}
+      if(i===4||i===12){noise(t,'bandpass',1800,.5,.18);tone(t,'triangle',185,.3,.1)}
+      if(i%2===0){noise(t,'highpass',7500,i%4===2?.22:.12,.045);tone(t,'sawtooth',BS[bar]*(i%8===6?2:1),.28,.2,700)}
+      tone(t,'triangle',ch[[0,1,2,1][i%4]]*(i>=8?4:2),.06,.11);
+    }}
+  return o.startRendering();
+}
+/* זמרת מסונתזת: מקור מסורי + פורמנטים של תנועות, עם ויברטו והפסקות בין המשפטים */
+async function makeVoice(){
+  const sr=44100,o=new OfflineAudioContext(1,sr*12,sr);
+  const V={a:[[850,1],[1220,.5],[2810,.28],[3900,.1]],o:[[500,1],[880,.45],[2830,.15],[3800,.07]],e:[[480,1],[2050,.35],[2900,.22],[3800,.1]],i:[[320,1],[2750,.3],[3300,.22],[4100,.1]]};
+  const N=[[0.2,.32,69,'a'],[0.58,.32,71,'a'],[0.96,.32,72,'o'],[1.34,1.1,76,'a'],
+           [6.0,.26,74,'e'],[6.3,.26,72,'e'],[6.6,.26,71,'i'],[6.9,.3,69,'a'],[7.28,.7,67,'o'],[8.1,.22,72,'a']];
+  N.forEach(([t,d,m,v])=>{const f=440*2**((m-69)/12);
+    const osc=o.createOscillator();osc.type='sawtooth';osc.frequency.setValueAtTime(f*.985,t);osc.frequency.linearRampToValueAtTime(f,t+.06);
+    const lfo=o.createOscillator();lfo.frequency.value=5.6;const lg=o.createGain();lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.013,t+Math.min(d,.45));lfo.connect(lg).connect(osc.frequency);
+    const tilt=o.createBiquadFilter();tilt.type='lowpass';tilt.frequency.value=5000;osc.connect(tilt);
+    const env=o.createGain();env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(1,t+.04);env.gain.setValueAtTime(1,t+d-.05);env.gain.linearRampToValueAtTime(0,t+d);env.connect(o.destination);
+    V[v].forEach(([ff,a])=>{const bp=o.createBiquadFilter();bp.type='bandpass';bp.frequency.value=ff;bp.Q.value=ff/(60+ff*.03);const g=o.createGain();g.gain.value=a*2;tilt.connect(bp).connect(g).connect(env)});
+    osc.start(t);osc.stop(t+d+.02);lfo.start(t);lfo.stop(t+d+.02);
+  });
+  return normalize(await o.startRendering(),.85);
+}
+/* לופ תופים עם הרבה דינמיקה: מכות חזקות, ghost notes שקטים, היי־האט משתנה ופיל של טומים */
+async function makeDrums(){
+  const sr=44100,o=new OfflineAudioContext(2,sr*8,sr);
+  const out=o.createGain();out.gain.value=.7;out.connect(o.destination);
+  const nb=o.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()*2-1;
+  const env=(g,t,pk,dec)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.002+dec)};
+  const noise=(t,type,f,q,pk,dec)=>{const s=o.createBufferSource();s.buffer=nb;const fl=o.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=o.createGain();env(g,t,pk,dec);s.connect(fl).connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+dec+.05)};
+  const drum=(t,f0,f1,pk,dec)=>{const k=o.createOscillator();k.frequency.setValueAtTime(f0,t);k.frequency.exponentialRampToValueAtTime(f1,t+dec*.4);const g=o.createGain();env(g,t,pk,dec);k.connect(g).connect(out);k.start(t);k.stop(t+dec+.05)};
+  const kick=(t,v)=>drum(t,140,45,v,.35);
+  const snare=(t,v)=>{noise(t,'bandpass',2000,.7,v*.8,.2);drum(t,220,170,v*.45,.12)};
+  const s16=.125;
+  for(let bar=0;bar<4;bar++){const t0=bar*2;
+    if(bar===0)noise(t0,'highpass',5000,.5,.35,1.4);
+    for(let i=0;i<16;i++){const t=t0+i*s16,fill=bar===3&&i>=12;
+      if(fill){drum(t,[200,160,120,90][i-12],[150,120,90,65][i-12],.8,.25);continue}
+      if(i===0||i===10||(i===7&&bar%2))kick(t,i===7?.6:1);
+      if(i===4||i===12)snare(t,1);
+      if(i===3||i===9||i===14)snare(t,.12);
+      noise(t,'highpass',8000,.5,i%4===0?.3:i%2===0?.16:.07,i===14?.18:.04);
+    }}
+  return normalize(await o.startRendering(),.9);
+}
+async function makeClap(){
+  const sr=44100,o=new OfflineAudioContext(1,sr*8,sr);
+  const nb=o.createBuffer(1,sr,sr),nd=nb.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()*2-1;
+  const clap=t=>[0,.011,.022].forEach((dt,j)=>{const s=o.createBufferSource();s.buffer=nb;const bp=o.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1300;bp.Q.value=.9;const g=o.createGain();const tt=t+dt,dec=j===2?.12:.01;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(1,tt+.001);g.gain.exponentialRampToValueAtTime(.0005,tt+dec);s.connect(bp).connect(g).connect(o.destination);s.start(tt,Math.random()*.5);s.stop(tt+dec+.02)});
+  [0.1,0.55,4.1].forEach(clap);
+  return normalize(await o.startRendering(),.85);
+}
+async function natFile(f){if(!natFiles[f]){const ab=await (await fetch('mix/'+f)).arrayBuffer();natFiles[f]=await new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej))}return natFiles[f]}
+async function natBuf(sel){
+  if(!MM)MM=await (await fetch('mix/mix.json')).json();
+  if(sel==='full')return natFile('reference.mp3');
+  const chs=MM.channels.filter(c=>NAT[sel].ids.includes(c.id)),bs=await Promise.all(chs.map(c=>natFile(c.file)));
+  const n=Math.min(...bs.map(b=>b.length)),out=ctx.createBuffer(2,n,bs[0].sampleRate),L=out.getChannelData(0),Rr=out.getChannelData(1);
+  bs.forEach((b,k)=>{const g=Math.pow(10,((+chs[k].trim||0)+(+chs[k].target||0))/20),a=b.getChannelData(0),z=b.numberOfChannels>1?b.getChannelData(1):a;for(let i=0;i<n;i++){L[i]+=a[i]*g;Rr[i]+=z[i]*g}});
+  return normalize(out,.9);
+}
+async function getBuf(){
+  if(kind==='file')return bufs.file||null;
+  if(kind==='song'){if(!bufs.song)bufs.song=await natBuf('full');return bufs.song}
+  if(kind==='nat'){const k='nat-'+natSel;if(!bufs[k])bufs[k]=await natBuf(natSel);return bufs[k]}
+  if(!bufs[kind])bufs[kind]=kind==='drums'?await makeDrums():kind==='demo'?await makeDemo():kind==='noise'?makeNoise():kind==='voice'?await makeVoice():await makeClap();
+  return bufs[kind];
+}
+/* תגובת הלם של ריוורב: רעש שדועך ב־60dB בדיוק בזמן T, עם זנב שמתכהה */
+function makeIR(T){
+  const sr=ctx.sampleRate,len=Math.floor(sr*Math.min(T*1.1+.05,9.5)),pre=Math.floor(sr*.015),b=ctx.createBuffer(2,len,sr);
+  const r=Math.pow(10,-3/(T*sr));let e=0;
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0,a=1;
+    for(let i=pre;i<len;i++){const t=(i-pre)/sr,k=.25+.7*Math.exp(-t/(T*.6));lp+=k*((Math.random()*2-1)-lp);d[i]=lp*a;a*=r;e+=d[i]*d[i]}}
+  const s=.7/Math.sqrt(e/2);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]*=s}
+  return b;
+}
+function setConv(T){
+  const c=ctx.createConvolver();c.normalize=false;c.buffer=makeIR(T);eq.connect(c);c.connect(wet);
+  if(conv){const old=conv;setTimeout(()=>{try{eq.disconnect(old)}catch(e){}old.disconnect()},80)}
+  conv=c;convT=T;
+}
+function stopSrc(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}st.playing=false}
+function play(){
+  stopSrc();if(!buf)return;
+  src=ctx.createBufferSource();src.buffer=buf;src.loop=true;let off=0;
+  if(ex==='comp'){off=st.off;if(st.len<buf.duration-.01){src.loopStart=off;src.loopEnd=off+st.len}}
+  else if((kind==='file'||kind==='nat'||kind==='song')&&buf.duration>30){off=Math.random()*(buf.duration-25);src.loopStart=off;src.loopEnd=off+20}
+  src.connect(ex==='comp'?compIn:lvl);src.start(0,off);st.playing=true;ui();
+}
+function applyFx(){
+  if(!ctx)return;const now=ctx.currentTime,L=LVL();
+  if(ex==='comp'){[['A',dryG],['B',refG],['C',myG]].forEach(([m,g])=>g.gain.setTargetAtTime(st.mode===m?1:0,now,.02));return}
+  [dryG,refG,myG].forEach(g=>g.gain.setTargetAtTime(0,now,.02));if(!st.practice)peq.forEach(q=>q.gain.setTargetAtTime(0,now,.02));
+  const useG=st.answered&&st.listen==='g'&&st.guess;
+  if(ex==='gain'){
+    const v=useG?st.guess:st.target;peq.forEach(q=>q.gain.setTargetAtTime(0,now,.02));
+    eq.gain.setTargetAtTime(0,now,.02);wet.gain.setTargetAtTime(0,now,.03);
+    lvl.gain.setTargetAtTime(.25*(st.mode==='B'&&v?Math.pow(10,v/20):1),now,.03);return;
+  }
+  lvl.gain.setTargetAtTime(1,now,.02);
+  peq.forEach((q,i)=>q.gain.setTargetAtTime(st.practice&&st.mode==='B'&&st.pg?st.pg[i]:0,now,.02));
+  if(st.practice){eq.gain.setTargetAtTime(0,now,.02);wet.gain.setTargetAtTime(0,now,.03);return}
+  if(ex==='eq'){
+    const f=useG?st.guess:st.target,d=useG?(st.gdir||st.dir):st.dir;
+    eq.frequency.setTargetAtTime(f||1000,now,.02);eq.Q.setTargetAtTime(L.q,now,.02);
+    eq.gain.setTargetAtTime(st.mode==='B'&&f?d*L.gain:0,now,.03);wet.gain.setTargetAtTime(0,now,.03);
+  }else{
+    eq.gain.setTargetAtTime(0,now,.02);
+    const T=useG?st.guess:st.target;if(T&&T!==convT)setConv(T);
+    wet.gain.setTargetAtTime(st.mode==='B'&&T?.6:0,now,.04);
+  }
+}
+function setMode(m){st.mode=m;applyFx();ui()}
+
+/* ---------- פסים ---------- */
+function buildBars(){
+  const B=BANDS(),n=B.length,el=$('eq'),mx=Math.max(...B.map(Math.abs));
+  el.classList.toggle('dense',n>12);el.classList.toggle('rev',ex==='rev');el.classList.toggle('gain',ex==='gain');el.classList.toggle('alt',ex!=='eq');
+  $('bars').innerHTML=B.map((f,i)=>{const h=ex==='rev'?(18+80*Math.log(f/B[0])/Math.log(B[n-1]/B[0])).toFixed(0):ex==='gain'?(6+42*Math.abs(f)/mx).toFixed(0):0;
+    const cls=(ex==='eq'&&OCT.includes(f)?' oct':'')+(ex!=='eq'&&i%2?' odd':'');
+    return `<div class="b${cls}" data-f="${f}" style="--c:hsl(${hue(i,n)} 95% 62%);--h:${h}%;--d:${(.3+Math.random()*.5).toFixed(2)}s;--v:${(8+Math.random()*14).toFixed(0)}%"><div class="trk"><i class="vu"></i><i class="fill"></i></div><span dir="rtl">${labH(f,0)}</span></div>`}).join('');
+  el.classList.toggle('peq',!!st.practice);
+}
+function paintBars(){
+  const L=LVL();
+  document.querySelectorAll('#bars .b').forEach(b=>{
+    const f=+b.dataset.f,fill=b.querySelector('.fill'),isT=(st.answered||st.practice)&&f===st.target;
+    b.classList.toggle('sel',f===st.guess);b.classList.toggle('tgt',isT);
+    if(st.practice&&st.pg){const k=BANDS().indexOf(f),g=st.pg[k];fill.className='fill '+(g>=0?'up':'dn');fill.style.height=(Math.abs(g)/15*48)+'%';
+      b.querySelector('span').innerHTML=labH(f,g);b.classList.remove('tgt');return}
+    if(ex==='eq'){fill.className='fill '+(st.dir>0?'up':'dn');fill.style.height=isT?(L.gain/(L.gain+3)*48)+'%':'0'}
+    else{fill.className='fill'+(ex==='gain'?(f>0?' up':' dn'):'');fill.style.height=''}
+  });
+  $('eq').classList.toggle('play',st.playing&&!st.answered);
+}
+function drawCurve(){
+  const s=$('curve'),W=s.clientWidth,H=s.clientHeight;
+  if(ex==='eq'&&st.practice&&st.pg&&W&&H&&ctx){
+    const B=BANDS(),n=B.length,w=W/n,f0=B[0],fN=B[n-1],x=f=>w/2+(W-w)*Math.log(f/f0)/Math.log(fN/f0),y=db=>H/2-db/18*H*.48;
+    const N=200,fr=new Float32Array(N),tot=new Float32Array(N).fill(1),mg=new Float32Array(N),ph=new Float32Array(N);
+    for(let i=0;i<N;i++)fr[i]=f0*.6*Math.pow(fN*1.6/(f0*.6),i/(N-1));
+    B.forEach((f,k)=>{probe.frequency.value=f;probe.Q.value=1;probe.gain.value=st.pg[k];probe.getFrequencyResponse(fr,mg,ph);for(let i=0;i<N;i++)tot[i]*=mg[i]});
+    s.innerHTML=`<polyline points="${Array.from(fr,(q,i)=>`${x(q).toFixed(1)},${y(20*Math.log10(tot[i])).toFixed(1)}`).join(' ')}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".9"/>`;return}
+  if(ex!=='eq'||!W||!H||!st.answered||!st.target||!ctx||st.done){s.innerHTML='';return}
+  const L=LVL(),B=BANDS(),n=B.length,w=W/n,f0=B[0],fN=B[n-1];
+  const x=f=>w/2+(W-w)*Math.log(f/f0)/Math.log(fN/f0),M=L.gain+3,y=db=>H/2-db/M*H*.48;
+  const N=160,fr=new Float32Array(N),mg=new Float32Array(N),ph=new Float32Array(N);
+  for(let i=0;i<N;i++)fr[i]=f0*.8*Math.pow(fN*1.25/(f0*.8),i/(N-1));
+  probe.frequency.value=st.target;probe.Q.value=L.q;probe.gain.value=st.dir*L.gain;probe.getFrequencyResponse(fr,mg,ph);
+  const pts=Array.from(fr,(q,i)=>`${x(q).toFixed(1)},${y(20*Math.log10(mg[i]||1e-6)).toFixed(1)}`).join(' ');
+  const tx=Math.min(Math.max(x(st.target),46),W-46),ty=st.dir>0?y(L.gain)-12:y(-L.gain)+24;
+  s.innerHTML=`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".9"/><rect x="${tx-44}" y="${ty-19}" width="88" height="26" rx="13" fill="#ffd23f"/><text x="${tx}" y="${ty}" fill="#130f26" font-size="15" font-weight="700" text-anchor="middle" font-family="Fredoka,Rubik,sans-serif">${st.dir>0?'+':'−'}${L.gain}dB</text>`;
+}
+/* גרף דעיכה: ירידה של 60dB לאורך הזמן – התשובה מול הניחוש */
+function drawDecay(){
+  const s=$('decay');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const t=st.target,g=st.guess,Tm=Math.max(t,g)*1.18,pl=W<420?40:52,pr=14,pt=14,pb=28;
+  const x=v=>pl+v/Tm*(W-pl-pr),y=db=>pt+(-db/60)*(H-pt-pb);
+  let h='';
+  [0,-20,-40,-60].forEach(d=>{h+=`<line x1="${pl}" x2="${W-pr}" y1="${y(d)}" y2="${y(d)}" stroke="#ffffff1a"/><text x="${pl-6}" y="${y(d)+4}" fill="#8f89b8" font-size="12" text-anchor="end">${d}dB</text>`});
+  h+=`<text x="${pl}" y="${H-8}" fill="#8f89b8" font-size="12">0</text><text x="${W-pr}" y="${H-8}" fill="#8f89b8" font-size="12" text-anchor="end">${Tm.toFixed(1)}s</text>`;
+  const line=(v,c,dash,lbl)=>{h+=`<polyline points="${x(0)},${y(0)} ${x(v)},${y(-60)} ${W-pr},${y(-60)}" fill="none" stroke="${c}" stroke-width="3.5" ${dash?'stroke-dasharray="7 6"':''} stroke-linejoin="round"/><circle cx="${x(v)}" cy="${y(-60)}" r="6" fill="${c}"/><text x="${Math.min(x(v)+8,W-pr-60)}" y="${y(-60)-10}" fill="${c}" font-size="14" font-weight="700" font-family="Fredoka,Rubik,sans-serif">${lbl}</text>`};
+  if(g!==t)line(g,'#9bf04a',true,`ניחוש ${g}s`);
+  line(t,'#ffd23f',false,`תשובה ${t}s`);
+  s.innerHTML=h;
+}
+const ro=new ResizeObserver(()=>{drawCurve();drawDecay();drawTC()});ro.observe($('eq'));ro.observe($('result'));ro.observe($('compUI'));
+
+/* ---------- קומפרסור ---------- */
+function setComp(c,s){c.threshold.value=s.thr;c.ratio.value=s.ratio;c.attack.value=s.att/1000;c.release.value=s.rel/1000;c.knee.value=3}
+function rmsOf(b,off,len){const sr=b.sampleRate,i0=Math.floor(off*sr),i1=Math.min(b.length,Math.floor((off+len)*sr));let e=0,n=0;
+  for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=i0;i<i1;i++){e+=d[i]*d[i];n++}}return Math.sqrt(e/Math.max(n,1))}
+async function renderRMS(set){
+  const sr=buf.sampleRate,n=Math.floor(st.len*sr),o=new OfflineAudioContext(buf.numberOfChannels,n,sr);
+  const s=o.createBufferSource();s.buffer=buf;const g=o.createGain();g.gain.value=BASE;const c=o.createDynamicsCompressor();setComp(c,set);
+  s.connect(g).connect(c).connect(o.destination);s.start(0,st.off,st.len);
+  const r=await o.startRendering();return rmsOf(r,0,st.len);
+}
+async function prepComp(){
+  const L=LVL(),r=a=>a[Math.floor(Math.random()*a.length)];let tg;
+  do{tg={thr:r(L.thr),ratio:r(L.ratio),att:L.ar?r(L.att):10,rel:L.ar?r(L.rel):200}}while(st.tg&&tg.thr===st.tg.thr&&tg.ratio===st.tg.ratio);
+  st.tg=tg;st.my={thr:0,ratio:1,att:10,rel:200,mk:0};
+  const d=buf.duration;if((kind==='file'||kind==='nat'||kind==='song')&&d>30){st.off=Math.random()*(d-25);st.len=20}else{st.off=0;st.len=d}
+  st.dryRms=rmsOf(buf,st.off,st.len)*BASE;const cr=await renderRMS(tg);st.refMk=st.dryRms/Math.max(cr,1e-6);
+  setComp(refComp,tg);refMk.gain.value=st.refMk;setComp(myComp,st.my);myMk.gain.value=1;
+}
+const KN=()=>{const L=LVL(),k=[{k:'thr',n:'סף',en:'Threshold',v:[...L.thr,0],f:v=>v+' dB',c:'var(--pink)'},{k:'ratio',n:'יחס',en:'Ratio',v:[1,...L.ratio],f:v=>v+':1',c:'var(--yel)'}];
+  if(L.ar)k.push({k:'att',n:'התקפה',en:'Attack',v:L.att,f:v=>v+' ms',c:'var(--cy)'},{k:'rel',n:'שחרור',en:'Release',v:L.rel,f:v=>v+' ms',c:'var(--vio)'});
+  k.push({k:'mk',n:'הגברת פיצוי',en:'Makeup Gain',min:-6,max:24,step:.5,f:v=>(v>0?'+':'')+v+' dB',c:'var(--lime)'});return k};
+function buildKnobs(){
+  $('knobs').innerHTML=KN().map(o=>{const val=st.my[o.k],a=o.v?`min="0" max="${o.v.length-1}" step="1" value="${Math.max(0,o.v.indexOf(val))}"`:`min="${o.min}" max="${o.max}" step="${o.step}" value="${val}"`;
+    return `<div class="kn" style="--k:${o.c}"><div class="kh"><b>${o.n}</b><span>${o.en}</span><output id="o-${o.k}">${o.f(val)}</output></div><input type="range" dir="ltr" data-k="${o.k}" ${a} aria-label="${o.en}"></div>`}).join('');
+}
+$('knobs').addEventListener('input',e=>{
+  const k=e.target.dataset.k;if(!k||st.answered)return;const o=KN().find(x=>x.k===k);
+  st.my[k]=o.v?o.v[+e.target.value]:+e.target.value;$('o-'+k).textContent=o.f(st.my[k]);
+  if(ctx){setComp(myComp,st.my);myMk.gain.setTargetAtTime(Math.pow(10,st.my.mk/20),ctx.currentTime,.02)}drawTC();
+});
+function drawTC(){
+  const s=$('tc');if(!s||ex!=='comp'||!st.my)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const pl=44,pr=12,pt=12,pb=34,x=v=>pl+(v+60)/60*(W-pl-pr),y=v=>pt+(-v/60)*(H-pt-pb);
+  const out=(i,c)=>i<c.thr?i:c.thr+(i-c.thr)/c.ratio;
+  const path=c=>{let p='';for(let i=-60;i<=0;i+=.5)p+=`${x(i).toFixed(1)},${y(out(i,c)).toFixed(1)} `;return p};
+  let h='';[-60,-48,-36,-24,-12,0].forEach(v=>{h+=`<line x1="${x(v)}" x2="${x(v)}" y1="${pt}" y2="${H-pb}" stroke="#ffffff12"/><line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff12"/><text x="${x(v)}" y="${H-pb+16}" fill="#8f89b8" font-size="11" text-anchor="middle">${v}</text><text x="${pl-6}" y="${y(v)+4}" fill="#8f89b8" font-size="11" text-anchor="end">${v}</text>`});
+  h+=`<text x="${(pl+W-pr)/2}" y="${H-4}" fill="#c2bde0" font-size="12" text-anchor="middle">Input dB</text>`;
+  h+=`<line x1="${x(-60)}" y1="${y(-60)}" x2="${x(0)}" y2="${y(0)}" stroke="#ffffff30" stroke-dasharray="4 5"/>`;
+  if(st.answered&&st.tg)h+=`<polyline points="${path(st.tg)}" fill="none" stroke="#ffd23f" stroke-width="4"/><circle cx="${x(st.tg.thr)}" cy="${y(st.tg.thr)}" r="6" fill="#ffd23f"/>`;
+  h+=`<polyline points="${path(st.my)}" fill="none" stroke="#9bf04a" stroke-width="3.5" ${st.answered?'stroke-dasharray="7 5"':''}/><circle cx="${x(Math.max(st.my.thr,-60))}" cy="${y(Math.max(st.my.thr,-60))}" r="6" fill="#9bf04a"/>`;
+  h+=`<text x="${pl+8}" y="${pt+16}" fill="#9bf04a" font-size="13" font-weight="700">שלי</text>`+(st.answered?`<text x="${pl+50}" y="${pt+16}" fill="#ffd23f" font-size="13" font-weight="700">רפרנס</text>`:'');
+  s.innerHTML=h;
+}
+function grLoop(){if(ex==='comp'&&st.playing&&myComp){const r=myComp.reduction,v=typeof r==='number'?r:r.value;$('grBar').style.width=Math.min(100,-v/24*100)+'%';$('grTxt').textContent=v.toFixed(1)+' dB'}requestAnimationFrame(grLoop)}
+requestAnimationFrame(grLoop);
+async function checkComp(){
+  const L=LVL(),m=st.my,t=st.tg;$('act').disabled=true;say('מחשב את התוצאה…');
+  const mr=await renderRMS(m),dL=20*Math.log10(mr*Math.pow(10,m.mk/20)/st.dryRms),P=v=>Math.max(0,Math.round(v));
+  const rows=[{n:'סף (Threshold)',y:m.thr+' dB',g:t.thr+' dB',p:P(100-5*Math.abs(m.thr-t.thr)),w:L.ar?25:35},
+    {n:'יחס (Ratio)',y:m.ratio+':1',g:t.ratio+':1',p:P(100-45*Math.abs(Math.log2(m.ratio/t.ratio))),w:L.ar?25:35}];
+  if(L.ar)rows.push({n:'Attack',y:m.att+' ms',g:t.att+' ms',p:P(100-35*Math.abs(Math.log2(m.att/t.att))),w:12.5},{n:'Release',y:m.rel+' ms',g:t.rel+' ms',p:P(100-35*Math.abs(Math.log2(m.rel/t.rel))),w:12.5});
+  rows.push({n:'עוצמה (Makeup)',y:(dL>=0?'+':'−')+Math.abs(dL).toFixed(1)+' dB',g:'0 dB',p:P(100-20*Math.abs(dL)),w:L.ar?25:30});
+  const p=Math.round(rows.reduce((a,r)=>a+r.p*r.w,0)/rows.reduce((a,r)=>a+r.w,0));
+  st.score+=p;st.hist.push({p,t:{...t},m:{...m},dL});st.answered=true;
+  const v=p>=90?'בול! אוזן של מהנדס סאונד':p>=75?'קרוב מאוד!':p>=50?'בכיוון הנכון':p>0?'עוד קצת אימון':'לא נורא, ממשיכים להתאמן';
+  $('result').innerHTML=`<div class="pts"><b>${p}</b><span>נקודות</span></div><div><h3>${v}</h3>
+    <table class="res"><tr><td><b>הגדרה</b></td><td><b>שלך</b></td><td><b>רפרנס</b></td><td>נקודות</td></tr>${rows.map(r=>`<tr><td>${r.n}</td><td>${r.y}</td><td>${r.g}</td><td>${r.p}</td></tr>`).join('')}</table>
+    <p class="desc">בעוצמה, "שלך" הוא ההבדל בין הגרסה שלך לרפרנס. יחס ${t.ratio}:1 אומר שכל ${t.ratio}dB מעל הסף יוצאים כ־1dB בלבד.</p>
+    <div class="row"><span>השוו:</span><button data-ls="t">רפרנס</button><button data-ls="g">שלי</button><button data-ls="a">מקורי</button></div></div>`;
+  $('result').hidden=false;say('');setMode('B');renderHist();
+}
+
+/* ---------- מהלך המשחק ---------- */
+async function newRound(){
+  if(ex==='comp'){
+    Object.assign(st,{round:st.round+1,guess:null,gdir:1,answered:false,listen:'t',prep:true});
+    $('result').hidden=true;stopSrc();say('מכין סבב…');ui();await prepComp();st.prep=false;buildKnobs();setMode('A');play();
+    say('עכשיו מתנגן המקורי. עברו בין "רפרנס" ל"שלי" וכוונו את הקומפרסור.');ui();return;
+  }
+  if(st.practice){
+    Object.assign(st,{round:1,target:null,dir:1,guess:null,gdir:1,answered:false,listen:'t',pg:BANDS().map(()=>0)});
+    $('result').hidden=true;setMode('A');play();
+    say('אקולייזר חופשי: גוררים כל פס למעלה כדי להגביר או למטה כדי להנחית, עד 15dB. לחיצה כפולה על פס מאפסת אותו. עוברים בין "מקורי" ל"עם EQ" כדי להשוות.');
+    ui();return;
+  }
+  const B=BANDS();let t;
+  if(ex==='rev'){
+    if(!st.queue){st.queue=B.slice().sort(()=>Math.random()-.5);st.total=B.length;st.retried=[]}
+    if(st.queue.length>1&&st.queue[0]===st.target)st.queue.push(st.queue.shift());
+    t=st.queue.shift();
+  }else{do{t=B[Math.floor(Math.random()*B.length)]}while(t===st.target&&B.length>1)}
+  const dir=ex==='gain'?Math.sign(t):ex==='rev'||mode==='up'?1:mode==='down'?-1:(Math.random()<.5?1:-1);
+  Object.assign(st,{round:st.round+1,target:t,dir,guess:null,gdir:ex==='eq'&&mode==='both'?null:dir,answered:false,listen:'t'});
+  $('result').hidden=true;setMode('A');play();
+  say(ex==='eq'?'עכשיו מתנגן המקורי. לחצו "עם EQ" כדי לשמוע את השינוי, ועברו ביניהם כמה שתרצו.':ex==='gain'?'עכשיו מתנגן המקורי. לחצו "אחרי השינוי" ועברו ביניהם כמה שתרצו.':'עכשיו שומעים "יבש". לחצו "עם ריוורב" והקשיבו לזנב בסוף כל משפט.');
+  ui();
+}
+function check(){
+  if(ex==='comp'){checkComp();return}
+  const L=LVL();if(!st.guess||!st.gdir)return;
+  const d=ex==='gain'?Math.abs(st.guess-st.target):Math.abs(Math.log2(st.guess/st.target));
+  let p=Math.max(0,Math.round(ex==='eq'?100-45*d:ex==='rev'?100-50*d:100-20*d));
+  const dirOk=st.gdir===st.dir;if(!dirOk)p=Math.round(p/2);
+  st.score+=p;st.hist.push({t:st.target,g:st.guess,p});st.answered=true;st.listen='t';
+  let extra='';
+  if(ex==='rev'&&p<100){if(!st.retried.includes(st.target)){st.retried.push(st.target);st.queue.push(st.target);st.total++;extra='<p><b>נוספה שאלה:</b> הזמן הזה יחזור שוב בהמשך, כדי לתרגל אותו.</p>'}}
+  const v=p>=100?'בול! אוזן של זהב':p>=80?'קרוב מאוד!':p>=50?'בכיוון הנכון':p>0?'עוד קצת אימון':'לא נורא, ממשיכים להתאמן';
+  const body=ex==='gain'
+    ?`<p>השינוי: <b>${unit(st.target)}</b> (${st.target>0?'הוגבר':'הונחת'}) · הניחוש שלך: <b>${unit(st.guess)}</b></p>
+      ${Math.sign(st.guess)!==Math.sign(st.target)?`<p>שימו לב: הקטע ${st.target>0?'הוגבר':'הונחת'}, לא ${st.target>0?'הונחת':'הוגבר'}.</p>`:''}
+      <p class="desc">${pickD(GDESC,Math.abs(st.target))}</p>`
+    :ex==='eq'
+    ?`<p>התדר: <b>${unit(st.target)}</b> (${st.dir>0?'הוגבר':'הונחת'} ב־${L.gain}dB) · הניחוש שלך: <b>${unit(st.guess)}</b></p>
+      ${dirOk?'':`<p>שימו לב: זו הייתה ${st.dir>0?'הגברה':'הנחתה'}, לא ${st.dir>0?'הנחתה':'הגברה'}.</p>`}
+      <p class="desc">${pickD(DESC,st.target)}</p>`
+    :`<p>זמן הדעיכה: <b>${unit(st.target)}</b> (${pickD(ROOM,st.target)}) · הניחוש שלך: <b>${unit(st.guess)}</b></p>
+      ${extra}<svg id="decay" aria-label="גרף דעיכה"></svg>
+      <p class="desc">זמן דעיכה (RT60): כמה זמן לוקח לזנב הריוורב לרדת ב־60dB, כמעט עד שקט.</p>`;
+  $('result').innerHTML=`<div class="pts"><b>${p}</b><span>נקודות</span></div><div><h3>${v}</h3>${body}
+    <div class="row"><span>השוו:</span><button data-ls="t">שמעו את התשובה</button><button data-ls="g">שמעו את הניחוש שלכם</button><button data-ls="a">${EX[ex].A}</button></div></div>`;
+  $('result').hidden=false;say('');setMode('B');renderHist();drawDecay();
+}
+function summary(){
+  st.done=true;stopSrc();
+  const avg=Math.round(st.score/Math.max(st.hist.length,1)),key=`eargym-best-${ex}-${level}-${hasMode()?mode:''}`;let best=avg;
+  try{best=Math.max(avg,+(localStorage.getItem(key)||0));localStorage.setItem(key,best)}catch(e){}
+  const g=avg>=85?'אוזן של זהב':avg>=65?'אוזן חדה':avg>=40?'בדרך הנכונה':'כל אימון מחזק את האוזן';
+  const nm=$('name').value.trim();
+  $('result').innerHTML=`<div class="pts"><b>${avg}</b><span>ממוצע</span></div>
+  <div><h3>${nm?esc(nm)+', ':''}${g}!</h3><p>סה"כ ${st.score} נקודות ב־${st.hist.length} סבבים · השיא שלך בהגדרות האלה: ${best}</p>
+  <p class="desc" style="margin-top:10px">כדי שהמורה יקבל את הציון: לוחצים "שלח למורה", ובטופס שנפתח לוחצים "שליחה".</p>
+  <div class="row"><a class="sendT" id="sendT" target="_blank" rel="noopener">שלח למורה ←</a><button data-x="again">עוד אימון</button><button data-x="menu">לתפריט</button><button data-x="copy">העתק תוצאות למורה</button><span id="copied" class="desc"></span></div></div>`;
+  $('result').hidden=false;say('');ui();
+  $('sendT').href=formLink(avg);
+}
+function compact(){return st.hist.map((h,i)=>{const L=v=>String(lab(v)).replace('−','-');
+  return ex==='comp'?`${i+1}) T ${h.m.thr}/${h.t.thr} R ${h.m.ratio}/${h.t.ratio}${LVL().ar?` A ${h.m.att}/${h.t.att} Rel ${h.m.rel}/${h.t.rel}`:''} L ${h.dL.toFixed(1)}dB = ${h.p}`:`${i+1}) ${L(h.t)} > ${L(h.g)} = ${h.p}`}).join(' | ')}
+function formLink(avg){
+  const v={name:$('name').value.trim(),ex:EX[ex].name,level:LVL().name+(hasMode()?' · '+MD[mode].name:''),avg,n:st.hist.length,det:(ex==='comp'?'ערכים: שלך/רפרנס. ':'תשובה > ניחוש = נקודות. ')+compact()};
+  return FORM+'?usp=pp_url'+Object.keys(FE).map(k=>'&entry.'+FE[k]+'='+encodeURIComponent(String(v[k]))).join('');
+}
+function renderHist(){
+  $('meterBar').style.width=(st.score/(TOT()*100)*100)+'%';
+  $('hist').innerHTML=st.hist.map((h,i)=>ex==='comp'?`<li>${i+1}. <b>${h.p}</b></li>`:`<li>${i+1}. ${lab(h.t)} ← ${lab(h.g)} · <b>${h.p}</b></li>`).join('');
+}
+function ui(){
+  const active=st.practice||(st.round>0&&!st.answered&&!st.done),E=EX[ex];
+  document.querySelectorAll('#game .stat').forEach(x=>x.hidden=!!st.practice);$('act').hidden=!!st.practice;
+  $('rnd').textContent=Math.max(st.round,1);$('rtot').textContent=TOT();$('tot').textContent=st.score;
+  const C=ex==='comp';
+  $('bA').textContent=E.A;$('bB').textContent=E.B;$('bC').textContent=E.C||'';$('bC').hidden=!C;
+  ['A','B','C'].forEach(m=>{$('b'+m).classList.toggle('on',st.mode===m);$('b'+m).disabled=!st.playing});
+  $('eq').hidden=C;$('compUI').hidden=!C;
+  document.querySelectorAll('#knobs input').forEach(i=>i.disabled=!active);
+  $('playBtn').textContent=st.playing?'■ עצור':'▶ נגן';$('playBtn').disabled=st.done;
+  const a=$('act');
+  if(st.done){a.textContent='עוד אימון';a.disabled=false}
+  else if(st.answered){a.textContent=st.round>=TOT()?'לסיכום':'הסבב הבא ←';a.disabled=false}
+  else{a.textContent='בדוק תשובה';a.disabled=C?(!active||st.prep):!(st.guess&&st.gdir)}
+  $('led').className='led '+(st.playing?st.mode.toLowerCase():'');
+  $('ledTxt').textContent=!st.playing?'עצור':'שומעים: '+E[st.mode];
+  $('guessTxt').innerHTML=st.practice?'אקולייזר חופשי: גוררים כל פס למעלה או למטה':st.done?'סיום האימון':C?(st.answered?'התוצאה מחכה למטה':E.ask):st.guess?`הניחוש שלך: <em>${unit(st.guess)}</em>`:E.ask;
+  $('dirWrap').hidden=!(ex==='eq'&&mode==='both'&&!st.practice);$('peqTools').hidden=!st.practice;
+  document.querySelectorAll('#dirWrap button').forEach(b=>{b.classList.toggle('on',+b.dataset.d===st.gdir);b.disabled=!active});
+  document.querySelectorAll('#result [data-ls]').forEach(b=>b.classList.toggle('on',C?{t:'B',g:'C',a:'A'}[b.dataset.ls]===st.mode:st.mode==='A'?b.dataset.ls==='a':b.dataset.ls===st.listen));
+  if(C)drawTC();else{paintBars();drawCurve()}
+  if(st.practice)say(st.target?pickD(DESC,st.target):$('msg').textContent);
+}
+function setGuess(f){if(st.practice){if(!ctx)return;st.target=f;st.guess=f;if(!st.playing)play();setMode('B');return}if(st.round>0&&!st.answered&&!st.done){st.guess=f;ui()}}
+
+/* ---------- איזון ערוצים ---------- */
+const MIXDIR='mix/';let MM=null,mixBufs=null,mixRef=null,mixNodes=null,mixSrcs=[],mixMy,mixRefG,ms=null;
+const FTAB=[[0,-90],[100,-50],[200,-35],[300,-25],[450,-15],[600,-7],[750,0],[1000,10]];
+const p2db=p=>{for(let i=1;i<FTAB.length;i++)if(p<=FTAB[i][0]){const[a,da]=FTAB[i-1],[b,dbb]=FTAB[i];return da+(dbb-da)*(p-a)/(b-a)}return 10};
+const db2p=d=>{if(d<=-90)return 0;for(let i=1;i<FTAB.length;i++)if(d<=FTAB[i][1]){const[a,da]=FTAB[i-1],[b,dbb]=FTAB[i];return a+(b-a)*(d-da)/(dbb-da)}return 1000};
+const dbTxt=d=>d<=-60?'−∞':(d>0?'+':d<0?'−':'')+Math.abs(d).toFixed(1);
+const GRP={kick_in:'org',kick_out:'org',snare_top:'org',snare_bot:'org',rack:'org',floor:'org',oh:'org',room:'org',gtr1:'pink',gtr2:'pink',organ:'cy',wurli:'cy',lead:'lime',bv1:'lime',bv2:'lime',chamber:'vio'};
+const TICKS=[10,5,0,-5,-10,-20,-30,-40,-50];
+const EQB=[{k:'hi',n:'HIGH',fl:'12k',type:'highshelf',f:12000,c:'var(--cy)'},{k:'mid',n:'MID',fl:'',type:'peaking',f:2500,q:.7,c:'var(--yel)'},{k:'lo',n:'LOW',fl:'80',type:'lowshelf',f:80,c:'var(--org)'}];
+const MF0=250,MF1=8000,KNB=[EQB[0],EQB[1],{k:'mf',n:'FREQ',fl:'',c:'var(--yel)'},EQB[2]];
+const mfT=f=>Math.log(f/MF0)/Math.log(MF1/MF0),mfF=t=>Math.round(MF0*Math.pow(MF1/MF0,Math.max(0,Math.min(1,t)))/10)*10;
+const fTxt=f=>f>=1000?(+(f/1000).toFixed(1))+'k':String(f);
+const eq0=()=>({hi:0,mid:0,lo:0,mf:2500});
+async function loadMix(){
+  if(mixBufs)return true;ensureCtx();const pr=$('mixLoad');
+  try{
+    if(!MM){const r=await fetch(MIXDIR+'mix.json');MM=await r.json()}
+    const files=[...MM.channels.map(c=>c.file),'reference.mp3'];let done=0;pr.textContent=`טוען ערוצים 0 מתוך ${files.length}…`;
+    const bs=await Promise.all(files.map(async f=>{const ab=await (await fetch(MIXDIR+f)).arrayBuffer();const b=await new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));done++;pr.textContent=`טוען ערוצים ${done} מתוך ${files.length}…`;return b}));
+    mixRef=bs.pop();mixBufs=bs;pr.textContent='';return true;
+  }catch(e){pr.textContent='לא הצלחתי לטעון את הערוצים. בדקו את החיבור לאינטרנט ונסו שוב.';return false}
+}
+function buildMixGraph(){
+  if(mixNodes)return;mixMy=ctx.createGain();mixRefG=ctx.createGain();mixMy.gain.value=0;mixRefG.gain.value=0;mixMy.connect(master);
+  const rl=ctx.createGain();rl.gain.value=Math.pow(10,(+MM.refGain||0)/20);rl.connect(mixRefG);mixRefG.connect(master);mixRefG._in=rl;
+  mixNodes=MM.channels.map(c=>{const t=ctx.createGain();t.gain.value=Math.pow(10,(+c.trim||0)/20);const f=ctx.createGain();const p=ctx.createStereoPanner();const m=ctx.createGain();const an=ctx.createAnalyser();an.fftSize=1024;
+    const eq={};EQB.forEach(b=>{const q=ctx.createBiquadFilter();q.type=b.type;q.frequency.value=b.f;if(b.q)q.Q.value=b.q;q.gain.value=0;eq[b.k]=q});
+    t.connect(eq.hi);eq.hi.connect(eq.mid);eq.mid.connect(eq.lo);eq.lo.connect(f);f.connect(p);p.connect(m);m.connect(an);m.connect(mixMy);return{t,f,p,m,an,eq}});
+}
+function mixStop(){mixSrcs.forEach(s=>{try{s.stop()}catch(e){}s.disconnect()});mixSrcs=[];if(ms)ms.playing=false}
+function mixPlay(){
+  mixStop();const t=ctx.currentTime+.08;
+  mixSrcs=mixBufs.map((b,i)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.connect(mixNodes[i].t);s.start(t);return s});
+  const r=ctx.createBufferSource();r.buffer=mixRef;r.loop=true;r.connect(mixRefG._in);r.start(t);mixSrcs.push(r);ms.playing=true;mixUI();
+}
+function mixFresh(){const L=LVL();return{pos:MM.channels.map(()=>0),eq:MM.channels.map(eq0),pan:MM.channels.map(c=>L.pan?0:+c.pan||0),mute:MM.channels.map(()=>false),solo:MM.channels.map(()=>false),mode:'A',done:false,listenT:false,playing:false,res:null}}
+function mixApply(){
+  if(!mixNodes||!ms)return;const now=ctx.currentTime,anyS=ms.solo.some(x=>x);
+  MM.channels.forEach((c,i)=>{const n=mixNodes[i],d=ms.listenT?+c.target:p2db(ms.pos[i]);
+    n.f.gain.setTargetAtTime(d<=-89?0:Math.pow(10,d/20),now,.02);
+    EQB.forEach(b=>n.eq[b.k].gain.setTargetAtTime(ms.listenT?0:ms.eq[i][b.k],now,.02));n.eq.mid.frequency.setTargetAtTime(ms.listenT?2500:ms.eq[i].mf,now,.02);n.p.pan.setTargetAtTime(ms.listenT?+c.pan:ms.pan[i],now,.02);
+    n.m.gain.setTargetAtTime(ms.listenT||(!ms.mute[i]&&(!anyS||ms.solo[i]))?1:0,now,.01)});
+  mixMy.gain.setTargetAtTime(ms.mode==='B'?1:0,now,.02);mixRefG.gain.setTargetAtTime(ms.mode==='A'?1:0,now,.02);
+}
+function buildConsole(){
+  const L=LVL(),tk=TICKS.map(d=>`<i class="tk" style="top:${(100-db2p(d)/10).toFixed(2)}%"></i>`).join('');
+  const strip=(c,i,sc)=>`<div class="strip${sc?' sc':''}" ${sc?'aria-hidden="true"':`data-i="${i}"`} style="--g:var(--${GRP[c.id]||'yel'})">
+    <div class="nm"><b>${esc(c.he)}</b><span>${esc(c.en)}</span></div>
+    <div class="eqw">${KNB.map(b=>`<div class="eqk" style="--b:${b.c}"><div class="knob" data-k="eq" data-b="${b.k}" tabindex="${sc?-1:0}" role="slider" aria-label="${b.n} ${esc(c.he)}"><i></i></div><small><b>${b.n}</b> ${b.fl}</small><small class="ev" data-b="${b.k}">0</small></div>`).join('')}</div>
+    <div class="panw"><div class="knob${L.pan?'':' lock'}" data-k="pan" tabindex="${sc||!L.pan?-1:0}" role="slider" aria-label="פאן ${esc(c.he)}"><i></i></div><small class="pv"></small></div>
+    <div class="ms"><button class="mb" data-k="mute" aria-label="השתקה ${esc(c.he)}">M</button><button class="sb" data-k="solo" aria-label="סולו ${esc(c.he)}">S</button></div>
+    <div class="fz">${sc?TICKS.map(d=>`<span class="sclab" style="top:${(100-db2p(d)/10).toFixed(2)}%">${d>0?'+':''}${d}</span>`).join('')+'<span class="sclab" style="top:100%">−∞</span>':`<div class="meter2"><i></i></div><div class="fdr" data-k="fdr" tabindex="0" role="slider" aria-label="פיידר ${esc(c.he)}">${tk}<div class="ftgt"></div><div class="cap"></div></div>`}</div>
+    <output class="dbv"></output><small class="er"></small></div>`;
+  $('console').innerHTML=strip(MM.channels[0],-1,true)+MM.channels.map((c,i)=>strip(c,i,false)).join('');
+}
+function mixUI(){
+  if(!ms)return;
+  document.querySelectorAll('#console .strip[data-i]').forEach(el=>{
+    const i=+el.dataset.i,c=MM.channels[i],pos=ms.pos[i],pan=ms.pan[i];
+    el.querySelector('.cap').style.top=(100-pos/10)+'%';el.querySelector('.dbv').textContent=dbTxt(p2db(pos));
+    el.querySelector('.knob[data-k=pan]').style.transform=`rotate(${pan*135}deg)`;
+    EQB.forEach(b=>{const v=ms.eq[i][b.k];el.querySelector(`.knob[data-b=${b.k}]`).style.transform=`rotate(${v/15*135}deg)`;el.querySelector(`.ev[data-b=${b.k}]`).textContent=(v>0?'+':v<0?'−':'')+Math.abs(v)+(v?'dB':'')});
+    {const f=ms.eq[i].mf;el.querySelector('.knob[data-b=mf]').style.transform=`rotate(${(mfT(f)*2-1)*135}deg)`;el.querySelector('.ev[data-b=mf]').textContent=fTxt(f)+'Hz'}
+    el.querySelector('.pv').textContent=Math.abs(pan)<.02?'C':(pan<0?'L':'R')+Math.round(Math.abs(pan)*100);
+    el.querySelector('.mb').classList.toggle('on',ms.mute[i]);el.querySelector('.sb').classList.toggle('on',ms.solo[i]);
+    el.classList.toggle('done',ms.done);
+    const er=el.querySelector('.er');
+    if(ms.done&&ms.res){const r=ms.res.rows[i];el.querySelector('.ftgt').style.top=(100-db2p(+c.target+ms.res.o)/10)+'%';
+      const e=r.me-c.target;er.textContent=Math.abs(e)<.5?'בול':(e>0?'+':'−')+Math.abs(e).toFixed(1);er.className='er '+(Math.abs(e)<=2?'ok':Math.abs(e)<=5?'mid':'bad')}
+    else{er.textContent='';er.className='er'}
+  });
+  $('mA').classList.toggle('on',ms.mode==='A');$('mB').classList.toggle('on',ms.mode==='B');
+  $('mA').disabled=$('mB').disabled=!ms.playing;$('mPlay').textContent=ms.playing?'■ עצור':'▶ נגן';$('mPlay').disabled=!mixBufs;
+  $('mLed').className='led '+(ms.playing?(ms.mode==='A'?'a':'b'):'');
+  $('mLedTxt').textContent=!ms.playing?'עצור':ms.mode==='A'?'שומעים: רפרנס':ms.listenT?'שומעים: המיקס הנכון':'שומעים: המיקס שלי';
+  $('mCheck').disabled=ms.done||!mixBufs;$('mReset').disabled=ms.done||!mixBufs;
+  mixApply();
+}
+function mixMeters(){
+  if(ms&&ms.playing&&mixNodes&&!$('mixScreen').hidden){const buf=new Float32Array(1024);
+    document.querySelectorAll('#console .strip[data-i] .meter2 i').forEach(m=>{const i=+m.closest('.strip').dataset.i;mixNodes[i].an.getFloatTimeDomainData(buf);let pk=0;for(let j=0;j<buf.length;j++){const a=Math.abs(buf[j]);if(a>pk)pk=a}
+      const db=20*Math.log10(pk+1e-9),prev=mixNodes[i].lv??-90,lv=Math.max(db,prev-0.8);mixNodes[i].lv=lv;m.style.height=Math.max(0,Math.min(100,(lv+60)/60*100))+'%'})}
+  requestAnimationFrame(mixMeters);
+}
+requestAnimationFrame(mixMeters);
+function mixScore(){
+  const L=LVL(),ch=MM.channels,eff=ch.map((c,i)=>ms.mute[i]?-90:p2db(ms.pos[i]));
+  const ds=eff.map((d,i)=>Math.max(-45,d)-c_t(i)).sort((a,b)=>a-b),o=(ds[7]+ds[8])/2;
+  function c_t(i){return +ch[i].target}
+  const rows=ch.map((c,i)=>{const me=Math.max(-45,eff[i])-o,err=Math.min(30,Math.abs(me-c.target));let p=Math.max(0,100-L.k*err);
+    if(L.pan){const pp=Math.max(0,100-150*Math.abs(ms.pan[i]-c.pan));p=.8*p+.2*pp}return{me,err,p:Math.round(p)}});
+  return{rows,o,total:Math.round(rows.reduce((a,r)=>a+r.p,0)/rows.length)};
+}
+function mixCheck(){
+  ms.res=mixScore();ms.done=true;const t=ms.res.total,ch=MM.channels;
+  const v=t>=90?'מיקס של מקצוענים!':t>=75?'קרוב מאוד!':t>=55?'בכיוון הנכון':t>0?'עוד קצת אימון':'לא נורא, ממשיכים להתאמן';
+  const worst=ms.res.rows.map((r,i)=>({r,i,e:r.me-ch[i].target})).filter(x=>Math.abs(x.e)>2).sort((a,b)=>Math.abs(b.e)-Math.abs(a.e)).slice(0,4);
+  const nm=$('name').value.trim();
+  const det=ch.map((c,i)=>`${c.en} ${dbTxt(ms.res.rows[i].me).replace('−','-')}/${c.target}`).join(' | ');
+  const link=FORM+'?usp=pp_url'+[[FE.name,nm],[FE.ex,EX.mix.name],[FE.level,LVL().name],[FE.avg,t],[FE.n,ch.length],[FE.det,'ערוץ שלך/נכון (dB): '+det]].map(([k,x])=>'&entry.'+k+'='+encodeURIComponent(String(x))).join('');
+  $('mResult').innerHTML=`<div class="resbox" style="margin-top:16px"><div class="pts"><b>${t}</b><span>נקודות</span></div><div><h3>${nm?esc(nm)+', ':''}${v}</h3>
+    <p>הקו הצהוב על כל פיידר מראה איפה הוא היה צריך לעמוד. מתחת לכל ערוץ: בכמה dB הוא חזק (+) או חלש (−) מהמיקס המקורי. העוצמה הכללית של המיקס לא נחשבת, רק האיזון בין הערוצים.</p>
+    ${worst.length?`<p><b>הכי רחוקים:</b></p><ul class="errs">${worst.map(x=>`<li>${esc(ch[x.i].he)}: ${x.e>0?'חזק':'חלש'} מדי ב־${Math.abs(x.e).toFixed(1)}dB</li>`).join('')}</ul>`:'<p>כל הערוצים קרובים למיקס המקורי!</p>'}
+    <p class="desc">כדי שהמורה יקבל את הציון: לוחצים "שלח למורה", ובטופס שנפתח לוחצים "שליחה".</p>
+    <div class="row"><a class="sendT" href="${link}" target="_blank" rel="noopener">שלח למורה ←</a><button data-m="t">שמע את המיקס הנכון</button><button data-m="me">שמע את המיקס שלי</button><button data-m="ref">רפרנס</button><button data-m="again">אימון חדש</button><button data-m="menu">לתפריט</button></div></div></div>`;
+  $('mResult').hidden=false;mixUI();$('mResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+async function startMix(){
+  $('menuMsg').textContent='';$('menu').hidden=true;$('mixScreen').hidden=false;scrollTo(0,0);
+  $('mChip').textContent=`${EX.mix.name} · ${LVL().name}`;$('mResult').hidden=true;
+  if(MM&&mixNodes){ms=mixFresh();buildConsole();mixPlay();$('mixLoad').textContent='קודם מקשיבים לרפרנס. אחר כך לוחצים "המיקס שלי": כל הפיידרים למטה, ב־−∞, ובונים את המיקס מהתחלה, ערוץ אחרי ערוץ.';return}
+  $('console').innerHTML='';ms=null;
+  if(!(await loadMix()))return;buildMixGraph();ms=mixFresh();buildConsole();mixPlay();
+  $('mixLoad').textContent='קודם מקשיבים לרפרנס. אחר כך לוחצים "המיקס שלי": כל הפיידרים למטה, ב־−∞, ובונים את המיקס מהתחלה, ערוץ אחרי ערוץ.';
+}
+function mixToMenu(){mixStop();ms&&(ms.listenT=false);if(mixNodes)mixApply();$('mixScreen').hidden=true;$('menu').hidden=false;scrollTo(0,0)}
+{ // אירועי המיקסר
+  const con=$('console');let drag=null;
+  const setPos=(i,y,rect)=>{ms.pos[i]=Math.round(Math.max(0,Math.min(1000,(1-(y-rect.top)/rect.height)*1000)));mixUI()};
+  con.addEventListener('pointerdown',e=>{
+    if(!ms||ms.done)return;const st=e.target.closest('.strip[data-i]');if(!st)return;const i=+st.dataset.i;
+    const f=e.target.closest('.fdr'),k=e.target.closest('.knob');
+    if(f){e.preventDefault();f.setPointerCapture(e.pointerId);const r=f.getBoundingClientRect();
+      const capY=r.top+(1-ms.pos[i]/1000)*r.height;const grab=Math.abs(e.clientY-capY)<18?e.clientY-capY:0;
+      drag={type:'f',i,el:f,grab};if(!grab)setPos(i,e.clientY,r)}
+    else if(k&&k.dataset.k==='eq'){e.preventDefault();k.setPointerCapture(e.pointerId);const b=k.dataset.b;drag={type:'e',i,b,el:k,y:e.clientY,v:b==='mf'?mfT(ms.eq[i].mf):ms.eq[i][b]}}
+    else if(k&&LVL().pan){e.preventDefault();k.setPointerCapture(e.pointerId);drag={type:'k',i,el:k,y:e.clientY,v:ms.pan[i]}}
+  });
+  con.addEventListener('pointermove',e=>{if(!drag)return;
+    if(drag.type==='f')setPos(drag.i,e.clientY-drag.grab,drag.el.getBoundingClientRect());
+    else if(drag.type==='e'){if(drag.b==='mf')ms.eq[drag.i].mf=mfF(drag.v+(drag.y-e.clientY)/180);else ms.eq[drag.i][drag.b]=Math.max(-15,Math.min(15,Math.round(drag.v+(drag.y-e.clientY)/6)));mixUI()}
+    else{ms.pan[drag.i]=Math.max(-1,Math.min(1,drag.v+(drag.y-e.clientY)/120));mixUI()}});
+  const end=()=>{drag=null};con.addEventListener('pointerup',end);con.addEventListener('pointercancel',end);
+  con.addEventListener('dblclick',e=>{if(!ms||ms.done)return;const st=e.target.closest('.strip[data-i]');if(!st)return;const i=+st.dataset.i;
+    const kn=e.target.closest('.knob');
+    if(e.target.closest('.fdr'))ms.pos[i]=750;else if(kn&&kn.dataset.k==='eq')ms.eq[i][kn.dataset.b]=kn.dataset.b==='mf'?2500:0;else if(kn&&LVL().pan)ms.pan[i]=0;mixUI()});
+  con.addEventListener('keydown',e=>{if(!ms||ms.done)return;const st=e.target.closest('.strip[data-i]');if(!st)return;const i=+st.dataset.i,s=e.shiftKey?50:10;
+    if(e.target.closest('.fdr')){if(e.key==='ArrowUp'||e.key==='ArrowRight')ms.pos[i]=Math.min(1000,ms.pos[i]+s);else if(e.key==='ArrowDown'||e.key==='ArrowLeft')ms.pos[i]=Math.max(0,ms.pos[i]-s);else return;e.preventDefault();mixUI()}
+    else if(e.target.closest('.knob[data-b=mf]')){const t=mfT(ms.eq[i].mf);if(e.key==='ArrowRight'||e.key==='ArrowUp')ms.eq[i].mf=mfF(t+.03);else if(e.key==='ArrowLeft'||e.key==='ArrowDown')ms.eq[i].mf=mfF(t-.03);else return;e.preventDefault();mixUI()}
+    else if(e.target.closest('.knob[data-k=eq]')){const b=e.target.closest('.knob').dataset.b;if(e.key==='ArrowRight'||e.key==='ArrowUp')ms.eq[i][b]=Math.min(15,ms.eq[i][b]+1);else if(e.key==='ArrowLeft'||e.key==='ArrowDown')ms.eq[i][b]=Math.max(-15,ms.eq[i][b]-1);else return;e.preventDefault();mixUI()}
+    else if(e.target.closest('.knob')&&LVL().pan){if(e.key==='ArrowRight'||e.key==='ArrowUp')ms.pan[i]=Math.min(1,ms.pan[i]+.05);else if(e.key==='ArrowLeft'||e.key==='ArrowDown')ms.pan[i]=Math.max(-1,ms.pan[i]-.05);else return;e.preventDefault();mixUI()}});
+  con.addEventListener('click',e=>{if(!ms)return;const b=e.target.closest('button');if(!b)return;const i=+b.closest('.strip').dataset.i;
+    if(b.dataset.k==='mute')ms.mute[i]=!ms.mute[i];if(b.dataset.k==='solo')ms.solo[i]=!ms.solo[i];mixUI()});
+  $('mPlay').onclick=()=>{ensureCtx();if(!ms)return;if(ms.playing){mixStop();mixUI()}else mixPlay()};
+  $('mA').onclick=()=>{ms.mode='A';mixUI()};
+  $('mB').onclick=()=>{ms.mode='B';ms.listenT=false;mixUI()};
+  $('mVol').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value,ctx.currentTime,.02)};
+  $('mReset').onclick=()=>{if(!ms||ms.done)return;ms.pos=ms.pos.map(()=>0);ms.eq=ms.eq.map(eq0);ms.mute=ms.mute.map(()=>false);ms.solo=ms.solo.map(()=>false);if(LVL().pan)ms.pan=ms.pan.map(()=>0);mixUI()};
+  $('mCheck').onclick=()=>{if(ms&&!ms.done)mixCheck()};
+  $('mBack').onclick=mixToMenu;
+  $('mResult').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ms)return;const m=b.dataset.m;
+    if(m==='t'){ms.listenT=true;ms.mode='B'}if(m==='me'){ms.listenT=false;ms.mode='B'}if(m==='ref')ms.mode='A';
+    if(m==='again'){$('mResult').hidden=true;ms=mixFresh();buildConsole();if(!mixSrcs.length)mixPlay()}
+    if(m==='menu'){mixToMenu();return}
+    if(!ms.playing&&m!=='again')mixPlay();mixUI()});
+}
+
+/* ---------- תפריט ---------- */
+const mark=(id,b)=>document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle('on',x===b));
+function renderMenu(){
+  const E=EX[ex];
+  $('srcSeg').innerHTML=ex==='mix'?'<button class="on" disabled style="opacity:1">16 ערוצים מפורקים</button>':Object.entries(E.src).map(([k,v])=>`<button data-k="${k}" class="${k===kind?'on':''}">${v}</button>`).join('');
+  $('natSeg').hidden=!(kind==='nat'&&ex!=='mix');
+  $('natSeg').innerHTML=Object.entries(NAT).map(([k,v])=>`<button data-n="${k}" class="${k===natSel?'on':''}">${v.n}</button>`).join('');
+  $('fname').textContent=kind==='song'?'קטע של דקה מהשיר Naturally, המיקס המלא. בכל סבב מתנגן ממנו קטע אחר של 20 שניות.':kind==='nat'&&ex!=='mix'?'השיר Naturally מהקלטה מקצועית: בוחרים את המיקס המלא או חלק ממנו. לריוורב מתאימה במיוחד השירה הראשית, שהיא "יבשה".':ex==='mix'?E.hint:kind==='file'&&bufs.fileName?'נטען: '+bufs.fileName:E.hint;
+  $('lvInfo').textContent=LVL().info;$('mdInfo').textContent=ex==='gain'?MD[mode].ginfo:MD[mode].info;
+  document.querySelectorAll('.arts svg').forEach(v=>v.toggleAttribute('hidden',v.dataset.art!==({eq:'eq_',rev:'rv_',gain:'gn_',comp:'cp_',mix:'mx_'})[ex]));
+  $('mdCard').hidden=!hasMode();$('pmSeg').hidden=ex!=='eq';$('mdSeg').hidden=ex==='eq'&&practice;
+  document.querySelectorAll('#lvSeg button').forEach(b=>b.disabled=ex==='eq'&&practice);if(ex==='eq'&&practice)$('lvInfo').textContent='בתרגול חופשי יש תמיד 5 בנדים, בלי קשר לרמה.';
+  if(ex==='eq'&&practice)$('mdInfo').textContent='תרגול חופשי, בלי ציון: לוחצים על תדר ושומעים איך הוא נשמע, בהגברה או בהנחתה.';$('compNote').hidden=ex!=='comp';$('nameNum').textContent=hasMode()?4:3;
+  $('menuMsg').textContent='';
+}
+async function startGame(){
+  ensureCtx();
+  const nm=$('name').value.trim();
+  if(!nm){$('menuMsg').textContent='כתבו את השם שלכם לפני שמתחילים, כדי שהמורה יראה את הציון.';$('name').focus();return}
+  try{localStorage.setItem('eargym-name',nm)}catch(e){}
+  if(ex==='mix'){startMix();return}
+  if(kind==='file'&&!bufs.file){$('menuMsg').textContent='קודם בוחרים קובץ בכפתור "'+EX[ex].src.file.replace('…','')+'".';return}
+  $('menuMsg').textContent=kind==='nat'||kind==='song'?'טוען את השיר…':'מכין את הצליל…';
+  buf=await getBuf();$('menuMsg').textContent='';
+  st=fresh();st.practice=ex==='eq'&&practice;if(ex!=='comp')buildBars();renderHist();
+  st.practice=ex==='eq'&&practice;
+  $('chip').textContent=[EX[ex].name,st.practice?'תרגול חופשי':null,st.practice?'5 בנדים':LVL().name,hasMode()&&!st.practice?MD[mode].name:null,EX[ex].src[kind].replace('…','')+(kind==='nat'?' – '+NAT[natSel].n:'')].filter(Boolean).join(' · ');
+  $('menu').hidden=true;$('game').hidden=false;scrollTo(0,0);
+  newRound();
+}
+function toMenu(){stopSrc();if(ctx)applyFx();st=fresh();$('result').hidden=true;$('game').hidden=true;$('menu').hidden=false;scrollTo(0,0)}
+
+$('exSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.e===ex)return;ex=b.dataset.e;mark('exSeg',b);kind=Object.keys(EX[ex].src)[0]||'mix';renderMenu()};
+$('srcSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='file'){$('file').click();return}kind=b.dataset.k;renderMenu()};
+$('natSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;natSel=b.dataset.n;renderMenu()};
+$('lvSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;level=+b.dataset.l;mark('lvSeg',b);renderMenu()};
+$('pmSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;practice=b.dataset.p==='1';mark('pmSeg',b);renderMenu()};
+$('mdSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;mark('mdSeg',b);renderMenu()};
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;ensureCtx();$('fname').textContent='טוען…';
+  try{const ab=await f.arrayBuffer();bufs.file=await new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));bufs.fileName=f.name;kind='file';renderMenu()}
+  catch(err){$('fname').textContent='לא הצלחתי לקרוא את הקובץ. נסו MP3 או WAV אחר.'}
+  e.target.value='';
+};
+$('go').onclick=startGame;
+
+
+/* ---------- משחק ---------- */
+$('back').onclick=toMenu;
+$('bA').onclick=()=>setMode('A');
+$('bB').onclick=()=>setMode('B');
+$('bC').onclick=()=>setMode('C');
+$('playBtn').onclick=()=>{ensureCtx();if(st.playing){stopSrc();ui()}else play()};
+$('act').onclick=()=>{
+  if(st.done){st=fresh();renderHist();$('result').hidden=true;newRound()}
+  else if(st.answered){st.round>=TOT()?summary():newRound()}
+  else check();
+};
+$('vol').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value,ctx.currentTime,.02)};
+$('dirWrap').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(st.practice){st.dir=st.gdir=+b.dataset.d;applyFx();ui();return}if(st.round>0&&!st.answered){st.gdir=+b.dataset.d;ui()}};
+const eqEl=$('eq');let drag=false;
+let pIdx=-1;
+const pgSet=(e,i)=>{const t=eqEl.querySelectorAll('.trk')[i].getBoundingClientRect(),g=Math.round(Math.max(-15,Math.min(15,(0.5-(e.clientY-t.top)/t.height)*2*15/.96)));
+  if(st.pg[i]!==g){st.pg[i]=g;if(st.mode!=='B')st.mode='B';if(!st.playing)play();applyFx();ui();say(pickD(DESC,BANDS()[i]))}};
+const pick=e=>{const r=eqEl.getBoundingClientRect(),B=BANDS(),i=Math.min(Math.max(Math.floor((e.clientX-r.left)/r.width*B.length),0),B.length-1);
+  if(st.practice&&st.pg){if(pIdx<0)pIdx=i;pgSet(e,pIdx);return}setGuess(B[i])};
+eqEl.addEventListener('pointerdown',e=>{drag=true;pIdx=-1;if(st.practice)e.preventDefault();pick(e)});
+eqEl.addEventListener('dblclick',e=>{if(!st.practice||!st.pg)return;const r=eqEl.getBoundingClientRect(),n=BANDS().length,i=Math.min(Math.max(Math.floor((e.clientX-r.left)/r.width*n),0),n-1);st.pg[i]=0;applyFx();ui()});
+$('peqReset').onclick=()=>{if(st.pg){st.pg=st.pg.map(()=>0);applyFx();ui()}};
+eqEl.addEventListener('pointermove',e=>{if(drag)pick(e)});
+addEventListener('pointerup',()=>{drag=false;pIdx=-1});
+$('result').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ls&&ex==='comp'){if(!st.playing)play();setMode({t:'B',g:'C',a:'A'}[b.dataset.ls]);return}
+  if(b.dataset.ls){if(!st.playing)play();if(b.dataset.ls==='a'){setMode('A');return}st.listen=b.dataset.ls;setMode('B');return}
+  const x=b.dataset.x;
+  if(x==='again'){st=fresh();renderHist();$('result').hidden=true;newRound()}
+  if(x==='menu')toMenu();
+  if(x==='copy'){
+    const nm=$('name').value.trim()||'ללא שם';
+    const txt=`חדר כושר לאוזניים – ${EX[ex].name}\nתלמיד: ${nm}\nרמה: ${LVL().name}${hasMode()?' · '+MD[mode].name:''}\nממוצע: ${Math.round(st.score/Math.max(st.hist.length,1))} (סה"כ ${st.score})\n`+roundLines().join('\n');
+    navigator.clipboard.writeText(txt).then(()=>{$('copied').textContent='הועתק. אפשר להדביק בוואטסאפ או במייל.'}).catch(()=>{$('copied').textContent='ההעתקה נחסמה בדפדפן הזה.'});
+  }
+};
+function roundLines(){return st.hist.map((h,i)=>ex==='comp'?`${i+1}. סף ${h.m.thr}/${h.t.thr} | יחס ${h.m.ratio}/${h.t.ratio}${LVL().ar?` | Attack ${h.m.att}/${h.t.att} | Release ${h.m.rel}/${h.t.rel}`:''} | עוצמה ${h.dL.toFixed(1)}dB | ${h.p} נק'`:`${i+1}. תשובה ${unit(h.t)} | ניחוש ${unit(h.g)} | ${h.p} נק'`)}
+renderMenu();
+}
+</script>
+<a href="../" id="homeBtn" aria-label="חזרה למסך הבית" style="position:fixed;z-index:2147483000;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;background:#12151dE6;color:#f5b335;font:700 15px Rubik,system-ui,sans-serif;text-decoration:none;border:1px solid #f5b33566;box-shadow:0 6px 18px #0007;direction:rtl">⌂ בית</a>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});</script>
+</body>
+</html>
