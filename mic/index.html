@@ -29,7 +29,6 @@ h1{font-size:clamp(26px,5vw,38px);margin:4px 0 2px;font-weight:800}
 .btn{background:var(--panel);border:1px solid var(--edge);color:var(--ink);border-radius:10px;padding:9px 14px;font:500 15px Rubik,sans-serif;cursor:pointer;min-height:44px}
 .btn.on{background:var(--green);color:#052e12;border-color:var(--green)}
 .row label{color:var(--mute);font-size:15px}
-input[type=range]{flex:1;min-width:120px;accent-color:var(--amber)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--panel);border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px Rubik,sans-serif;cursor:pointer;min-height:40px}
 .chip.sel{background:var(--amber);color:#1a1300;border-color:var(--amber)}
@@ -38,6 +37,9 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--amber)}
 .card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:60px}
 .card b{color:var(--amber)}
 .score{font-weight:700;color:var(--green)}
+.seg{display:flex;flex:1;min-width:220px;background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:3px;gap:3px}
+.segb{flex:1;background:transparent;border:0;color:var(--mute);border-radius:8px;font:500 15px Rubik,sans-serif;min-height:40px;cursor:pointer}
+.segb.on{background:var(--amber);color:#1a1300}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -56,8 +58,9 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--amber)}
 
   <div class="row">
     <button class="btn" id="play">▶ הפעל צליל</button>
-    <label for="ex">פירוק</label>
-    <input id="ex" type="range" min="0" max="100" value="0">
+    <div class="seg" role="group" aria-label="פירוק">
+      <button class="segb on" data-x="0">מורכב</button><button class="segb" data-x="0.5">חצי</button><button class="segb" data-x="1">מפורק</button>
+    </div>
   </div>
 
   <section id="explore">
@@ -76,51 +79,78 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--amber)}
 const stage=document.getElementById('stage');
 let W=stage.clientWidth,H=stage.clientHeight;
 const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(35,W/H,0.1,100);let dist=13.5;cam.position.set(0,0,dist);
+const cam=new THREE.PerspectiveCamera(32,W/H,0.1,100);let dist=10.5;cam.position.set(0,0,dist);
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H);stage.prepend(R.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x555555,0.85));
-const d1=new THREE.DirectionalLight(0xffffff,0.8);d1.position.set(4,6,8);scene.add(d1);
-const d2=new THREE.DirectionalLight(0xffffff,0.35);d2.position.set(-6,-3,-4);scene.add(d2);
-const pivot=new THREE.Group();scene.add(pivot);pivot.rotation.set(0.18,-0.65,0);
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H);R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;stage.prepend(R.domElement);
+/* studio reflections */
+const envS=new THREE.Scene();
+envS.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({color:0x2a2f3a,side:THREE.BackSide})));
+[[0,8,6,14,5],[-9,2,0,5,10],[9,3,-4,4,8],[0,-6,8,12,2]].forEach(([x,y,z,w,h],i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:i==3?0x5a6070:0xffffff,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);envS.add(m)});
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(envS,0.03).texture;
+scene.add(new THREE.HemisphereLight(0xffffff,0x3a3f4a,0.35));
+const d1=new THREE.DirectionalLight(0xffffff,0.9);d1.position.set(3,6,8);scene.add(d1);
+const d2=new THREE.DirectionalLight(0x9fb4ff,0.35);d2.position.set(-6,2,-5);scene.add(d2);
+const pivot=new THREE.Group();scene.add(pivot);pivot.rotation.set(0.12,-Math.PI/4+0.45,0);
 const inner=new THREE.Group();pivot.add(inner);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-function mat(c,m,r,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m??0.2,roughness:r??0.6,side:THREE.DoubleSide,transparent:true},o||{}))}
+const PS=Math.PI/2,PL=Math.PI*1.5;
+function mat(c,m,r,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r,side:THREE.DoubleSide,transparent:true},o||{}))}
+const CHROME=()=>mat(0xd6dadf,1,0.14),SATIN=()=>mat(0x9aa0a8,1,0.32),GOLD=()=>mat(0xe0b54e,1,0.22),BRASS=()=>mat(0xb88a3e,1,0.35),PAINT=()=>mat(0x24262b,0.55,0.42),RUBBER=()=>mat(0x15161a,0,0.85);
+function lathe(pts,m,seg){return new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg||96,PS,PL),m)}
 function mesh(g,m,pos,rot){const x=new THREE.Mesh(g,m);if(pos)x.position.set(...pos);if(rot)x.rotation.set(...rot);return x}
-function rod(a,b,c,r){const A=V(...a),B=V(...b),D=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r||0.04,r||0.04,D.length(),12),mat(c,0.6,0.4));m.position.copy(A.clone().add(B).multiplyScalar(0.5));m.quaternion.setFromUnitVectors(V(0,1,0),D.normalize());return m}
+function rod(a,b,m,r){const A=V(...a),B=V(...b),D=B.clone().sub(A);const x=new THREE.Mesh(new THREE.CylinderGeometry(r,r,D.length(),16),m);x.position.copy(A.clone().add(B).multiplyScalar(0.5));x.quaternion.setFromUnitVectors(V(0,1,0),D.normalize());return x}
+function meshTex(rep,line){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,32,32);g.strokeStyle='#fff';g.lineWidth=line;g.beginPath();g.moveTo(16,0);g.lineTo(16,32);g.moveTo(0,16);g.lineTo(32,16);g.stroke();const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=R.capabilities.getMaxAnisotropy();return t}
 const parts=[];
 function part(name,en,desc,off,vib,base,meshes){const g=new THREE.Group();meshes.forEach(m=>g.add(m));inner.add(g);parts.push({name,en,desc,off:V(...off),vib,base,g,meshes});}
-const CY=1.45;
-const grille=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),mat(0xc3c7cd,0.8,0.3,{wireframe:true}));grille.scale.set(0.85,0.98,0.52);grille.position.y=CY;
-const collar=mesh(new THREE.CylinderGeometry(0.8,0.8,0.12,40,1,true),mat(0x9aa0a6,0.7,0.35),[0,0.62,0]);collar.scale.z=0.55;
-part('רשת','headbasket','רשת מתכת כפולה שמגינה על הקפסולה מפני מכות, רוח ונשיפות, ונותנת לצליל לעבור בחופשיות.',[0,1.7,0],null,0.9,[grille,collar]);
-const disc=(z,c,t)=>mesh(new THREE.CylinderGeometry(0.5,0.5,t,48),mat(c,0.45,0.35),[0,CY,z],[Math.PI/2,0,0]);
-part('דיאפרגמה קדמית','front diaphragm','יריעת פלסטיק דקיקה מצופה זהב, עבה רק כמה מיקרונים. גלי הקול מזיזים אותה, וכך משתנה המרחק שלה מהלוח האחורי.',[0,0.85,1.5],{z:1},1,[disc(0.11,0xe8c35a,0.012)]);
-const holes=[];for(let i=0;i<12;i++){const a=i/12*Math.PI*2;holes.push(mesh(new THREE.CylinderGeometry(0.04,0.04,0.125,10),mat(0x3a2a10,0.3,0.8),[0.3*Math.cos(a),CY+0.3*Math.sin(a),0],[Math.PI/2,0,0]))}
-holes.push(mesh(new THREE.CylinderGeometry(0.05,0.05,0.125,10),mat(0x3a2a10,0.3,0.8),[0,CY,0],[Math.PI/2,0,0]));
-part('לוח אחורי','backplate','לוח פליז מחורר וקבוע באמצע הקפסולה. יחד עם הדיאפרגמה הוא יוצר קבל. מתח פאנטום של 48V טוען אותו, וכשהמרחק משתנה משתנה גם המתח, וזה האות.',[0,0.85,0],null,1,[disc(0,0xb5893a,0.12),mesh(new THREE.TorusGeometry(0.52,0.035,10,48),mat(0x8a6a30,0.8,0.3),[0,CY,0]),...holes]);
-part('דיאפרגמה אחורית','rear diaphragm','ב-C414 הקפסולה כפולה: דיאפרגמה מכל צד. שילוב האותות של שתיהן יוצר את תבניות הקליטה: כדורית, לב, שמינייה ועוד.',[0,0.85,-1.5],{z:0.6},1,[disc(-0.11,0xe8c35a,0.012)]);
-const mc=0x8a8f96;
-part('תושבת קפסולה','capsule mount','מחזיקה את הקפסולה במקום ומבודדת אותה מרעידות שמגיעות דרך הגוף והסטנד.',[0,0.4,0],null,1,[rod([0,0.66,0],[0,0.86,0],mc,0.05),rod([-0.62,0.86,0],[0.62,0.86,0],mc),rod([-0.62,0.86,0],[-0.62,CY,0],mc),rod([0.62,0.86,0],[0.62,CY,0],mc),rod([-0.62,CY,0],[-0.52,CY,0],mc,0.03),rod([0.62,CY,0],[0.52,CY,0],mc,0.03),mesh(new THREE.TorusGeometry(0.09,0.035,10,24),mat(0x222222,0,0.9),[0,0.74,0],[Math.PI/2,0,0])]);
-const sh=new THREE.Shape(),bx=0.75,by0=-2.2,by1=0.58,rr=0.25;
-sh.moveTo(-bx+rr,by0);sh.lineTo(bx-rr,by0);sh.absarc(bx-rr,by0+rr,rr,-Math.PI/2,0);sh.lineTo(bx,by1-rr);sh.absarc(bx-rr,by1-rr,rr,0,Math.PI/2);sh.lineTo(-bx+rr,by1);sh.absarc(-bx+rr,by1-rr,rr,Math.PI/2,Math.PI);sh.lineTo(-bx,by0+rr);sh.absarc(-bx+rr,by0+rr,rr,Math.PI,Math.PI*1.5);
-const bg=new THREE.ExtrudeGeometry(sh,{depth:0.6,bevelEnabled:true,bevelSize:0.06,bevelThickness:0.06,bevelSegments:3,curveSegments:16});bg.translate(0,0,-0.3);
-part('גוף','body','מארז מתכת שמחזיק את כל החלקים, מגן על האלקטרוניקה ומסוכך אותה מפני רעשים חשמליים.',[0,0,0],null,0.28,[new THREE.Mesh(bg,mat(0x3a3d44,0.6,0.45))]);
-const pcb=[mesh(new THREE.BoxGeometry(1.1,2.0,0.04),mat(0x2f7d4a,0.1,0.7),[0,-0.95,0])];
-[[-0.25,-0.3],[0.25,-0.5],[-0.2,-1.0],[0.25,-1.3],[-0.25,-1.6]].forEach(([x,y],i)=>pcb.push(mesh(new THREE.BoxGeometry(0.28,0.18,0.1),mat(i%2?0x1d1d1d:0xb0b4ba,0.5,0.5),[x,y,0.07])));
-pcb.push(mesh(new THREE.CylinderGeometry(0.1,0.1,0.28,16),mat(0x2a4f9a,0.3,0.5),[0.25,-0.95,0.16],[Math.PI/2,0,0]));
-part('מגבר','preamp / impedance converter','האות מהקפסולה חלש מאוד ובעל עכבה גבוהה. המגבר הפנימי (ממיר עכבה עם טרנזיסטור FET) מחזק אותו ומכין אותו לעבור בכבל.',[2.1,0,0],null,1,pcb);
-const sw=[];[[0.43,1],[-0.43,-1]].forEach(([z,s])=>{sw.push(mesh(new THREE.BoxGeometry(0.26,0.14,0.05),mat(0x777b82,0.6,0.4),[0,0.18,z]));for(let i=0;i<5;i++)sw.push(mesh(new THREE.SphereGeometry(0.03,10,8),mat(i==2?0x4ade80:0x2c5a3a,0.1,0.4,{emissive:i==2?0x1c6b38:0x000000}),[-0.3+i*0.15,0.38,z]))});
-part('מתגים ונוריות','switches & LEDs','מלפנים: בורר של 9 תבניות קליטה. מאחור: פד (6-, 12- או 18- dB) למקורות חזקים, ומסנן קיצוץ נמוך (40, 80 או 160 Hz) נגד זמזום ורעשי במה. הנוריות מראות מה נבחר.',[0,0,0],null,1,sw);
-const xlr=[mesh(new THREE.CylinderGeometry(0.3,0.3,0.32,32,1,true),mat(0x9aa0a6,0.7,0.35),[0,-2.18,0]),mesh(new THREE.CylinderGeometry(0.28,0.28,0.04,32),mat(0x1d1d1d,0,0.9),[0,-2.1,0])];
-[[-0.1,0.06],[0.1,0.06],[0,-0.1]].forEach(([x,z])=>xlr.push(mesh(new THREE.CylinderGeometry(0.035,0.035,0.24,10),mat(0xe0b050,0.9,0.25),[x,-2.22,z])));
-part('מחבר XLR','XLR connector','שלושה פינים: 1 הארקה, 2 חם (+), 3 קר (−). דרכו יוצא האות, ודרכו גם מגיע מתח הפאנטום 48V מהמיקסר או מכרטיס הקול.',[0,-1.1,0],null,1,xlr);
-
-const waves=[0,1,2].map(i=>{const m=mesh(new THREE.TorusGeometry(0.7,0.018,8,48),mat(0xf5b335,0,0.5,{emissive:0x7a5200}),[0,CY,3]);inner.add(m);m.visible=false;return m});
+const CY=1.05;
+/* headbasket */
+const dome=[[0.64,0.14],[0.68,0.45],[0.7,0.85],[0.69,1.25],[0.62,1.6],[0.48,1.86],[0.27,2.02],[0,2.08]];
+const outer=lathe(dome,mat(0xc4c9cf,1,0.3,{alphaMap:meshTex([70,34],9),alphaTest:0.5}));
+const innerMesh=lathe(dome.map(([r,y])=>[r*0.95,y*0.985+0.005]),mat(0x7d838b,1,0.45,{alphaMap:meshTex([110,52],7),alphaTest:0.5}));
+const rib=mesh(new THREE.TorusGeometry(0.7,0.018,10,96,PL),CHROME(),[0,0.85,0],[Math.PI/2,0,PS]);
+part('רשת','headbasket','רשת מתכת כפולה שמגינה על הקפסולה מפני מכות, רוח ונשיפות, ונותנת לצליל לעבור בחופשיות.',[0,1.5,0],null,1,[outer,innerMesh,rib]);
+/* capsule */
+const disc=(z,m,t,r)=>mesh(new THREE.CylinderGeometry(r||0.42,r||0.42,t,64),m,[0,CY,z],[Math.PI/2,0,0]);
+part('דיאפרגמה קדמית','front diaphragm','יריעת פלסטיק דקיקה מצופה זהב, עבה רק כמה מיקרונים. גלי הקול מזיזים אותה, וכך משתנה המרחק שלה מהלוח האחורי.',[0,0.75,0.95],{z:1},1,[disc(0.075,GOLD(),0.008)]);
+const bp=[disc(0,BRASS(),0.11,0.4),mesh(new THREE.TorusGeometry(0.43,0.04,16,64),BRASS(),[0,CY,0.06]),mesh(new THREE.TorusGeometry(0.43,0.04,16,64),BRASS(),[0,CY,-0.06])];
+const holeM=mat(0x1a140a,0.2,0.9);
+for(let ring=0;ring<3;ring++){const n=[1,8,14][ring],rr=[0,0.16,0.3][ring];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;bp.push(mesh(new THREE.CylinderGeometry(0.028,0.028,0.112,12),holeM,[rr*Math.cos(a),CY+rr*Math.sin(a),0],[Math.PI/2,0,0]))}}
+part('לוח אחורי','backplate','לוח פליז מחורר וקבוע באמצע הקפסולה. יחד עם הדיאפרגמה הוא יוצר קבל. מתח פאנטום של 48V טוען אותו, וכשהמרחק משתנה משתנה גם המתח, וזה האות.',[0,0.75,0],null,1,bp);
+part('דיאפרגמה אחורית','rear diaphragm','ב-C414 הקפסולה כפולה: דיאפרגמה מכל צד. שילוב האותות של שתיהן יוצר את תבניות הקליטה: כדורית, לב, שמינייה ועוד.',[0,0.75,-0.95],{z:0.6},1,[disc(-0.075,GOLD(),0.008)]);
+/* shock mount */
+const sm=[mesh(new THREE.TorusGeometry(0.56,0.022,12,96),SATIN(),[0,CY,0]),rod([-0.56,0.16,0],[-0.56,CY,0],SATIN(),0.025),rod([0.56,0.16,0],[0.56,CY,0],SATIN(),0.025)];
+[0.25,0.75,1.25,1.75].forEach(k=>{const a=k*Math.PI;sm.push(rod([0.47*Math.cos(a),CY+0.47*Math.sin(a),0],[0.545*Math.cos(a),CY+0.545*Math.sin(a),0],RUBBER(),0.022))});
+part('תושבת קפסולה','capsule mount','טבעת על גומיות שמחזיקה את הקפסולה במקום ומבודדת אותה מרעידות שמגיעות דרך הגוף והסטנד.',[0,0.38,0],null,1,sm);
+/* body */
+const body=[lathe([[0.585,0.13],[0.625,0.13],[0.6,-1.5],[0.565,-2.92],[0.525,-2.92],[0.56,-1.5],[0.585,0.13]],PAINT()),lathe([[0.6,0.0],[0.655,0.0],[0.66,0.07],[0.655,0.15],[0.6,0.15],[0.6,0.0]],CHROME()),lathe([[0.52,-2.86],[0.575,-2.86],[0.575,-3.0],[0.52,-3.0],[0.52,-2.86]],CHROME())];
+part('גוף','body','מארז מתכת שמחזיק את כל החלקים, מגן על האלקטרוניקה ומסוכך אותה מפני רעשים חשמליים.',[0,0,0],null,1,body);
+/* electronics */
+const pcbG=new THREE.Group();pcbG.rotation.y=Math.PI/4;
+pcbG.add(mesh(new THREE.BoxGeometry(0.62,2.3,0.03),mat(0x163d2b,0.2,0.55),[0,-1.5,0]));
+const dark=mat(0x151515,0.3,0.5),tan=mat(0xc9b48a,0.1,0.6),blue=mat(0x2c4c8c,0.3,0.4),steel=mat(0xb8bcc2,1,0.3);
+[[-0.14,-0.6,0.18,0.12,dark],[0.12,-0.85,0.1,0.06,tan],[0.12,-0.98,0.1,0.06,tan],[-0.15,-1.25,0.2,0.2,dark],[0.13,-1.5,0.08,0.05,tan],[-0.12,-1.95,0.16,0.1,dark],[0.13,-2.3,0.1,0.06,tan]].forEach(([x,y,w,h,m])=>pcbG.add(mesh(new THREE.BoxGeometry(w,h,0.05),m,[x,y,0.04])));
+pcbG.add(mesh(new THREE.CylinderGeometry(0.06,0.06,0.07,20),dark,[0.12,-0.45,0.05],[Math.PI/2,0,0]));
+[[0.14,-1.75],[-0.1,-2.25]].forEach(([x,y])=>{pcbG.add(mesh(new THREE.CylinderGeometry(0.07,0.07,0.22,20),blue,[x,y,0.13],[Math.PI/2,0,0]));pcbG.add(mesh(new THREE.CylinderGeometry(0.071,0.071,0.02,20),steel,[x,y,0.24],[Math.PI/2,0,0]))});
+part('מגבר','preamp / impedance converter','האות מהקפסולה חלש מאוד ובעל עכבה גבוהה. המגבר הפנימי (ממיר עכבה עם טרנזיסטור FET) מחזק אותו ומכין אותו לעבור בכבל.',[1.25,0,1.25],null,1,[pcbG]);
+/* switches */
+const swM=[];function panel(phi){const g=new THREE.Group();g.rotation.y=phi;const r=0.612;
+ g.add(mesh(new THREE.BoxGeometry(0.2,0.62,0.02),mat(0x111215,0.4,0.5),[0,-0.55,r]));
+ g.add(mesh(new THREE.BoxGeometry(0.1,0.07,0.03),SATIN(),[0,-0.32,r+0.012]));
+ for(let i=0;i<5;i++)g.add(mesh(new THREE.SphereGeometry(0.017,12,8),mat(i==1?0x5dff8f:0x2a3a30,0.1,0.3,{emissive:i==1?0x22aa55:0x000000}),[0,-0.45-i*0.09,r+0.012]));
+ return g}
+const pf=panel(-Math.PI/5),pr=panel(Math.PI);
+part('מתגים ונוריות','switches & LEDs','מלפנים: בורר של 9 תבניות קליטה. מאחור: פד (6-, 12- או 18- dB) למקורות חזקים, ומסנן קיצוץ נמוך (40, 80 או 160 Hz) נגד זמזום ורעשי במה. הנוריות מראות מה נבחר.',[0,0,0],null,1,[pf,pr]);
+/* XLR */
+const xl=[lathe([[0,-2.78],[0.42,-2.78],[0.42,-2.95],[0,-2.95]],RUBBER())];
+[[-0.12,0.07],[0.12,0.07],[0,-0.12]].forEach(([x,z])=>xl.push(mesh(new THREE.CylinderGeometry(0.03,0.03,0.22,16),GOLD(),[x,-3.0,z])));
+part('מחבר XLR','XLR connector','שלושה פינים: 1 הארקה, 2 חם (+), 3 קר (−). דרכו יוצא האות, ודרכו גם מגיע מתח הפאנטום 48V מהמיקסר או מכרטיס הקול.',[0,-0.85,0],null,1,xl);
+/* groups have no material: collect leaf meshes for painting */
+parts.forEach(p=>{const leaves=[];p.g.traverse(o=>{if(o.isMesh){o.userData.em=o.material.emissive.getHex();leaves.push(o)}});p.meshes=leaves});
+/* sound waves */
+const waves=[0,1,2,3].map(()=>{const m=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.006,6,96),new THREE.MeshBasicMaterial({color:0xcfe0ff,transparent:true,opacity:0}));inner.add(m);m.visible=false;return m});
 
 let sel=null;
-function paint(){parts.forEach(p=>p.meshes.forEach(m=>{const o=sel?(sel===p?Math.max(p.base,0.9):0.08):p.base;m.material.opacity=o;m.material.depthWrite=o>0.5;if(!(m.material.emissive&&m.material.emissive.getHex()&&!sel))m.material.emissive&&m.material.emissive.setHex(sel===p?0x332200:(m.userData.em||0))}))}
-parts.forEach(p=>p.meshes.forEach(m=>m.userData.em=m.material.emissive?m.material.emissive.getHex():0));
+function paint(){parts.forEach(p=>p.meshes.forEach(m=>{const o=sel?(sel===p?1:0.07):1;m.material.opacity=o;m.material.depthWrite=o>0.5;m.material.emissive.setHex(sel===p?0x2a1c00:m.userData.em)}))}
 const chips=document.getElementById('chips'),info=document.getElementById('info');
 const DEF='לוחצים על שם של חלק כדי להדגיש אותו ולקרוא מה התפקיד שלו.';
 parts.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p.name;b.onclick=()=>{sel=sel===p?null:p;[...chips.children].forEach(c=>c.classList.toggle('sel',c===b&&!!sel));info.innerHTML=sel?'<b>'+p.name+'</b> ('+p.en+'): '+p.desc:DEF;paint()};chips.appendChild(b)});
@@ -141,7 +171,7 @@ function mode(q){tE.setAttribute('aria-selected',!q);tQ.setAttribute('aria-selec
 tE.onclick=()=>mode(false);tQ.onclick=()=>mode(true);
 paint();
 
-let ex=0,playing=false;document.getElementById('ex').oninput=e=>ex=e.target.value/100;
+let ex=0,exT=0,playing=false;document.querySelectorAll('.segb').forEach(b=>b.onclick=()=>{exT=+b.dataset.x;document.querySelectorAll('.segb').forEach(x=>x.classList.toggle('on',x===b))});
 const pb=document.getElementById('play');pb.onclick=()=>{playing=!playing;pb.textContent=playing?'■ עצור':'▶ הפעל צליל';pb.classList.toggle('on',playing);waves.forEach(w=>w.visible=playing)};
 const pts=new Map();let pinch0=0;
 stage.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing';if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
@@ -151,15 +181,15 @@ stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)retu
  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){zoom(pinch0/d)}pinch0=d}});
 function up(e){pts.delete(e.pointerId);pinch0=0;stage.style.cursor='grab'}
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-function zoom(f){dist=Math.max(6,Math.min(22,dist*f));cam.position.z=dist}
+function zoom(f){dist=Math.max(5,Math.min(22,dist*f))}
 stage.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.08:0.93)},{passive:false});
 addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;cam.aspect=W/H;cam.updateProjectionMatrix();R.setSize(W,H)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function loop(t){const v=playing&&!reduce?Math.sin(t*0.03)*0.035:0;
+function loop(t){ex+=(exT-ex)*0.08;const v=playing&&!reduce?Math.sin(t*0.03)*0.03:0;
  parts.forEach(p=>{p.g.position.copy(p.off).multiplyScalar(ex);if(p.vib)p.g.position.z+=v*p.vib.z});
- inner.position.y=0.35-ex*0.75;
- waves.forEach((w,i)=>{const k=((t/1400)+i/3)%1;w.position.z=3.2-k*2.6+ex*1.5;w.material.opacity=playing?Math.sin(k*Math.PI)*0.9:0});
- R.render(scene,cam);requestAnimationFrame(loop)}
+ inner.position.y=0.55-ex*0.45;
+ waves.forEach((w,i)=>{const k=((t/1600)+i/4)%1;w.position.set(0,CY+0.75*ex,3.4-k*2.7+ex*0.95);w.scale.setScalar(1.15-k*0.35);w.material.opacity=playing?Math.sin(k*Math.PI)*0.45:0});
+ cam.position.z=dist*(1+ex*0.45*Math.max(1,1.2/cam.aspect));R.render(scene,cam);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>
 </body>

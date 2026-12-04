@@ -1,5 +1,5 @@
 // אולפן הכיתה – service worker (עבודה בלי אינטרנט)
-const CACHE = 'studio-mic-1';
+const CACHE = 'studio-mic-2';
 const FILES = [
  "./",
  "ear/",
