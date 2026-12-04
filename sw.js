@@ -1,5 +1,5 @@
 // אולפן הכיתה – service worker (עבודה בלי אינטרנט)
-const CACHE = 'studio-d2faffbcf2';
+const CACHE = 'studio-speaker-1';
 const FILES = [
  "./",
  "ear/",
@@ -37,7 +37,10 @@ const FILES = [
  "sim/sounds/guitar.mp3",
  "sim/sounds/keys.mp3",
  "sim/sounds/pc.mp3",
- "sim/sounds/voice.mp3"
+ "sim/sounds/voice.mp3",
+ "speaker/",
+ "speaker/index.html",
+ "speaker/three.min.js"
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
