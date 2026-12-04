@@ -1,5 +1,5 @@
 // אולפן הכיתה – service worker (עבודה בלי אינטרנט)
-const CACHE = 'studio-speaker-1';
+const CACHE = 'studio-mic-1';
 const FILES = [
  "./",
  "ear/",
@@ -39,6 +39,8 @@ const FILES = [
  "sim/sounds/pc.mp3",
  "sim/sounds/voice.mp3",
  "speaker/",
+ "mic/",
+ "mic/index.html",
  "speaker/index.html",
  "speaker/three.min.js"
 ];

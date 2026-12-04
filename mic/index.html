@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מיקרופון קונדנסר AKG C414 | אולפן הכיתה</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#12151d">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12151d;--panel:#1b202c;--edge:#2a3142;--ink:#eef1f6;--mute:#9aa3b5;--amber:#f5b335;--green:#4ade80;--red:#f87171}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.band{max-width:1000px;margin:auto;padding:16px max(4vw,12px) 32px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back{color:var(--amber);text-decoration:none;font-weight:700;padding:8px 0}
+h1{font-size:clamp(26px,5vw,38px);margin:4px 0 2px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:8px 0 12px}
+.tab{flex:1;background:var(--panel);border:1px solid var(--edge);color:var(--ink);border-radius:10px;padding:10px;font:700 16px Rubik,sans-serif;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--amber);color:#1a1300;border-color:var(--amber)}
+#stage{position:relative;width:100%;height:min(62vh,460px);background:radial-gradient(circle at 50% 45%,#232a3a,#12151d 70%);border:1px solid var(--edge);border-radius:16px;cursor:grab;touch-action:none;overflow:hidden}
+#stage canvas{display:block}
+.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
+.row{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.btn{background:var(--panel);border:1px solid var(--edge);color:var(--ink);border-radius:10px;padding:9px 14px;font:500 15px Rubik,sans-serif;cursor:pointer;min-height:44px}
+.btn.on{background:var(--green);color:#052e12;border-color:var(--green)}
+.row label{color:var(--mute);font-size:15px}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--edge);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px Rubik,sans-serif;cursor:pointer;min-height:40px}
+.chip.sel{background:var(--amber);color:#1a1300;border-color:var(--amber)}
+.chip.ok{background:var(--green);color:#052e12;border-color:var(--green)}
+.chip.bad{background:var(--red);color:#3b0a0a;border-color:var(--red)}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:60px}
+.card b{color:var(--amber)}
+.score{font-weight:700;color:var(--green)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="band">
+  <div class="top"><a class="back" href="../">→ חזרה לאולפן</a></div>
+  <h1>מיקרופון קונדנסר AKG C414</h1>
+  <p class="lead">מיקרופון קונדנסר עם דיאפרגמה גדולה וקפסולה כפולה, במודל סכמטי בתלת־ממד. מסובבים, מפרקים לחלקים ומפעילים צליל כדי לראות את הדיאפרגמות רועדות.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tExplore" aria-selected="true">חקירה</button>
+    <button class="tab" role="tab" id="tQuiz" aria-selected="false">מי אני?</button>
+  </div>
+
+  <div id="stage" aria-label="מודל תלת־ממדי של מיקרופון קונדנסר"><div class="hint">גוררים כדי לסובב · גלגלת או צביטה לזום</div></div>
+
+  <div class="row">
+    <button class="btn" id="play">▶ הפעל צליל</button>
+    <label for="ex">פירוק</label>
+    <input id="ex" type="range" min="0" max="100" value="0">
+  </div>
+
+  <section id="explore">
+    <div class="chips" id="chips"></div>
+    <div class="card" id="info">לוחצים על שם של חלק כדי להדגיש אותו ולקרוא מה התפקיד שלו.</div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="card" id="qText">איזה חלק מודגש עכשיו?</div>
+    <div class="chips" id="qChips" style="margin-top:12px"></div>
+    <div class="row"><button class="btn" id="qNext">שאלה הבאה</button><span class="score" id="qScore"></span></div>
+  </section>
+</main>
+<script src="../speaker/three.min.js"></script>
+<script>
+const stage=document.getElementById('stage');
+let W=stage.clientWidth,H=stage.clientHeight;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,W/H,0.1,100);let dist=13.5;cam.position.set(0,0,dist);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H);stage.prepend(R.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x555555,0.85));
+const d1=new THREE.DirectionalLight(0xffffff,0.8);d1.position.set(4,6,8);scene.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,0.35);d2.position.set(-6,-3,-4);scene.add(d2);
+const pivot=new THREE.Group();scene.add(pivot);pivot.rotation.set(0.18,-0.65,0);
+const inner=new THREE.Group();pivot.add(inner);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function mat(c,m,r,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m??0.2,roughness:r??0.6,side:THREE.DoubleSide,transparent:true},o||{}))}
+function mesh(g,m,pos,rot){const x=new THREE.Mesh(g,m);if(pos)x.position.set(...pos);if(rot)x.rotation.set(...rot);return x}
+function rod(a,b,c,r){const A=V(...a),B=V(...b),D=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r||0.04,r||0.04,D.length(),12),mat(c,0.6,0.4));m.position.copy(A.clone().add(B).multiplyScalar(0.5));m.quaternion.setFromUnitVectors(V(0,1,0),D.normalize());return m}
+const parts=[];
+function part(name,en,desc,off,vib,base,meshes){const g=new THREE.Group();meshes.forEach(m=>g.add(m));inner.add(g);parts.push({name,en,desc,off:V(...off),vib,base,g,meshes});}
+const CY=1.45;
+const grille=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),mat(0xc3c7cd,0.8,0.3,{wireframe:true}));grille.scale.set(0.85,0.98,0.52);grille.position.y=CY;
+const collar=mesh(new THREE.CylinderGeometry(0.8,0.8,0.12,40,1,true),mat(0x9aa0a6,0.7,0.35),[0,0.62,0]);collar.scale.z=0.55;
+part('רשת','headbasket','רשת מתכת כפולה שמגינה על הקפסולה מפני מכות, רוח ונשיפות, ונותנת לצליל לעבור בחופשיות.',[0,1.7,0],null,0.9,[grille,collar]);
+const disc=(z,c,t)=>mesh(new THREE.CylinderGeometry(0.5,0.5,t,48),mat(c,0.45,0.35),[0,CY,z],[Math.PI/2,0,0]);
+part('דיאפרגמה קדמית','front diaphragm','יריעת פלסטיק דקיקה מצופה זהב, עבה רק כמה מיקרונים. גלי הקול מזיזים אותה, וכך משתנה המרחק שלה מהלוח האחורי.',[0,0.85,1.5],{z:1},1,[disc(0.11,0xe8c35a,0.012)]);
+const holes=[];for(let i=0;i<12;i++){const a=i/12*Math.PI*2;holes.push(mesh(new THREE.CylinderGeometry(0.04,0.04,0.125,10),mat(0x3a2a10,0.3,0.8),[0.3*Math.cos(a),CY+0.3*Math.sin(a),0],[Math.PI/2,0,0]))}
+holes.push(mesh(new THREE.CylinderGeometry(0.05,0.05,0.125,10),mat(0x3a2a10,0.3,0.8),[0,CY,0],[Math.PI/2,0,0]));
+part('לוח אחורי','backplate','לוח פליז מחורר וקבוע באמצע הקפסולה. יחד עם הדיאפרגמה הוא יוצר קבל. מתח פאנטום של 48V טוען אותו, וכשהמרחק משתנה משתנה גם המתח, וזה האות.',[0,0.85,0],null,1,[disc(0,0xb5893a,0.12),mesh(new THREE.TorusGeometry(0.52,0.035,10,48),mat(0x8a6a30,0.8,0.3),[0,CY,0]),...holes]);
+part('דיאפרגמה אחורית','rear diaphragm','ב-C414 הקפסולה כפולה: דיאפרגמה מכל צד. שילוב האותות של שתיהן יוצר את תבניות הקליטה: כדורית, לב, שמינייה ועוד.',[0,0.85,-1.5],{z:0.6},1,[disc(-0.11,0xe8c35a,0.012)]);
+const mc=0x8a8f96;
+part('תושבת קפסולה','capsule mount','מחזיקה את הקפסולה במקום ומבודדת אותה מרעידות שמגיעות דרך הגוף והסטנד.',[0,0.4,0],null,1,[rod([0,0.66,0],[0,0.86,0],mc,0.05),rod([-0.62,0.86,0],[0.62,0.86,0],mc),rod([-0.62,0.86,0],[-0.62,CY,0],mc),rod([0.62,0.86,0],[0.62,CY,0],mc),rod([-0.62,CY,0],[-0.52,CY,0],mc,0.03),rod([0.62,CY,0],[0.52,CY,0],mc,0.03),mesh(new THREE.TorusGeometry(0.09,0.035,10,24),mat(0x222222,0,0.9),[0,0.74,0],[Math.PI/2,0,0])]);
+const sh=new THREE.Shape(),bx=0.75,by0=-2.2,by1=0.58,rr=0.25;
+sh.moveTo(-bx+rr,by0);sh.lineTo(bx-rr,by0);sh.absarc(bx-rr,by0+rr,rr,-Math.PI/2,0);sh.lineTo(bx,by1-rr);sh.absarc(bx-rr,by1-rr,rr,0,Math.PI/2);sh.lineTo(-bx+rr,by1);sh.absarc(-bx+rr,by1-rr,rr,Math.PI/2,Math.PI);sh.lineTo(-bx,by0+rr);sh.absarc(-bx+rr,by0+rr,rr,Math.PI,Math.PI*1.5);
+const bg=new THREE.ExtrudeGeometry(sh,{depth:0.6,bevelEnabled:true,bevelSize:0.06,bevelThickness:0.06,bevelSegments:3,curveSegments:16});bg.translate(0,0,-0.3);
+part('גוף','body','מארז מתכת שמחזיק את כל החלקים, מגן על האלקטרוניקה ומסוכך אותה מפני רעשים חשמליים.',[0,0,0],null,0.28,[new THREE.Mesh(bg,mat(0x3a3d44,0.6,0.45))]);
+const pcb=[mesh(new THREE.BoxGeometry(1.1,2.0,0.04),mat(0x2f7d4a,0.1,0.7),[0,-0.95,0])];
+[[-0.25,-0.3],[0.25,-0.5],[-0.2,-1.0],[0.25,-1.3],[-0.25,-1.6]].forEach(([x,y],i)=>pcb.push(mesh(new THREE.BoxGeometry(0.28,0.18,0.1),mat(i%2?0x1d1d1d:0xb0b4ba,0.5,0.5),[x,y,0.07])));
+pcb.push(mesh(new THREE.CylinderGeometry(0.1,0.1,0.28,16),mat(0x2a4f9a,0.3,0.5),[0.25,-0.95,0.16],[Math.PI/2,0,0]));
+part('מגבר','preamp / impedance converter','האות מהקפסולה חלש מאוד ובעל עכבה גבוהה. המגבר הפנימי (ממיר עכבה עם טרנזיסטור FET) מחזק אותו ומכין אותו לעבור בכבל.',[2.1,0,0],null,1,pcb);
+const sw=[];[[0.43,1],[-0.43,-1]].forEach(([z,s])=>{sw.push(mesh(new THREE.BoxGeometry(0.26,0.14,0.05),mat(0x777b82,0.6,0.4),[0,0.18,z]));for(let i=0;i<5;i++)sw.push(mesh(new THREE.SphereGeometry(0.03,10,8),mat(i==2?0x4ade80:0x2c5a3a,0.1,0.4,{emissive:i==2?0x1c6b38:0x000000}),[-0.3+i*0.15,0.38,z]))});
+part('מתגים ונוריות','switches & LEDs','מלפנים: בורר של 9 תבניות קליטה. מאחור: פד (6-, 12- או 18- dB) למקורות חזקים, ומסנן קיצוץ נמוך (40, 80 או 160 Hz) נגד זמזום ורעשי במה. הנוריות מראות מה נבחר.',[0,0,0],null,1,sw);
+const xlr=[mesh(new THREE.CylinderGeometry(0.3,0.3,0.32,32,1,true),mat(0x9aa0a6,0.7,0.35),[0,-2.18,0]),mesh(new THREE.CylinderGeometry(0.28,0.28,0.04,32),mat(0x1d1d1d,0,0.9),[0,-2.1,0])];
+[[-0.1,0.06],[0.1,0.06],[0,-0.1]].forEach(([x,z])=>xlr.push(mesh(new THREE.CylinderGeometry(0.035,0.035,0.24,10),mat(0xe0b050,0.9,0.25),[x,-2.22,z])));
+part('מחבר XLR','XLR connector','שלושה פינים: 1 הארקה, 2 חם (+), 3 קר (−). דרכו יוצא האות, ודרכו גם מגיע מתח הפאנטום 48V מהמיקסר או מכרטיס הקול.',[0,-1.1,0],null,1,xlr);
+
+const waves=[0,1,2].map(i=>{const m=mesh(new THREE.TorusGeometry(0.7,0.018,8,48),mat(0xf5b335,0,0.5,{emissive:0x7a5200}),[0,CY,3]);inner.add(m);m.visible=false;return m});
+
+let sel=null;
+function paint(){parts.forEach(p=>p.meshes.forEach(m=>{const o=sel?(sel===p?Math.max(p.base,0.9):0.08):p.base;m.material.opacity=o;m.material.depthWrite=o>0.5;if(!(m.material.emissive&&m.material.emissive.getHex()&&!sel))m.material.emissive&&m.material.emissive.setHex(sel===p?0x332200:(m.userData.em||0))}))}
+parts.forEach(p=>p.meshes.forEach(m=>m.userData.em=m.material.emissive?m.material.emissive.getHex():0));
+const chips=document.getElementById('chips'),info=document.getElementById('info');
+const DEF='לוחצים על שם של חלק כדי להדגיש אותו ולקרוא מה התפקיד שלו.';
+parts.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p.name;b.onclick=()=>{sel=sel===p?null:p;[...chips.children].forEach(c=>c.classList.toggle('sel',c===b&&!!sel));info.innerHTML=sel?'<b>'+p.name+'</b> ('+p.en+'): '+p.desc:DEF;paint()};chips.appendChild(b)});
+
+const qChips=document.getElementById('qChips'),qText=document.getElementById('qText'),qScore=document.getElementById('qScore');
+let right=0,total=0,answer=null,done=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ask(){done=false;let p;do{p=parts[Math.floor(Math.random()*parts.length)]}while(p===answer);answer=p;sel=p;paint();
+ qText.textContent='איזה חלק מודגש עכשיו?';
+ const opts=shuffle([p,...shuffle(parts.filter(x=>x!==p)).slice(0,3)]);qChips.innerHTML='';
+ opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=o.name;b.onclick=()=>{if(done)return;done=true;total++;
+  if(o===p){right++;b.classList.add('ok');qText.innerHTML='<b>נכון!</b> '+p.desc}else{b.classList.add('bad');[...qChips.children].find(c=>c.textContent===p.name).classList.add('ok');qText.innerHTML='לא בדיוק. זה <b>'+p.name+'</b>: '+p.desc}
+  qScore.textContent=right+' מתוך '+total};qChips.appendChild(b)});}
+document.getElementById('qNext').onclick=ask;
+const tE=document.getElementById('tExplore'),tQ=document.getElementById('tQuiz');
+function mode(q){tE.setAttribute('aria-selected',!q);tQ.setAttribute('aria-selected',q);document.getElementById('explore').hidden=q;document.getElementById('quiz').hidden=!q;
+ if(q){right=0;total=0;qScore.textContent='';answer=null;ask()}else{sel=null;[...chips.children].forEach(c=>c.classList.remove('sel'));info.textContent=DEF;paint()}}
+tE.onclick=()=>mode(false);tQ.onclick=()=>mode(true);
+paint();
+
+let ex=0,playing=false;document.getElementById('ex').oninput=e=>ex=e.target.value/100;
+const pb=document.getElementById('play');pb.onclick=()=>{playing=!playing;pb.textContent=playing?'■ עצור':'▶ הפעל צליל';pb.classList.toggle('on',playing);waves.forEach(w=>w.visible=playing)};
+const pts=new Map();let pinch0=0;
+stage.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing';if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
+stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+ if(pts.size===1){pivot.rotation.y+=(e.clientX-p.x)*0.01;pivot.rotation.x=Math.max(-1.4,Math.min(1.4,pivot.rotation.x+(e.clientY-p.y)*0.01))}
+ p.x=e.clientX;p.y=e.clientY;
+ if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){zoom(pinch0/d)}pinch0=d}});
+function up(e){pts.delete(e.pointerId);pinch0=0;stage.style.cursor='grab'}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+function zoom(f){dist=Math.max(6,Math.min(22,dist*f));cam.position.z=dist}
+stage.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.08:0.93)},{passive:false});
+addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;cam.aspect=W/H;cam.updateProjectionMatrix();R.setSize(W,H)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(t){const v=playing&&!reduce?Math.sin(t*0.03)*0.035:0;
+ parts.forEach(p=>{p.g.position.copy(p.off).multiplyScalar(ex);if(p.vib)p.g.position.z+=v*p.vib.z});
+ inner.position.y=0.35-ex*0.75;
+ waves.forEach((w,i)=>{const k=((t/1400)+i/3)%1;w.position.z=3.2-k*2.6+ex*1.5;w.material.opacity=playing?Math.sin(k*Math.PI)*0.9:0});
+ R.render(scene,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
